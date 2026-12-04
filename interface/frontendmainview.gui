@@ -54,6 +54,26 @@ guiTypes = {
 			position = { x = -50 y = -21 }
 			spriteType = "GFX_spirit_glow"
 			scale = 0.8
+			iconType = {
+				name = "new_图标_1"
+				orientation = upper_left
+				position = { x=20 y=20 }
+				size = { width=64 height=64 }
+				spriteType = "GFX_ability_icon_default"
+				buttonType = {
+					name = "new_按钮_1"
+					orientation = upper_left
+					position = { x=20 y=20 }
+					size = { width=140 height=32 }
+					iconType = {
+						name = "new_图标_2"
+						orientation = upper_left
+						position = { x=20 y=20 }
+						size = { width=64 height=64 }
+						spriteType = "GFX_ability_icon_default"
+					}
+				}
+			}
 		}
 
 		buttonType = {
@@ -509,4 +529,22 @@ containerWindowType = {
 			pdx_tooltip = "MENU_ACHIEVEMENTS"
 		}		
 	}
+    iconType = {
+    	name = "new_图标"
+    	orientation = upper_left
+    	position = { x=20 y=20 }
+    	size = { width=64 height=64 }
+    	spriteType = "GFX_ability_icon_default"
+    }
+    buttonType = {
+    	name = "new_按钮"
+    	orientation = upper_left
+    	position = { x=20 y=20 }
+    	size = { width=140 height=32 }
+    }
+    guiButtonType = {
+    	name = "new_GUI"
+    	position = { x=20 y=20 }
+    	size = { width=140 height=32 }
+    }
 }
