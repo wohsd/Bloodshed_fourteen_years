@@ -1,0 +1,5 @@
+on_actions = {
+	on_weekly_PRC = {
+		effect = { PRC = { bfy_weekly = yes } }
+	}
+}

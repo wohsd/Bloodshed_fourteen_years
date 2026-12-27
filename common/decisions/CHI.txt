@@ -427,7 +427,7 @@ CHI_Battle_China = {
 			add_political_power = 100
 			clr_country_flag = ZaoYi
 			set_country_flag = ZaoYi_win
-			news_event = Win_City.7
+			news_event = Win_City.8
 		}
 	}
 	
@@ -463,7 +463,7 @@ CHI_Battle_China = {
 			add_political_power = 100
 			clr_country_flag = YuNan
 			set_country_flag = YuNan_win
-			news_event = Win_City.8
+			news_event = Win_City.9
 		} 
 	}
 	
@@ -498,7 +498,7 @@ CHI_Battle_China = {
 			add_political_power = 100
 			clr_country_flag = ShangGao
 			set_country_flag = ShangGao_win
-			news_event = Win_City.9
+			news_event = Win_City.10
 		}
 	}
 	
@@ -533,7 +533,7 @@ CHI_Battle_China = {
 			add_political_power = 100
 			clr_country_flag = ZheGan
 			set_country_flag = ZheGan_win
-			news_event = Win_City.10
+			news_event = Win_City.11
 		}
 	}
 	
@@ -568,7 +568,7 @@ CHI_Battle_China = {
 			add_political_power = 100
 			clr_country_flag = EXi
 			set_country_flag = EXi_win
-			news_event = Win_City.11
+			news_event = Win_City.12
 		}
 	}
 	
@@ -603,7 +603,7 @@ CHI_Battle_China = {
 			add_political_power = 100
 			clr_country_flag = Changose
 			set_country_flag = ChangDe_win
-			news_event = Win_City.12
+			news_event = Win_City.13
 		}
 	}
 	
@@ -631,14 +631,14 @@ CHI_Battle_China = {
 			Anti_JP_zeal_var = yes
 			clr_country_flag = YuZhong
 			set_country_flag = YuZhong_lose
-			news_event = Fallosity.14
+			news_event = Fall_City.14
 		}
 		complete_effect = {
 			add_stability = 0.1
 			add_political_power = 100
 			clr_country_flag = YuZhong
 			set_country_flag = YuZhong_win
-			news_event = Win_City.13
+			news_event = Win_City.14
 		}
 	}
 	
@@ -673,7 +673,7 @@ CHI_Battle_China = {
 			add_political_power = 100
 			clr_country_flag = ChangHeng
 			set_country_flag = ChangHeng_win
-			news_event = Win_City.14
+			news_event = Win_City.15
 		}
 	}
 	
@@ -708,7 +708,7 @@ CHI_Battle_China = {
 			add_political_power = 100
 			clr_country_flag = GuiLiu
 			set_country_flag = GuiLiu_win
-			news_event = Win_City.15
+			news_event = Win_City.16
 		}
 	}
 	
@@ -743,7 +743,7 @@ CHI_Battle_China = {
 			add_political_power = 100
 			clr_country_flag = XiangXi
 			set_country_flag = XiangXi_win
-			news_event = Win_City.16
+			news_event = Win_City.17
 		}
 	}
 

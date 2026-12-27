@@ -18,9 +18,11 @@ country_event = {
 		}
     }
     immediate = {
-	    PRC={
-			country_event = {id=PRC_1933.0}
-		}
+    	hidden_effect = {
+		    PRC={
+				country_event = {id=PRC_1933.0}
+			}
+    	}
     } 
     
 	option = {
@@ -55,9 +57,11 @@ country_event = {
 		}
     }
     immediate = {
-	    PRC={
-			country_event = {id=PRC_1933.1}
-		}
+    	hidden_effect = {
+		    PRC={
+				country_event = {id=PRC_1933.1}
+			}
+    	}
     } 
     
 	option = {
@@ -254,9 +258,11 @@ country_event = {
 		}
     }
     immediate = {
-	    PRC={
-			country_event = {id=PRC_1933.2}
-		}
+    	hidden_effect = {
+		    PRC={
+				country_event = {id=PRC_1933.2}
+			}
+    	}
     } 
     
 	option = {
@@ -273,12 +279,14 @@ country_event = {
 	is_triggered_only = yes
 
     immediate = {
-		CHI={
-			declare_war_on = {
-				target = PRC
-				type = annex_everything
+    	hidden_effect = {
+			CHI={
+				declare_war_on = {
+					target = PRC
+					type = annex_everything
+				}
 			}
-		}
+    	}
 	}
 	option = {
 		name = PRC_1933.2.a
@@ -391,9 +399,11 @@ country_event = {
 		}
     }
     immediate = {
-	    PRC={
-			country_event = {id=PRC_1933.6}
-		}
+    	hidden_effect = {
+		    PRC={
+				country_event = {id=PRC_1933.6}
+			}
+    	}
     } 
     
 	option = {
@@ -460,9 +470,11 @@ country_event = {
 		}
     }
     immediate = {
-	    PRC={
-			country_event = {id=PRC_1933.7}
-		}
+    	hidden_effect = {
+		    PRC={
+				country_event = {id=PRC_1933.7}
+			}
+    	}
     } 
     
 	option = {
@@ -481,9 +493,11 @@ country_event = {
 		}
     }
     immediate = {
-	    PRC={
-			country_event = {id=PRC_1933.8}
-		}
+    	hidden_effect = {
+		    PRC={
+				country_event = {id=PRC_1933.8}
+			}
+    	}
     } 
     
 	option = {

@@ -1,0 +1,98 @@
+spriteTypes = {
+
+	### 政治局常委会核心圈（圆形主画像） ###
+	spriteType = {
+		name = "GFX_PRC_circle_XiangZhongFa"
+		texturefile = "gfx/interface/inner_circle/PRC_XiangZhongFa.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_circle_ChenDuXiu"
+		texturefile = "gfx/interface/inner_circle/PRC_ChenDuXiu.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_circle_WangMing"
+		texturefile = "gfx/interface/inner_circle/PRC_WangMing.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_circle_MaoZeDong"
+		texturefile = "gfx/interface/inner_circle/PRC_MaoZeDong1933.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_circle_ZhangWengTian"
+		texturefile = "gfx/interface/inner_circle/PRC_ZhangWengTian.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_circle_BoGu"
+		texturefile = "gfx/interface/inner_circle/PRC_BoGu.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_circle_ZhouEngLai"
+		texturefile = "gfx/interface/inner_circle/PRC_ZhouEngLai.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_circle_WangJiaXiang"
+		texturefile = "gfx/interface/inner_circle/PRC_WangJiaXiang.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_circle_ChenYun"
+		texturefile = "gfx/interface/inner_circle/PRC_ChenYun.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_circle_RenBiShi"
+		texturefile = "gfx/interface/inner_circle/PRC_RenBiShi.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_circle_ZhuDe"
+		texturefile = "gfx/interface/inner_circle/PRC_ZhuDe.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_circle_LiuShaoQi"
+		texturefile = "gfx/interface/inner_circle/PRC_LiuShaoQi.png"
+	}
+
+	### 政治局委员头像（下方一行小图） ###
+	spriteType = {
+		name = "GFX_PRC_small_BoGu"
+		texturefile = "gfx/interface/advisers/PRC_BoGu.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_small_WangMing"
+		texturefile = "gfx/interface/advisers/PRC_WangMing.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_small_ChenYun"
+		texturefile = "gfx/interface/advisers/PRC_ChenYun.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_small_RenBiShi"
+		texturefile = "gfx/interface/advisers/PRC_RenBiShi.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_small_ZhuDe"
+		texturefile = "gfx/interface/advisers/PRC_ZhuDe.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_small_LiuShaoQi"
+		texturefile = "gfx/interface/advisers/PRC_LiuShaoQi.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_small_PengDeHuai"
+		texturefile = "gfx/interface/advisers/PRC_PengDeHuai.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_small_KangSheng"
+		texturefile = "gfx/interface/advisers/PRC_KangSheng.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_small_GuZuoLing"
+		texturefile = "gfx/interface/advisers/PRC_GuZuoLing.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_small_DongBiWu"
+		texturefile = "gfx/interface/advisers/PRC_DongBiWu.png"
+	}
+	spriteType = {
+		name = "GFX_PRC_small_WangJiaXiang"
+		texturefile = "gfx/interface/advisers/PRC_WangJiaXiang.png"
+	}
+}

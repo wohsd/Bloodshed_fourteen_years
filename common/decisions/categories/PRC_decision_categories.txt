@@ -61,8 +61,8 @@ PRC_Buy_gun = {
 	picture = GFX_Buy_gun
 	visible = { 
 		tag=PRC
-		date > 1931.1.1
-		date < 1936.1.1
+		#date > 1931.1.1
+		#date < 1936.1.1
 	}
 	available = {
 		
@@ -71,14 +71,8 @@ PRC_Buy_gun = {
 Long_march_decisions = {
 	icon = military_operation
 	picture = GFX_Long_march
-	visible = {
-		tag=PRC
-		
-	}
-	available = {
-		date > 1934.10.15
-		has_completed_focus = PRC_focus38
-	}
+    visible = { tag = PRC is_ai = no NOT = { has_completed_focus = PRC_focus43 } NOT = { has_country_flag = Long_march_finished } OR = { has_completed_focus = PRC_focus38 has_country_flag = Long_march_mission } }
+    available = { NOT = { has_completed_focus = PRC_focus37 } }
 	on_map_area = {
 		name = Long_march_decisions_map
 		state = 149
@@ -113,6 +107,10 @@ Long_march_decisions = {
 		state = 623
 		state = 624
 		state = 625
+		state = 627
+		state = 687
+		state = 655
+		state = 658
 		zoom = 650
 	}
 }

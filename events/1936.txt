@@ -1,4 +1,4 @@
-﻿add_namespace = PRC_1936Hidden
+﻿﻿﻿﻿add_namespace = PRC_1936Hidden
 add_namespace = PRC_1936
 add_namespace = PRC_1936_1
 add_namespace = ROC_1936
@@ -148,78 +148,24 @@ country_event = {
 	id =  PRC_1936.1
 	title = PRC_1936.1.t
 	desc =  PRC_1936.1.d
-	fire_only_once = yes
+	
 	is_triggered_only = yes
 	option = {
-		name =  PRC_1936.1.a
-		start_border_war = {
-			change_state_after_war = yes
-			attacker = {
-				state = 122
-				num_provinces = 1
-				on_win = PRC_1936.2
-			}	
-			defender = {
-				state = 132
-				num_provinces = 1
-				dig_in_factor = -1
-				terrain_factor = -1
-			}
-		}
-		set_border_war_data = {
-			attacker = 122
-			defender = 132
-			attacker_modifier = 0.75
-			defender_modifier = -0.75
-			combat_width = 100
-		}
-		132={
-			add_dynamic_modifier = {
-				modifier = Morale_collapsed
-				scope = ROD
-				days=150
-			}
-		}
-	}		
+name = PRC_1936.1.a
+country_event = { id = bfy_march.19 days = 3 }
+}		
 }
 
 country_event = {
 	id =  PRC_1936.2
 	title = PRC_1936.2.t
 	desc =  PRC_1936.2.d
-	fire_only_once = yes
+	
 	is_triggered_only = yes
 	option = {
-		name =  PRC_1936.2.a
-		start_border_war = {
-			change_state_after_war = yes
-			attacker = {
-				state = 132
-				num_provinces = 1
-				on_win = PRC_1936.3
-			}	
-			defender = {
-				state = 114
-				num_provinces = 1
-				dig_in_factor = -1
-				terrain_factor = -1
-			}
-		}
-		set_border_war_data = {
-			attacker = 132
-			defender = 114
-			attacker_modifier = 0.75
-			defender_modifier = -0.75
-			combat_width = 100
-		}
-		114={
-			add_dynamic_modifier = {
-				modifier = Morale_collapsed
-				scope = ROD
-				days=150
-			}
-		}
-	}		
+name = PRC_1936.2.a
+country_event = { id = bfy_march.19 days = 3 }
+}		
 }
 
 country_event = {
@@ -230,93 +176,13 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name =  PRC_1936.3.a
-		complete_national_focus = PRC_focus59
-		
-		hidden_effect = {
-			114={
-				create_unit = {
-					division = "name = \"红2军第4旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红2军第6旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红6军第16旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红6军第17旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红6军第18旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红4军第10旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红4军第11旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红4军第12旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红5军第13旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红5军第15旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红9军第25旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红9军第27旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红30军第88旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红30军第89旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红31军第91旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-				create_unit = {
-					division = "name = \"红31军第93旅\" division_template = \"红军旅\" start_experience_factor = 0.8"
-					owner = PRC
-					prioritize_location = 2030
-				}
-			}
-		}
-		country_event = {id=PRC_1936.7 days=5}
+        if = { limit = { NOT = { has_completed_focus = PRC_focus59 } } complete_national_focus = PRC_focus59 }
+        set_country_flag = bfy_huining
+        clr_country_flag = bfy_meeting_queued
+        add_manpower = 3200
+        army_experience = 10
+        if = { limit = { has_country_flag = bfy_unified } add_manpower = 1200 add_stability = 0.025 }
+        country_event = { id = PRC_1936.7 days = 5 }
 		PRH = {
 			PRH_HeLong = { set_nationality = PRC }
 			PRH_GuangXiangYing = { set_nationality = PRC }
@@ -345,7 +211,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name =  PRC_1936.5.a
-		retire_character = PRC_DongZhenTang
+		#retire_character = PRC_DongZhenTang
 	}		
 }
 
@@ -357,7 +223,12 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name =  PRC_1936.6.a
-	}		
+	
+if = { limit = { has_country_flag = bfy_front OR = { has_country_flag = bfy_contact_rod has_country_flag = bfy_talk_ROD } }
+add_political_power = 30 add_stability = 0.02
+} else_if = { limit = { has_country_flag = bfy_expand } add_political_power = -10 } else = { add_political_power = 10 }
+set_country_flag = bfy_talks
+}		
 }
 
 country_event = {
@@ -366,24 +237,27 @@ country_event = {
 	desc =  PRC_1936.7.d
 	fire_only_once = yes
 	is_triggered_only = yes
-	option = {
-		name =  PRC_1936.7.a
-		PRC={
-			declare_war_on = {
-				target = MBQ
-				type = annex_everything
-			}
-			MBQ = {
-				give_military_access = ROQ
-			}
-			declare_war_on = {
-				target = ROQ
-				type = annex_everything
-			}
-			country_event = {id= PRC_1936.8 days=15}
-		}
-		
-	}		
+    option = {
+        name = PRC_1936.7.a
+        trigger = { OR = { MBQ = { exists = yes } ROQ = { exists = yes } } }
+        ai_chance = { factor = 40 }
+        set_country_flag = bfy_hexiw
+        if = { limit = { MBQ = { exists = yes } NOT = { has_war_with = MBQ } } set_country_flag = bfy_war_mbq declare_war_on = { target = MBQ type = annex_everything } }
+        if = { limit = { ROQ = { exists = yes } NOT = { has_war_with = ROQ } } set_country_flag = bfy_war_roq declare_war_on = { target = ROQ type = annex_everything } }
+    }
+    option = {
+        name = bfy_hold
+        ai_chance = { factor = 50 }
+        add_stability = 0.04
+        add_manpower = 1200
+        army_experience = 8
+    }
+    option = {
+        name = bfy_aid
+        ai_chance = { factor = 10 }
+        add_political_power = -25
+        country_event = { id = bfy_march.20 days = 45 }
+    }
 }
 country_event = {
 	id =  PRC_1936.8
@@ -391,30 +265,8 @@ country_event = {
 	desc =  PRC_1936.8.d
 	fire_only_once = yes
 	is_triggered_only = yes
-	immediate = {
-		hidden_effect = {
-			132={
-				transfer_state_to = ROD
-			}
-			625={
-				transfer_state_to = PRC
-			}
-			114={
-				add_dynamic_modifier = {
-					modifier = Poorly_managed_areas
-					scope = PRC
-				}
-			}
-		}
-		
-	}
-	option = {
-		name =  PRC_1936.8.a
-		hidden_effect = {
-			country_event = {id=PRC_1936.5 days=30}
-		}
-		
-	}		
+    immediate = { add_manpower = -500 }
+    option = { name = PRC_1936.8.a }
 }
 
 
@@ -424,28 +276,9 @@ country_event = {
 	desc =  PRC_1936.9.d
 	fire_only_once = yes
 	is_triggered_only = yes
-	immediate = {
-		hidden_effect = {
-			PRC = {
-				white_peace = ROJ
-			}
-			677={
-				transfer_state_to = PRC
-			}
-			629={
-				transfer_state_to = PRC
-			}
-			148={
-				transfer_state_to = ROJ
-			}
-			99={
-				transfer_state_to = ROJ
-			}
-			131={
-				transfer_state_to = ROJ
-			}
-		}
-	}
+    immediate = {
+        if = { limit = { has_war_with = ROJ } white_peace = ROJ }
+    }
 	option = {
 		name =  PRC_1936.9.a
 		
@@ -460,9 +293,19 @@ country_event = {
 	is_triggered_only = yes
 	immediate = {
 		hidden_effect = {
-			116={
-				transfer_state_to = PRC
-			}
+			116 = {
+            if = {
+                limit = {
+                    OR = { is_owned_by = ROD is_owned_by = YUL is_owned_by = YHC is_owned_by = CHI }
+                    OR = { is_controlled_by = ROD is_controlled_by = YUL is_controlled_by = YHC is_controlled_by = CHI is_controlled_by = PRC }
+                    owner = { is_ai = yes }
+                    PRC = { OR = { controls_state = 655 has_country_flag = bfy_base } }
+                }
+                transfer_state_to = PRC
+                add_core_of = PRC
+            }
+        
+}
 		}
 	}
 	option = {

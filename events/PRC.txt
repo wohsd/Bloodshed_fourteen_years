@@ -1,4 +1,5 @@
 
+add_namespace = PRC_political
 add_namespace = PRC_focus
 country_event = {
 	id = PRC_focus.1
@@ -107,10 +108,28 @@ country_event = {
     immediate = {
 	}
     
-	option = {
-		name = PRC_focus.7.a
-		add_political_power = 50
-	}
+    option = {
+        name = PRC_focus.7.a
+        ai_chance = { factor = 75 }
+        add_political_power = 35
+        add_ideas = bfy_front
+        set_country_flag = bfy_front
+    }
+    option = {
+        name = bfy_way_b
+        ai_chance = { factor = 15 }
+        add_ideas = bfy_self
+        add_stability = 0.04
+        set_country_flag = bfy_self
+    }
+    option = {
+        name = bfy_way_c
+        ai_chance = { factor = 10 }
+        add_ideas = bfy_expand
+        add_manpower = 1800
+        add_stability = -0.025
+        set_country_flag = bfy_expand
+    }
 }
 
 
@@ -122,42 +141,7 @@ country_event = {
 	fire_only_once = yes
 
     is_triggered_only = yes
-	immediate = {
-		hidden_effect = {
-			set_global_flag = fall_of_941
-			MBQ={
-				white_peace = PRC
-			}
-			ROZ={
-				white_peace = PRC
-			}
-			ROQ={
-				white_peace = PRC
-			}
-			91={
-				transfer_state_to = MBQ
-			}
-			114={
-				transfer_state_to = CHI
-			}
-			86={
-				transfer_state_to = MBQ
-			}
-			55={
-				transfer_state_to = MBQ
-			}
-			86={
-				transfer_state_to = MBQ
-			}
-			31={
-				transfer_state_to = MBQ
-			}
-			95={
-				transfer_state_to = MBQ
-			}
-		}
-	}
-    
+    immediate = { bfy_hexi_close = yes add_manpower = -1000 add_war_support = -0.025 }
 	option = {
 		name = PRC_focus.8.a
 		clr_global_flag = fall_of_941
@@ -174,49 +158,8 @@ country_event = {
 	desc = PRC_focus.9.d
 
 	fire_only_once = yes
-    trigger = {
-		ROQ={
-			has_war_with = PRC
-		}
-		OR={
-			PRC={
-				controls_province = 666
-			}
-		}
-    }
-	immediate = {
-		hidden_effect = {
-			set_global_flag = fall_of_666
-			MBQ={
-				white_peace = PRC
-			}
-			ROZ={
-				white_peace = PRC
-			}
-			ROQ={
-				white_peace = PRC
-			}
-			91={
-				transfer_state_to = PRC
-			}
-			114={
-				transfer_state_to = PRC
-			}
-			86={
-				transfer_state_to = PRC
-			}
-			31={
-				transfer_state_to = PRC
-			}
-			95={
-				transfer_state_to = PRC
-			}
-			55={
-				transfer_state_to = PRC
-			}
-		}
-	}
-    
+    is_triggered_only = yes
+    immediate = { bfy_hexi_close = yes add_ideas = bfy_link add_political_power = 40 add_equipment_to_stockpile = { type = infantry_equipment amount = 800 } }
 	option = {
 		name = PRC_focus.9.a
 		clr_global_flag = fall_of_666

@@ -1,5 +1,5 @@
 division_template = {
-	name = "国民革命军" 
+	name = "粤军步兵师"
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
@@ -10,7 +10,6 @@ division_template = {
 		infantry = { x = 2 y = 0 }
 		infantry = { x = 2 y = 1 }
 		infantry = { x = 2 y = 2 }
-		infantry = { x = 3 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -18,7 +17,7 @@ division_template = {
 	}
 }
 division_template = {
-	name = "地方民团" 
+	name = "粤军独立旅"
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
@@ -30,21 +29,19 @@ division_template = {
 	}
 }
 division_template = {
-	name = "独立旅" 
+	name = "广东民团"
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
 		infantry = { x = 1 y = 0 }
 		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
-		infantry = { x = 2 y = 0 }
 	}
 	support = {
 	}
 }
 division_template = {
-	name = "骑兵旅" 			
+	name = "骑兵旅"
 	regiments = {
 		cavalry = { x = 0 y = 0 }
 		cavalry = { x = 0 y = 1 }
@@ -55,125 +52,148 @@ division_template = {
 	}
 }
 units = {
-	division= {	
-		name = "地方民团"
-		location = 4162
-		division_template = "地方民团"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+	# 国民革命军第一集团军（粤军）  总司令：陈济棠  副总司令：香翰屏  参谋长：缪培南
+
+	# 第一军（军长 余汉谋）—— 粤北，防赣南红军与南京方向
+	division = {
+		location = 4055
+		name = "粤军第一军第一师"
+		division_template = "粤军步兵师"
+		start_experience_factor = 0.8
+		start_equipment_factor = 0.8
 	}
-	division= {	
-		name = "国民革命军独立一旅"
-		location = 4162
-		division_template = "独立旅"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+	division = {
+		location = 1645
+		name = "粤军第一军第二师"
+		division_template = "粤军步兵师"
+		start_experience_factor = 0.8
+		start_equipment_factor = 0.8
 	}
-	division= {	
-		name = "国民革命军独立二旅"
+	division = {
 		location = 4117
-		division_template = "独立旅"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+		name = "粤军第一军第三师"
+		division_template = "粤军步兵师"
+		start_experience_factor = 0.8
+		start_equipment_factor = 0.8
 	}
-	division= {	
-		name = "国民革命军独立三旅"
-		location = 1823
-		division_template = "独立旅"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+
+	# 第二军（军长 香翰屏 兼）—— 粤东、潮汕
+	division = {
+		location = 2849
+		name = "粤军第二军第四师"
+		division_template = "粤军步兵师"
+		start_experience_factor = 0.8
+		start_equipment_factor = 0.8
 	}
-	division= {	
-		name = "国民革命军教导师"
+	division = {
+		location = 2157
+		name = "粤军第二军第五师"
+		division_template = "粤军步兵师"
+		start_experience_factor = 0.8
+		start_equipment_factor = 0.8
+	}
+	division = {
+		location = 4092
+		name = "粤军第二军第六师"
+		division_template = "粤军步兵师"
+		start_experience_factor = 0.8
+		start_equipment_factor = 0.8
+	}
+
+	# 第三军（军长 张瑞贵）—— 粤西、南路
+	division = {
+		location = 4144
+		name = "粤军第三军第七师"
+		division_template = "粤军步兵师"
+		start_experience_factor = 0.8
+		start_equipment_factor = 0.8
+	}
+	division = {
+		location = 2016
+		name = "粤军第三军第八师"
+		division_template = "粤军步兵师"
+		start_experience_factor = 0.8
+		start_equipment_factor = 0.8
+	}
+	division = {
+		location = 4210
+		name = "粤军第三军第九师"
+		division_template = "粤军步兵师"
+		start_experience_factor = 0.8
+		start_equipment_factor = 0.8
+	}
+
+	# 集团军直属
+	division = {
 		location = 394
-		division_template = "国民革命军"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+		name = "粤军教导师"
+		division_template = "粤军步兵师"
+		start_experience_factor = 0.85
+		start_equipment_factor = 0.85
 	}
-	division= {	
-		name = "国民革命军第一军一师"
-		location = 4055
-		division_template = "国民革命军"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+	division = {
+		location = 394
+		name = "粤军警卫旅"
+		division_template = "粤军独立旅"
+		start_experience_factor = 0.8
+		start_equipment_factor = 0.8
 	}
-	division= {	
-		name = "地方民团"
-		location = 4055
-		division_template = "地方民团"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+	division = {
+		location = 1352
+		name = "粤军独立第一旅"
+		division_template = "粤军独立旅"
+		start_experience_factor = 0.75
+		start_equipment_factor = 0.75
 	}
-	division= {	
-		name = "地方民团"
-		location = 4055
-		division_template = "地方民团"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+	division = {
+		location = 2875
+		name = "粤军独立第二旅"
+		division_template = "粤军独立旅"
+		start_experience_factor = 0.75
+		start_equipment_factor = 0.75
 	}
-	division= {	
-		name = "地方民团"
-		location = 1699
-		division_template = "地方民团"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+	division = {
+		location = 4162
+		name = "粤军独立第三旅"
+		division_template = "粤军独立旅"
+		start_experience_factor = 0.75
+		start_equipment_factor = 0.75
 	}
-	division= {	
-		name = "国民革命军第一军二师"
-		location = 1699
-		division_template = "国民革命军"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
-	}
-	division= {	
-		name = "国民革命军第一军三师"
-		location = 4055
-		division_template = "国民革命军"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+	division = {
+		location = 4162
+		name = "粤军骑兵旅"
+		division_template = "骑兵旅"
+		start_experience_factor = 0.7
+		start_equipment_factor = 0.7
 	}
 
-	division= {	
-		name = "国民革命军第二军四师"
-		location = 3176
-		division_template = "国民革命军"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+	# 地方民团（海防与守备）
+	division = {
+		location = 3206
+		name = "广东民团"
+		division_template = "广东民团"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.4
 	}
-	division= {	
-		name = "国民革命军第二军五师"
-		location = 4090
-		division_template = "国民革命军"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+	division = {
+		location = 1289
+		name = "广东民团"
+		division_template = "广东民团"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.4
 	}
-	division= {	
-		name = "国民革命军第二军六师"
-		location = 4187
-		division_template = "国民革命军"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+	division = {
+		location = 2221
+		name = "广东民团"
+		division_template = "广东民团"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.4
 	}
-
-	division= {	
-		name = "国民革命军第三军七师"
-		location = 2963
-		division_template = "国民革命军"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
-	}
-	division= {	
-		name = "国民革命军第三军八师"
-		location = 4065
-		division_template = "国民革命军"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
-	}
-	division= {	
-		name = "国民革命军第三军九师"
-		location = 2919
-		division_template = "国民革命军"
-		start_experience_factor = 0.9
-		start_equipment_factor = 0.9
+	division = {
+		location = 2418
+		name = "广东民团"
+		division_template = "广东民团"
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.4
 	}
 }

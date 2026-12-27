@@ -478,3 +478,20 @@ country_event = {
 		name = ShangHai.1.a
 	}		
 }
+news_event = {
+	id = Win_City.17
+	title = Win_City.17.t
+	desc = Win_City.17.d
+	major = yes
+	is_triggered_only = yes
+	option = { name = Win_City.17.a }
+}
+
+news_event = {
+	id = Fall_City.14
+	title = Fall_City.14.t
+	desc = Fall_City.14.d
+	major = yes
+	is_triggered_only = yes
+	option = { name = Fall_City.14.a }
+}

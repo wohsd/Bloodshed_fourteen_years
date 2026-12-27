@@ -18,9 +18,11 @@ country_event = {
 		}
     }
     immediate = {
-		PRC={
-			country_event = {id=PRC_1932.1}
-		}
+    	hidden_effect = {
+			PRC={
+				country_event = {id=PRC_1932.1}
+			}
+    	}
     } 
 	option = {
 		name = PRC_1932Hidden.1.a

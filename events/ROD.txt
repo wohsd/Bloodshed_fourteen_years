@@ -1,3 +1,4 @@
+add_namespace = ROD_918
 add_namespace = ROD
 add_namespace = ROD_hidden
 add_namespace = ROD_unreal
@@ -30,6 +31,7 @@ country_event = {
 			add_to_variable = {
 				ROD_zhang_xueliang_stress = 10
 			}
+			country_event = { id = ROD1931.990 days = 2 }
 		}
 	    }
 	}

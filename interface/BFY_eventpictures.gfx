@@ -318,7 +318,7 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_ROJ_1932_220"
-		texturefile = "gfx/event/ROJ_1932_220.png"
+		texturefile = "gfx/event/ROJ_1931_811.png"
 	}
 
 	# SJN 事件配图

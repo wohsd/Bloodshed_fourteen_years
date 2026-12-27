@@ -34,7 +34,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 10
-		icon = GFX_goal_unknown
+		icon = GFX_focus_generic_total_war
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -53,7 +53,7 @@ focus_tree = {
 			Anti_JP_zeal_var = yes
 		}
 		available = {
-			date = 1937.7.7
+			date > 1937.7.6
 			has_country_leader = {
 				ruling_only = yes
 				character = CHI_JiangJieShi
@@ -213,6 +213,9 @@ focus_tree = {
 		icon = GFX_kmt_55
 		continue_if_invalid = no
 		cancel_if_invalid = yes
+		available = {
+			date > 1936.12.11
+		}
 		completion_reward = {
 			add_to_temp_variable = {
 				temp_Anti_JP_zeal = 5
@@ -229,6 +232,9 @@ focus_tree = {
 		icon = GFX_kmt_60
 		continue_if_invalid = no
 		cancel_if_invalid = yes
+		available = {
+			date > 1936.12.11
+		}
 		prerequisite = {
 			focus = Resistance_First_to_Save_Nation
 		}
@@ -245,6 +251,9 @@ focus_tree = {
 		icon = GFX_kmt16
 		continue_if_invalid = no
 		cancel_if_invalid = yes
+		available = {
+			date > 1936.12.11
+		}
 		prerequisite = {
 			focus = CHI_focus_14
 		}
@@ -266,6 +275,9 @@ focus_tree = {
 		icon = GFX_kmt_75
 		continue_if_invalid = no
 		cancel_if_invalid = yes
+		available = {
+			date > 1937.7.6
+		}
 		prerequisite = {
 			focus = Expand_Anti_Japanese_Propaganda
 		}
@@ -296,6 +308,9 @@ focus_tree = {
 		icon = GFX_kmt_77
 		continue_if_invalid = no
 		cancel_if_invalid = yes
+		available = {
+			date > 1936.12.11
+		}
 		prerequisite = {
 			focus = Resistance_First_to_Save_Nation
 		}
@@ -314,6 +329,9 @@ focus_tree = {
 		icon = GFX_focus_AUS_raid_military_storages
 		continue_if_invalid = no
 		cancel_if_invalid = yes
+		available = {
+			date > 1936.12.11
+		}
 		prerequisite = {
 			focus = Contact_Zhang_Xueliang
 		}
@@ -324,7 +342,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 10
-		icon = GFX_goal_unknown
+		icon = GFX_focus_generic_full_social_mobilization
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -349,7 +367,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		cost = 10
-		icon = GFX_goal_unknown
+		icon = GFX_focus_generic_military_mission
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -596,7 +614,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		cost = 10
-		icon = GFX_goal_unknown
+		icon = GFX_focus_BEL_better_than_maginot
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -653,7 +671,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		cost = 10
-		icon = GFX_goal_unknown
+		icon = GFX_focus_BEL_better_than_maginot
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -1580,7 +1598,7 @@ focus_tree = {
 		x = 2
 		y = 2
 		cost = 10
-		icon = GFX_goal_unknown
+		icon = GFX_focus_generic_university_3
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -1599,7 +1617,7 @@ focus_tree = {
 		x = -3
 		y = 1
 		cost = 10
-		icon = GFX_goal_unknown
+		icon = GFX_focus_BEL_better_than_maginot
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {
@@ -1657,7 +1675,7 @@ focus_tree = {
 		x = 3
 		y = 1
 		cost = 10
-		icon = GFX_goal_unknown
+		icon = GFX_focus_BEL_better_than_maginot
 		continue_if_invalid = no
 		cancel_if_invalid = yes
 		prerequisite = {

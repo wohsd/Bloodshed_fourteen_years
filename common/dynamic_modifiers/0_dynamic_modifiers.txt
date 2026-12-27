@@ -203,3 +203,46 @@ kurdish_separatism = {
 	state_resources_factor = -0.33
 	disable_strategic_redeployment = 1
 }
+
+# ===== PRC 国策路线修正（KR式国家精神） =====
+PRC_Maoist_Line = {
+	icon = GFX_modifiers_Rectification_movement
+	enable = { always = yes }
+	political_power_factor = 0.10
+	stability_weekly_factor = 0.02
+	war_support_factor = 0.05
+	army_org_factor = 0.05
+}
+
+PRC_Comintern_Line = {
+	icon = GFX_modifiers_CHI_research_speed
+	enable = { always = yes }
+	research_speed_factor = 0.05
+	political_power_factor = 0.05
+	stability_weekly_factor = -0.01
+}
+
+PRC_United_Front_Line = {
+	icon = GFX_modifiers_generic_military_plans
+	enable = { always = yes }
+	war_support_factor = 0.10
+	stability_weekly_factor = 0.02
+	army_attack_factor = -0.05
+}
+
+PRC_Red_Army_Modernization = {
+	icon = GFX_modifiers_Combat_direction
+	enable = { always = yes }
+	army_org_factor = 0.05
+	breakthrough_factor = 0.05
+	planning_speed = 0.10
+	army_attack_factor = 0.05
+}
+
+PRC_Five_Year_Plan = {
+	icon = GFX_idea_Mass_production_movement
+	enable = { always = yes }
+	cic_construction_boost = 0.10
+	production_speed_industrial_complex_factor = 0.10
+	consumer_goods_factor = 0.03
+}

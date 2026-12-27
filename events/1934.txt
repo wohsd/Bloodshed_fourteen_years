@@ -18,9 +18,11 @@ unit_leader_event = {
 		}
     }
     immediate = {
-		PRC_MaoZeDong = {
-			unit_leader_event = {id=PRC_Generals.1}
-		}
+    	hidden_effect = {
+			PRC_MaoZeDong = {
+				unit_leader_event = {id=PRC_Generals.1}
+			}
+    	}
     } 
     
 	option = {
@@ -105,9 +107,11 @@ country_event = {
 		}
     }
     immediate = {
-	    PRC={
-			country_event = {id=PRC_1934.1}
-		}
+    	hidden_effect = {
+		    PRC={
+				country_event = {id=PRC_1934.1}
+			}
+    	}
     } 
     
 	option = {
@@ -126,369 +130,18 @@ country_event = {
 		}
     }
     immediate = {
-	    PRC={
-			country_event = {id=PRC_1934.2}
-		}
+    	hidden_effect = {
+		    PRC={
+				country_event = {id=PRC_1934.2}
+			}
+    	}
     } 
     
 	option = {
 		name = PRC_1934Hidden.1.a
 	}		
 }
-country_event = {
-	id = PRC_1934Hidden.3
-	hidden = yes
-	fire_only_once = yes
-    trigger = {
-		date < 1937.1.1
-		NOT={
-			PRC={
-				has_completed_focus = PRC_focus37
-			}
-		}
-		OR={
-			AND={
-				PRC={
-					is_ai = yes
-				}
-				date > 1935.9.17
-				date < 1935.9.19
-				has_global_flag = end_of_ChangZheng
-			}
-			
-			YUL = {
-				AND={
-					has_war = yes
-					PRC = {
-						is_ai = yes
-					}
-					PRC={
-						has_global_flag = end_of_ChangZheng
-					}
-					NOT = {
-						controls_province = 1829
-						PRC={
-							has_global_flag = define_of_ChangZheng
-						}
-					}
-				}
-			}
-		}
-    }
-    immediate = {
-		PRC={
-			delete_unit = {}
-		}
-		set_global_flag = fall_of_ChangZheng
-    } 
-    
-	option = {
-		name = PRC_1934Hidden.3.a
-		PRC = {
-			annex_country = {
-				target = NSA
-			}
-		
-		}
-		630={add_core_of=PRC}
-		655={add_core_of=PRC}
-		657={add_core_of=PRC}
-		677={add_core_of=PRC}
-		658={add_core_of=PRC}
-		629={add_core_of=PRC}
-
-		###湖南
-		260={transfer_state_to = RON}
-		264={transfer_state_to = RON}
-		265={transfer_state_to = RON}
-		271={transfer_state_to = RON}
-		272={transfer_state_to = RON}
-		284={transfer_state_to = RON}
-		287={transfer_state_to = RON}
-		296={transfer_state_to = RON}
-		299={transfer_state_to = RON}
-		300={transfer_state_to = RON}
-		305={transfer_state_to = RON}
-		308={transfer_state_to = RON}
-		315={transfer_state_to = RON}
-		316={transfer_state_to = RON}
-		587={transfer_state_to = RON}
-		607={transfer_state_to = RON}
-		608={transfer_state_to = RON}
-		611={transfer_state_to = RON}
-		612={transfer_state_to = RON}
-		672={transfer_state_to = RON}
-		###广西
-		673={transfer_state_to = ROC}
-		610={transfer_state_to = ROC}
-		324={transfer_state_to = ROC}
-		326={transfer_state_to = ROC}
-		331={transfer_state_to = ROC}
-
-		619={transfer_state_to = ROY}
-		275={transfer_state_to = ROS}
-
-		261={transfer_state_to = ROS}
-		243={transfer_state_to = ROS}
-		234={transfer_state_to = ROS}
-
-		606={transfer_state_to = CHI}
-		666={transfer_state_to = CHI}
-		593={transfer_state_to = CHI}
-		609={transfer_state_to = ROG}
-		661={transfer_state_to = ROG}
-
-		211={transfer_state_to = RHC}
-
-		hidden_effect = {
-			PRC = {
-				complete_national_focus = PRC_focus43
-			}
-			NSA_LiuZhiDan = {
-				set_nationality = PRC 
-			}
-			news_event = WorldNew.17
-
-		}
-		every_core_state = {
-			if = {
-				limit = {
-					AND={
-						is_core_of = PRC
-						NOT = {
-							state=655
-						}
-					}
-				}
-				transfer_state_to = CHI
-			}
-		}
-		every_core_state = {
-			if = {
-				limit = {
-					AND={
-						is_core_of = ROT
-					}
-				}
-				transfer_state_to = ROT
-			}
-		}
-		every_core_state = {
-			if = {
-				limit = {
-					AND={
-						is_core_of = ROS
-					}
-				}
-				transfer_state_to = ROS
-			}
-		}
-		every_core_state = {
-			if = {
-				limit = {
-					AND={
-						is_core_of = ROH
-					}
-				}
-				transfer_state_to = ROH
-			}
-		}
-		every_core_state = {
-			if = {
-				limit = {
-					AND={
-						is_core_of = ROY
-					}
-				}
-				transfer_state_to = ROY
-			}
-		}
-		every_core_state = {
-			if = {
-				limit = {
-					AND={
-						is_core_of = RON
-					}
-				}
-				transfer_state_to = RON
-			}
-		}
-		every_core_state = {
-			if = {
-				limit = {
-					AND={
-						is_core_of = ROC
-					}
-				}
-				transfer_state_to = ROC
-			}
-		}
-		every_core_state = {
-			if = {
-				limit = {
-					AND={
-						is_core_of = ROW
-					}
-				}
-				transfer_state_to = ROW
-			}
-		}
-		every_core_state = {
-			if = {
-				limit = {
-					AND={
-						is_core_of = YHC
-					}
-				}
-				transfer_state_to = YHC
-			}
-		}
-		every_core_state = {
-			if = {
-				limit = {
-					AND={
-						is_core_of = RDX
-					}
-				}
-				transfer_state_to = RDX
-			}
-		}
-		every_core_state = {
-			if = {
-				limit = {
-					AND={
-						is_core_of = LDC
-					}
-				}
-				transfer_state_to = LDC
-			}
-		}
-		
-		PRC={
-			white_peace =RHC
-			white_peace =YHC
-			white_peace =YUL
-			white_peace =CHI
-			white_peace =LDC
-			white_peace =ROC
-			white_peace =ROY
-			white_peace =ROH
-			white_peace =ROS
-			white_peace =ROT
-			white_peace =ROW
-			white_peace =RDX
-			white_peace =ROD
-			#country_event = CHI_1932.1
-		}
-		602={transfer_state_to = ROT}
-		204={transfer_state_to = RHC}
-		658={transfer_state_to = PRC}
-		687={transfer_state_to = RDX}
-		592={transfer_state_to = ROG}
-		
-		599={transfer_state_to = CHI}
-		589={transfer_state_to = CHI}
-		598={transfer_state_to = CHI}
-		582={transfer_state_to = CHI}
-		597={transfer_state_to = CHI}
-		593={transfer_state_to = CHI}
-		595={transfer_state_to = CHI}
-		661={transfer_state_to = CHI}
-		600={transfer_state_to = CHI}
-		161={transfer_state_to = YHC}
-
-		###CHI
-		280={transfer_state_to = CHI}
-		283={transfer_state_to = CHI}
-		304={transfer_state_to = CHI}
-		307={transfer_state_to = CHI}
-		309={transfer_state_to = CHI}
-		311={transfer_state_to = CHI}
-		317={transfer_state_to = CHI}
-		320={transfer_state_to = CHI}
-		325={transfer_state_to = CHI}
-		613={transfer_state_to = CHI}
-		614={transfer_state_to = CHI}
-		615={transfer_state_to = CHI}
-		616={transfer_state_to = CHI}
-		617={transfer_state_to = CHI}
-		618={transfer_state_to = CHI}
-		648={transfer_state_to = CHI}
-		###四川
-		239={transfer_state_to = ROW}
-		263={transfer_state_to = ROW}
-		620={transfer_state_to = ROW}
-		310={transfer_state_to = ROW}
-		277={transfer_state_to = ROW}
-		636={transfer_state_to = ROW}
-		639={transfer_state_to = ROW}
-		188={transfer_state_to = ROW}
-		627={transfer_state_to = ROW}
-		635={transfer_state_to = ROW}
-		637={transfer_state_to = ROW}
-		###RDX
-		229={transfer_state_to = RDX}
-		223={transfer_state_to = RDX}
-		183={transfer_state_to = RDX}
-		631={transfer_state_to = RDX}
-		632={transfer_state_to = RDX}
-		633={transfer_state_to = RDX}
-		634={transfer_state_to = RDX}
-		635={transfer_state_to = RDX}
-		637={transfer_state_to = RDX}
-		638={transfer_state_to = RDX}
-		640={transfer_state_to = RDX}
-		641={transfer_state_to = RDX}
-		
-		643={transfer_state_to = RDX}
-		644={transfer_state_to = RDX}
-		###LDC
-		141={transfer_state_to = LDC}
-		174={transfer_state_to = LDC}
-		623={transfer_state_to = LDC}
-		###YHC
-		132={transfer_state_to = YHC}
-		161={transfer_state_to = YHC}
-		624={transfer_state_to = YHC}
-		162={transfer_state_to = YHC}
-		625={transfer_state_to = YHC}
-		122={transfer_state_to = YHC}
-		149={transfer_state_to = YHC}
-		162={transfer_state_to = YHC}
-		190={transfer_state_to = YHC}
-
-		642={transfer_state_to = NSD}
-		CHI={
-			annex_country = {
-				target = JZZ
-			}
-			annex_country = {
-				target = ROH
-			}
-			annex_country = {
-				target = NHA
-			}
-			annex_country = {
-				target = PRH
-			}
-			annex_country = {
-				target = PRJ
-			}
-			annex_country = {
-				target = HZD
-			}
-			annex_country = {
-				target = SOX
-			}
-			annex_country = {
-				target = YGC
-			}
-		}
-		set_global_flag = fall_of_ChangZheng_end
-		clr_global_flag = fall_of_ChangZheng
-	}		
-}
-
+# 长征结算统一由 PRC_1935.20 执行。
 country_event = {
 	id = PRC_1934Hidden.4
 	hidden = yes
@@ -506,7 +159,9 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_of_GuangCan
+    	hidden_effect = {
+			set_global_flag = fall_of_GuangCan
+    	}
     } 
     
 	option = {
@@ -521,43 +176,23 @@ country_event = {
 	}		
 }
 
-country_event = {
-	id = PRC_1934Hidden.5
-	hidden = yes
-	fire_only_once = yes
-    trigger = {
-		PRC = {
-			AND={
-				has_war = yes
-				controls_province = 3938
-			}
-		}
-    }
-    immediate = {
-		set_global_flag = fall_of_ZunYi
-    } 
-    
-	option = {
-		name = PRC_1934Hidden.5.a
-		hidden_effect = {
-			PRC={
-				country_event = PRC_1934.4
-			}
-		}
-		clr_global_flag = fall_of_ZunYi
-	}		
-}
+# 遵义会议改由黎平会议安排，避免重复触发。
 
 country_event = {
 	id = PRC_1934Hidden.6
 	hidden = yes
 	fire_only_once = yes
     trigger = {
-		date > 1934.1.15
-		date < 1934.1.17
+        tag = PRC
+        date > 1934.1.15
+        date < 1935.1.1
+        NOT = { has_completed_focus = PRC_focus43 }
     }
+    mean_time_to_happen = { days = 3 }
     immediate = {
-		set_global_flag = fall_of_Liu
+    	hidden_effect = {
+			set_global_flag = fall_of_Liu
+    	}
     } 
     
 	option = {
@@ -594,7 +229,9 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_of_FuJiang
+    	hidden_effect = {
+			set_global_flag = fall_of_FuJiang
+    	}
     } 
     
 	option = {
@@ -620,6 +257,7 @@ country_event = {
 	hidden = yes
 	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } has_country_flag = bfy_zunyi has_active_mission = Long_march_mission5
 		PRC = {
 			OR = {
 				controls_province = 5250
@@ -628,12 +266,14 @@ country_event = {
 		}
     }
     immediate = {
-		PRC = {
-			country_event = {id=PRC_1934.7}
-			add_to_variable = {
-				Chi_Shui = 1
+    	hidden_effect = {
+			PRC = {
+				country_event = {id=PRC_1934.7}
+				add_to_variable = {
+					Chi_Shui = 1
+				}
 			}
-		}
+    	}
     } 
     
 	option = {
@@ -647,6 +287,7 @@ country_event = {
 	hidden = yes
 	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } has_country_flag = bfy_zunyi has_active_mission = Long_march_mission5
 		PRC = {
 			check_variable={
 				Chi_Shui > 0
@@ -658,12 +299,14 @@ country_event = {
 		}
     }
     immediate = {
-		PRC = {
-			country_event = {id=PRC_1934.8}
-			add_to_variable = {
-				Chi_Shui = 1
+    	hidden_effect = {
+			PRC = {
+				country_event = {id=PRC_1934.8}
+				add_to_variable = {
+					Chi_Shui = 1
+				}
 			}
-		}
+    	}
     } 
     
 	option = {
@@ -677,6 +320,7 @@ country_event = {
 	hidden = yes
 	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } has_country_flag = bfy_zunyi has_active_mission = Long_march_mission5
 		PRC = {
 			check_variable={
 				Chi_Shui > 1
@@ -688,12 +332,14 @@ country_event = {
 		}
     }
     immediate = {
-		PRC = {
-			country_event = {id=PRC_1934.9}
-			add_to_variable = {
-				Chi_Shui = 1
+    	hidden_effect = {
+			PRC = {
+				country_event = {id=PRC_1934.9}
+				add_to_variable = {
+					Chi_Shui = 1
+				}
 			}
-		}
+    	}
     } 
     
 	option = {
@@ -706,6 +352,7 @@ country_event = {
 	hidden = yes
 	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } has_country_flag = bfy_zunyi has_active_mission = Long_march_mission5
 		PRC = {
 			check_variable={
 				Chi_Shui > 2
@@ -717,12 +364,14 @@ country_event = {
 		}
     }
     immediate = {
-		PRC = {
-			country_event = {id=PRC_1934.10}
-			add_to_variable = {
-				Chi_Shui = 1
+    	hidden_effect = {
+			PRC = {
+				country_event = {id=PRC_1934.10}
+				add_to_variable = {
+					Chi_Shui = 1
+				}
 			}
-		}
+    	}
     } 
     
 	option = {
@@ -758,7 +407,9 @@ country_event = {
 country_event = {
 	id = PRC_1934Hidden.12
 	hidden = yes
+	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished }
 		PRC = {
 			AND={
 				has_war = yes
@@ -767,10 +418,12 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_1962
-		PRC = {
-			country_event = {id=PRC_SiFang.1}
-		}
+    	hidden_effect = {
+			set_global_flag = fall_1962
+			PRC = {
+				country_event = {id=PRC_SiFang.1}
+			}
+    	}
     } 
     
 	option = {
@@ -789,7 +442,9 @@ country_event = {
 country_event = {
 	id = PRC_1934Hidden.13
 	hidden = yes
+	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished }
 		PRC = {
 			AND={
 				has_war = yes
@@ -798,10 +453,12 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_5271
-		PRC = {
-			country_event = {id=PRC_1935.1}
-		}
+    	hidden_effect = {
+			set_global_flag = fall_5271
+			PRC = {
+				country_event = {id=PRC_1935.1}
+			}
+    	}
     } 
     
 	option = {
@@ -814,7 +471,9 @@ country_event = {
 country_event = {
 	id = PRC_1934Hidden.14
 	hidden = yes
+	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished }
 		PRC = {
 			AND={
 				has_war = yes
@@ -823,10 +482,12 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_3875
-		PRC = {
-			country_event = {id=PRC_1935.2}
-		}
+    	hidden_effect = {
+			set_global_flag = fall_3875
+			PRC = {
+				country_event = {id=PRC_1935.2}
+			}
+    	}
     } 
     
 	option = {
@@ -840,7 +501,9 @@ country_event = {
 country_event = {
 	id = PRC_1934Hidden.15
 	hidden = yes
+	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished }
 		PRC = {
 			AND={
 				has_war = yes
@@ -849,11 +512,13 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_1962
-		PRC = {
-			country_event = {id=PRC_1935.3}
-			country_event = {id=PRC_1935.4 days=2}
-		}
+    	hidden_effect = {
+			set_global_flag = fall_1962
+			PRC = {
+				country_event = {id=PRC_1935.3}
+				country_event = {id=PRC_1935.4 days=2}
+			}
+    	}
     } 
     
 	option = {
@@ -867,7 +532,9 @@ country_event = {
 country_event = {
 	id = PRC_1934Hidden.16
 	hidden = yes
+	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished }
 		PRC = {
 			AND={
 				has_war = yes
@@ -876,10 +543,12 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_3766
-		PRC = {
-			country_event = {id=PRC_1935.5 days=2}
-		}
+    	hidden_effect = {
+			set_global_flag = fall_3766
+			PRC = {
+				country_event = {id=PRC_1935.5 days=2}
+			}
+    	}
     } 
     
 	option = {
@@ -894,6 +563,7 @@ country_event = {
 	hidden = yes
 	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished }
 		PRC = {
 			AND={
 				has_war = yes
@@ -902,7 +572,9 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_of_1670
+    	hidden_effect = {
+			set_global_flag = fall_of_1670
+    	}
     } 
     
 	option = {
@@ -920,6 +592,7 @@ country_event = {
 	hidden = yes
 	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished }
 		PRC = {
 			AND={
 				has_war = yes
@@ -928,7 +601,9 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_of_3255
+    	hidden_effect = {
+			set_global_flag = fall_of_3255
+    	}
     } 
     
 	option = {
@@ -946,6 +621,7 @@ country_event = {
 	hidden = yes
 	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished }
 		PRC = {
 			AND={
 				has_war = yes
@@ -954,7 +630,9 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_of_2321
+    	hidden_effect = {
+			set_global_flag = fall_of_2321
+    	}
     } 
     
 	option = {
@@ -970,6 +648,7 @@ country_event = {
 	hidden = yes
 	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished }
 		PRC = {
 			AND={
 				has_war = yes
@@ -978,7 +657,9 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_of_2970
+    	hidden_effect = {
+			set_global_flag = fall_of_2970
+    	}
     } 
     
 	option = {
@@ -996,6 +677,7 @@ country_event = {
 	hidden = yes
 	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished }
 		PRC = {
 			AND={
 				has_war = yes
@@ -1004,7 +686,9 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_of_3915
+    	hidden_effect = {
+			set_global_flag = fall_of_3915
+    	}
     } 
     
 	option = {
@@ -1023,6 +707,7 @@ country_event = {
 	hidden = yes
 	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished }
 		PRC = {
 			AND={
 				has_war = yes
@@ -1034,7 +719,9 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_of_618
+    	hidden_effect = {
+			set_global_flag = fall_of_618
+    	}
     } 
     
 	option = {
@@ -1055,6 +742,7 @@ country_event = {
 	hidden = yes
 	fire_only_once = yes
     trigger = {
+		tag = PRC is_ai = no has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished }
 		PRC = {
 			AND={
 				has_war = yes
@@ -1063,7 +751,9 @@ country_event = {
 		}
     }
     immediate = {
-		set_global_flag = fall_of_5270
+    	hidden_effect = {
+			set_global_flag = fall_of_5270
+    	}
     } 
     
 	option = {
@@ -1131,32 +821,32 @@ country_event = {
 }
 country_event = {
 	id = PRC_1934.4
-	title =PRC_1934.4.t
-	desc = PRC_1934.4.d
-    #picture = 
 	fire_only_once = yes
+	title = bfy_march.3.t
+	desc = bfy_march.3.d
 	is_triggered_only = yes
-   
+	immediate = { set_country_flag = PRC_1934_4 remove_power_balance = { id = PRC_struggle_balance } }
 	option = {
-		name = PRC_1934.4.a
-		set_country_flag = PRC_1934_4
-		remove_power_balance = {
-			id = PRC_struggle_balance
-		}
-	    retire_character = PRC_BoGu
-retire_character = PRC_ZhangWengTian
-		retire_character = PRC_WangMing
-		add_country_leader_role = {
-			character = PRC_MaoZeDong
-			promote_leader = yes
-			country_leader = {
-				ideology = marxism
-				expire = "1965.1.1.1"
-				traits = {  }
-			}
-		}
+		name = bfy_march.3.a
+		ai_chance = { factor = 85 }
+		add_to_variable = { bfy_authority = 10 }
+		add_to_variable = { bfy_morale = 7 }
+		army_experience = 8
+		PRC_MaoZeDong = { promote_character = yes }
+		set_country_flag = bfy_zunyi
+		bfy_bound = yes
+	}
+	option = {
+		name = bfy_march.3.b
+		ai_chance = { factor = 15 }
+		add_to_variable = { bfy_supply = 12 }
+		add_to_variable = { bfy_strength = 2 }
+		add_political_power = 15
+		set_country_flag = bfy_zunyi
+		bfy_bound = yes
 	}
 }
+
 
 country_event = {
 	id = PRC_1934.5
@@ -1184,7 +874,9 @@ country_event = {
     #picture = 
 	fire_only_once = yes
 	is_triggered_only = yes
+ trigger = { tag = PRC NOT = { has_country_flag = bfy_nsa_formed } 656 = { OR = { is_owned_by = CGZ is_owned_by = YHC is_owned_by = NSA } } NOT = { has_country_flag = Long_march_finished } NOT = { has_completed_focus = PRC_focus43 } }
 	immediate = {
+        set_country_flag = bfy_nsa_formed
 		hidden_effect = {
 			656={
 				transfer_state_to = NSA
@@ -1278,7 +970,7 @@ country_event = {
 	option = {
 		name = PRC_1934.11.a
 		PRC = {
-			retire_character = PRC_DengPing
+			#retire_character = PRC_DengPing
 		}
 	}
 }
@@ -1322,13 +1014,15 @@ country_event = {
 		date > 1933.1.1
 	}
 	immediate = {
-		every_core_state = {
-			if = {
-				limit = { is_core_of=PRC }
-			}
-			add_dynamic_modifier = {
-				modifier = Eight_provincial_guerrillas
-				scope = CHI
+		hidden_effect = {
+			every_core_state = {
+				if = {
+					limit = { is_core_of=PRC }
+				}
+				add_dynamic_modifier = {
+					modifier = Eight_provincial_guerrillas
+					scope = CHI
+				}
 			}
 		}
 	}

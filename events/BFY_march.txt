@@ -1,0 +1,371 @@
+add_namespace = bfy_march
+
+country_event = {
+	id = bfy_march.1
+	title = bfy_march.1.t
+	desc = bfy_march.1.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.1.a
+		ai_chance = { factor = 80 }
+		add_to_variable = { bfy_supply = -4 }
+		add_to_variable = { bfy_morale = 6 }
+		country_event = { id = bfy_march.2 days = 5 }
+	}
+	option = {
+		name = bfy_march.1.b
+		ai_chance = { factor = 20 }
+		add_to_variable = { bfy_strength = 4 }
+		add_to_variable = { bfy_supply = -9 }
+		country_event = { id = bfy_march.2 days = 9 }
+	}
+}
+
+country_event = {
+	id = bfy_march.2
+	title = bfy_march.2.t
+	desc = bfy_march.2.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.2.a
+		ai_chance = { factor = 70 }
+		add_to_variable = { bfy_authority = 6 }
+		add_to_variable = { bfy_supply = -3 }
+		country_event = { id = PRC_1934.4 days = 8 }
+	}
+	option = {
+		name = bfy_march.2.b
+		ai_chance = { factor = 30 }
+		add_to_variable = { bfy_strength = 3 }
+		add_political_power = -10
+		country_event = { id = PRC_1934.4 days = 10 }
+	}
+}
+
+country_event = {
+	id = bfy_march.4
+	title = bfy_march.4.t
+	desc = bfy_march.4.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.4.a
+		ai_chance = { factor = 1 }
+		set_country_flag = bfy_joint
+		add_to_variable = { bfy_authority = 5 }
+		bfy_bound = yes
+	}
+}
+
+country_event = {
+	id = bfy_march.5
+	title = bfy_march.5.t
+	desc = bfy_march.5.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.5.a
+		ai_chance = { factor = 85 }
+		set_country_flag = bfy_liaison
+		add_to_variable = { bfy_authority = 4 }
+		bfy_receive = yes
+	}
+	option = {
+		name = bfy_march.5.b
+		ai_chance = { factor = 15 }
+		set_country_flag = bfy_liaison
+		add_to_variable = { bfy_strength = 3 }
+		add_to_variable = { bfy_supply = -6 }
+		country_event = { id = bfy_march.6 days = 5 }
+	}
+}
+
+country_event = { id = bfy_march.6 hidden = yes is_triggered_only = yes immediate = { bfy_receive = yes } }
+
+country_event = {
+	id = bfy_march.7
+	title = bfy_march.7.t
+	desc = bfy_march.7.d
+	is_triggered_only = yes
+	immediate = {
+		country_event = { id = bfy_march.9 days = 20 }
+		set_country_flag = bfy_prepare
+	}
+	option = {
+		name = bfy_march.7.a
+		ai_chance = { factor = 85 }
+		add_political_power = -15
+		add_to_variable = { bfy_authority = 8 }
+		set_country_flag = bfy_review
+		country_event = { id = bfy_march.8 days = 4 }
+	}
+	option = {
+		name = bfy_march.7.b
+		ai_chance = { factor = 15 }
+		add_to_variable = { bfy_supply = 6 }
+		country_event = { id = bfy_march.8 days = 12 }
+	}
+}
+
+country_event = {
+	id = bfy_march.8
+	title = bfy_march.8.t
+	desc = bfy_march.8.d
+	is_triggered_only = yes
+	immediate = {
+		remove_ideas = bfy_friction
+		set_country_flag = bfy_released
+		if = { limit = { has_country_flag = bfy_review }
+			add_stability = 0.02
+		}
+		if = { limit = { NOT = { has_character = NSA_LiuZhiDan } NOT = { NSA = { exists = yes } } }
+			recruit_character = NSA_LiuZhiDan
+		}
+		if = { limit = { NOT = { has_character = PRC_GaoGang } }
+			recruit_character = PRC_GaoGang
+		}
+	}
+	option = {
+		name = bfy_march.8.a
+		ai_chance = { factor = 75 }
+		army_experience = 8
+		add_manpower = 850
+		set_country_flag = bfy_local_army
+	}
+	option = {
+		name = bfy_march.8.b
+		ai_chance = { factor = 25 }
+		add_stability = 0.04
+		add_political_power = 20
+		set_country_flag = bfy_local_admin
+	}
+}
+
+country_event = {
+	id = bfy_march.9
+	title = bfy_march.9.t
+	desc = bfy_march.9.d
+	is_triggered_only = yes
+	immediate = {
+		set_country_flag = bfy_battle
+		add_ideas = bfy_defence
+	}
+	option = {
+		name = bfy_march.9.a
+		ai_chance = { factor = 70 }
+		set_country_flag = bfy_ambush
+		add_to_variable = { bfy_supply = -6 }
+	}
+	option = {
+		name = bfy_march.9.b
+		ai_chance = { factor = 30 }
+		set_country_flag = bfy_defensive
+		add_stability = 0.015
+	}
+}
+
+country_event = {
+	id = bfy_march.10
+	title = bfy_march.10.t
+	desc = bfy_march.10.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.10.a
+		ai_chance = { factor = 1 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 750 }
+		army_experience = 15
+		add_political_power = 25
+		set_country_flag = bfy_contact_rod
+	}
+}
+
+country_event = {
+	id = bfy_march.11
+	title = bfy_march.11.t
+	desc = bfy_march.11.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.11.a
+		ai_chance = { factor = 1 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 180 }
+		army_experience = 6
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = bfy_march.12
+	title = bfy_march.12.t
+	desc = bfy_march.12.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.12.a
+		ai_chance = { factor = 1 }
+		add_manpower = -700
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -150 }
+		set_country_flag = bfy_setback
+	}
+}
+
+country_event = {
+	id = bfy_march.13
+	title = bfy_march.13.t
+	desc = bfy_march.13.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.13.a
+		ai_chance = { factor = 1 }
+		add_stability = -0.04
+		add_manpower = -1200
+		set_country_flag = bfy_setback
+	}
+}
+
+country_event = {
+	id = bfy_march.14
+	title = bfy_march.14.t
+	desc = bfy_march.14.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.14.a
+		ai_chance = { factor = 1 }
+		add_manpower = 3200
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 850 }
+		army_experience = 15
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = bfy_march.15
+	title = bfy_march.15.t
+	desc = bfy_march.15.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.15.a
+		ai_chance = { factor = 1 }
+		add_manpower = 1500
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 350 }
+		army_experience = 7
+	}
+}
+
+country_event = {
+	id = bfy_march.16
+	title = bfy_march.16.t
+	desc = bfy_march.16.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.16.a
+		ai_chance = { factor = 1 }
+		army_experience = 3
+	}
+}
+
+country_event = {
+	id = bfy_march.17
+	title = bfy_march.17.t
+	desc = bfy_march.17.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.17.a
+		ai_chance = { factor = 1 }
+		add_manpower = -650
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -120 }
+		add_war_support = -0.015
+	}
+}
+
+country_event = { id = bfy_march.19 hidden = yes is_triggered_only = yes immediate = { bfy_west = yes } }
+
+country_event = {
+	id = bfy_march.18
+	title = bfy_march.18.t
+	desc = bfy_march.18.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.18.a
+		ai_chance = { factor = 1 }
+		add_manpower = -300
+		set_country_flag = { flag = bfy_west_delay days = 30 }
+	}
+}
+
+country_event = {
+	id = bfy_march.20
+	title = bfy_march.20.t
+	desc = bfy_march.20.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.20.a
+		ai_chance = { factor = 1 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 320 }
+		add_manpower = 250
+	}
+}
+
+country_event = {
+	id = bfy_march.21
+	title = bfy_march.21.t
+	desc = bfy_march.21.d
+	is_triggered_only = yes
+	option = {
+		name = bfy_march.21.a
+		ai_chance = { factor = 80 }
+		set_country_flag = bfy_mediate
+		if = { limit = { has_country_flag = bfy_front }
+			add_political_power = 20
+		} else = { add_political_power = -10 }
+		if = { limit = { has_country_flag = bfy_talk_ROD has_country_flag = bfy_talk_YHC }
+			add_stability = 0.04
+		} else = { add_stability = 0.01 }
+		country_event = { id = bfy_march.22 days = 12 }
+	}
+	option = {
+		name = bfy_march.21.b
+		ai_chance = { factor = 15 }
+		set_country_flag = bfy_autonomy
+		if = { limit = { has_country_flag = bfy_self }
+			add_manpower = 800
+		} else = { army_experience = 4 }
+		country_event = { id = bfy_march.22 days = 18 }
+	}
+	option = {
+		name = bfy_march.21.c
+		ai_chance = { factor = 5 }
+		set_country_flag = bfy_bargain
+		if = { limit = { has_country_flag = bfy_expand }
+			army_experience = 10
+		} else = { add_political_power = -15 }
+		country_event = { id = bfy_march.22 days = 20 }
+	}
+}
+
+country_event = {
+	id = bfy_march.22
+	title = bfy_march.22.t
+	desc = bfy_march.22.d
+	is_triggered_only = yes
+	immediate = {
+		set_country_flag = bfy_negotiated
+		if = { limit = { has_country_flag = bfy_mediate OR = { has_country_flag = bfy_talk_ROD has_country_flag = bfy_talk_YHC } }
+			add_political_power = 20 add_war_support = 0.02
+		}
+	}
+	option = {
+		name = bfy_march.22.a
+		ai_chance = { factor = 65 }
+		set_country_flag = bfy_cadres
+		army_experience = 8
+		if = { limit = { has_country_flag = bfy_autonomy }
+			add_stability = 0.02
+		}
+	}
+	option = {
+		name = bfy_march.22.b
+		ai_chance = { factor = 35 }
+		set_country_flag = bfy_pay
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 200 }
+		if = { limit = { has_country_flag = bfy_bargain }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 200 }
+		}
+	}
+}

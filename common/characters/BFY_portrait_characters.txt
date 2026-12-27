@@ -1,0 +1,509 @@
+characters = {
+	# 仅注册人物与肖像，登场时间及职务由历史或事件脚本决定。
+
+	CHI_QiuQingQuan = {
+		name = CHI_QiuQingQuan
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHI_QiuQingQuan.png"
+			}
+			army = {
+				large = "gfx/leaders/CHI_QiuQingQuan.png"
+			}
+		}
+	}
+
+	CHI_ZhenDongGuo = {
+		name = CHI_ZhenDongGuo
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHI_ZhenDongGuo.png"
+			}
+			army = {
+				large = "gfx/leaders/CHI_ZhenDongGuo.png"
+			}
+		}
+	}
+
+	CHI_DaiJiTao = {
+		name = CHI_DaiJiTao
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHI/CHI_DaiJiTao.png"
+				small = "gfx/interface/advisers/CHI_DaiJiTao.png"
+			}
+			army = {
+				large = "gfx/leaders/CHI/CHI_DaiJiTao.png"
+				small = "gfx/interface/advisers/CHI_DaiJiTao.png"
+			}
+		}
+	}
+
+	CHI_DuYuMing = {
+		name = CHI_DuYuMing
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHI/CHI_DuYuMing.png"
+			}
+			army = {
+				large = "gfx/leaders/CHI/CHI_DuYuMing.png"
+			}
+		}
+	}
+
+	CHI_FengZhiAng = {
+		name = CHI_FengZhiAng
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHI/CHI_FengZhiAng.png"
+			}
+			army = {
+				large = "gfx/leaders/CHI/CHI_FengZhiAng.png"
+			}
+		}
+	}
+
+	CHI_HuShi = {
+		name = CHI_HuShi
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHI/CHI_HuShi.png"
+			}
+			army = {
+				large = "gfx/leaders/CHI/CHI_HuShi.png"
+			}
+		}
+	}
+
+	CHI_liaoyaoxiang = {
+		name = CHI_liaoyaoxiang
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHI/CHI_liaoyaoxiang.png"
+			}
+			army = {
+				large = "gfx/leaders/CHI/CHI_liaoyaoxiang.png"
+			}
+		}
+	}
+
+	CHI_SunYuanLiang = {
+		name = CHI_SunYuanLiang
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHI/CHI_SunYuanLiang.png"
+			}
+			army = {
+				large = "gfx/leaders/CHI/CHI_SunYuanLiang.png"
+			}
+		}
+	}
+
+	CHI_ZhangFaKui = {
+		name = CHI_ZhangFaKui
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHI/CHI_ZhangFaKui.png"
+			}
+			army = {
+				large = "gfx/leaders/CHI/CHI_ZhangFaKui.png"
+			}
+		}
+	}
+
+	CHI_ZhangZiZhong = {
+		name = CHI_ZhangZiZhong
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHI/CHI_ZhangZiZhong.png"
+			}
+			army = {
+				large = "gfx/leaders/CHI/CHI_ZhangZiZhong.png"
+			}
+		}
+	}
+
+	CHI_ZouShuRen = {
+		name = CHI_ZouShuRen
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/CHI/CHI_ZouShuRen.png"
+			}
+			army = {
+				large = "gfx/leaders/CHI/CHI_ZouShuRen.png"
+			}
+		}
+	}
+
+	CHI_GuZhengGang = {
+		name = CHI_GuZhengGang
+		portraits = {
+			civilian = {
+				small = "gfx/interface/advisers/CHI_GuZhengGang.png"
+			}
+			army = {
+				small = "gfx/interface/advisers/CHI_GuZhengGang.png"
+			}
+		}
+	}
+
+	CHI_GuZhengLun = {
+		name = CHI_GuZhengLun
+		portraits = {
+			civilian = {
+				small = "gfx/interface/advisers/CHI_GuZhengLun.png"
+			}
+			army = {
+				small = "gfx/interface/advisers/CHI_GuZhengLun.png"
+			}
+		}
+	}
+
+	FRA_Jean_Decoux = {
+		name = FRA_Jean_Decoux
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/FRA/FRA_Jean_Decoux.png"
+			}
+			army = {
+				large = "gfx/leaders/FRA/FRA_Jean_Decoux.png"
+			}
+		}
+	}
+
+	JAP_Yoshinori_Shirakawa = {
+		name = JAP_Yoshinori_Shirakawa
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/JAP/JAP_Yoshinori_Shirakawa.png"
+			}
+			army = {
+				large = "gfx/leaders/JAP/JAP_Yoshinori_Shirakawa.png"
+			}
+		}
+	}
+
+	JAP_morihiro_higashikuni = {
+		name = JAP_morihiro_higashikuni
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/JAP/Portrait_Japan_Morihiro_Higashikuni.dds"
+			}
+			army = {
+				large = "gfx/leaders/JAP/Portrait_Japan_Morihiro_Higashikuni.dds"
+			}
+		}
+	}
+
+	JAP_nobuyoshi_muto = {
+		name = JAP_nobuyoshi_muto
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/JAP/Portrait_Japan_Nobuyoshi_Muto.dds"
+			}
+			army = {
+				large = "gfx/leaders/JAP/Portrait_Japan_Nobuyoshi_Muto.dds"
+			}
+		}
+	}
+
+	MCK_ZhangJingHui = {
+		name = MCK_ZhangJingHui
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/MCK/MCK_ZhangJingHui.png"
+			}
+			army = {
+				large = "gfx/leaders/MCK/MCK_ZhangJingHui.png"
+			}
+		}
+	}
+
+	NAC_LuoRongHeng = {
+		name = NAC_LuoRongHeng
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/NAC/NAC_LuoRongHeng.png"
+			}
+			army = {
+				large = "gfx/leaders/NAC/NAC_LuoRongHeng.png"
+			}
+		}
+	}
+
+	NAF_YangJingYu = {
+		name = NAF_YangJingYu
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/NAF/NAF_YangJingYu.png"
+			}
+			army = {
+				large = "gfx/leaders/NAF/NAF_YangJingYu.png"
+			}
+		}
+	}
+
+	NHA_XuXianQian = {
+		name = NHA_XuXianQian
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/NHA/NHA_XuXianQian.dds"
+			}
+			army = {
+				large = "gfx/leaders/NHA/NHA_XuXianQian.dds"
+			}
+		}
+	}
+
+	PCN_A_D_Bell = {
+		name = PCN_A_D_Bell
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PCN/PCN_A_D_Bell.png"
+			}
+			army = {
+				large = "gfx/leaders/PCN/PCN_A_D_Bell.png"
+			}
+		}
+	}
+
+	PCN_Harry_Edward_Arnhold = {
+		name = PCN_Harry_Edward_Arnhold
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PCN/PCN_Harry_Edward_Arnhold.png"
+			}
+			army = {
+				large = "gfx/leaders/PCN/PCN_Harry_Edward_Arnhold.png"
+			}
+		}
+	}
+
+	POR_Joao_Carlos_Craveiro_Lopes = {
+		name = POR_Joao_Carlos_Craveiro_Lopes
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/POR/POR_Joao_Carlos_Craveiro_Lopes.png"
+			}
+			army = {
+				large = "gfx/leaders/POR/POR_Joao_Carlos_Craveiro_Lopes.png"
+			}
+		}
+	}
+
+	PRC_GaoGang = {
+		name = PRC_GaoGang
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/GaoGang.png"
+			}
+			army = {
+				large = "gfx/leaders/GaoGang.png"
+			}
+		}
+	}
+
+	PRC_ChenYi = {
+		name = PRC_ChenYi
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/PRC_ChenYi.png"
+			}
+			army = {
+				large = "gfx/leaders/PRC/PRC_ChenYi.png"
+			}
+		}
+	}
+
+	PRC_DengXiaoPing = {
+		name = PRC_DengXiaoPing
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/PRC_DengXiaoPing.png"
+			}
+			army = {
+				large = "gfx/leaders/PRC/PRC_DengXiaoPing.png"
+			}
+		}
+	}
+
+	PRC_DuangDeCang = {
+		name = PRC_DuangDeCang
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/PRC_DuangDeCang.png"
+			}
+			army = {
+				large = "gfx/leaders/PRC/PRC_DuangDeCang.png"
+			}
+		}
+	}
+
+	PRC_HeKeQuan = {
+		name = PRC_HeKeQuan
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/PRC_HeKeQuan.png"
+			}
+			army = {
+				large = "gfx/leaders/PRC/PRC_HeKeQuan.png"
+			}
+		}
+	}
+
+	PRC_HeLong = {
+		name = PRC_HeLong
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/PRC_HeLong.png"
+			}
+			army = {
+				large = "gfx/leaders/PRC/PRC_HeLong.png"
+			}
+		}
+	}
+
+	PRC_SuYu = {
+		name = PRC_SuYu
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/PRC_SuYu.png"
+			}
+			army = {
+				large = "gfx/leaders/PRC/PRC_SuYu.png"
+			}
+		}
+	}
+
+	PRC_XiangYing = {
+		name = PRC_XiangYing
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/PRC_XiangYing.png"
+			}
+			army = {
+				large = "gfx/leaders/PRC/PRC_XiangYing.png"
+			}
+		}
+	}
+
+	PRC_YangShangKun = {
+		name = PRC_YangShangKun
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/PRC_YangShangKun.png"
+			}
+			army = {
+				large = "gfx/leaders/PRC/PRC_YangShangKun.png"
+			}
+		}
+	}
+
+	PRC_ZhangYunYi = {
+		name = PRC_ZhangYunYi
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/PRC_ZhangYunYi.png"
+			}
+			army = {
+				large = "gfx/leaders/PRC/PRC_ZhangYunYi.png"
+			}
+		}
+	}
+
+	PRC_ZhaoBoSheng = {
+		name = PRC_ZhaoBoSheng
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/PRC_ZhaoBoSheng.png"
+			}
+			army = {
+				large = "gfx/leaders/PRC/PRC_ZhaoBoSheng.png"
+			}
+		}
+	}
+
+	PRC_QiangXueSheng = {
+		name = PRC_QiangXueSheng
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/scientists/PRC_QiangXueSheng.png"
+			}
+			army = {
+				large = "gfx/leaders/scientists/PRC_QiangXueSheng.png"
+			}
+		}
+	}
+
+	PRC_MaoZeMing = {
+		name = PRC_MaoZeMing
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/PRC_MaoZeMing.png"
+			}
+			army = {
+				small = "gfx/interface/ideas/PRC_MaoZeMing.png"
+			}
+		}
+	}
+
+	PRK_Kim_Il_sung = {
+		name = PRK_Kim_Il_sung
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRK/PRK_Kim_Il_sung.png"
+			}
+			army = {
+				large = "gfx/leaders/PRK/PRK_Kim_Il_sung.png"
+			}
+		}
+	}
+
+	ROH_HeYingQing = {
+		name = ROH_HeYingQing
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/ROH/ROH_HeYingQing.png"
+			}
+			army = {
+				large = "gfx/leaders/ROH/ROH_HeYingQing.png"
+			}
+		}
+	}
+
+	ROQ_MaLin = {
+		name = ROQ_MaLin
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/ROQ/ROQ_MaLin.png"
+			}
+			army = {
+				large = "gfx/leaders/ROQ/ROQ_MaLin.png"
+			}
+		}
+	}
+
+	ROQ_MaJiYuang = {
+		name = ROQ_MaJiYuang
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/MaJiYuang.png"
+			}
+			army = {
+				large = "gfx/leaders/MaJiYuang.png"
+			}
+		}
+	}
+
+	USA_Douglas_MacArthur = {
+		name = USA_Douglas_MacArthur
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/USA/USA_Douglas_MacArthur.png"
+			}
+			army = {
+				large = "gfx/leaders/USA/USA_Douglas_MacArthur.png"
+			}
+		}
+	}
+}

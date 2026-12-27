@@ -780,7 +780,7 @@ PRC_mao_political_line = {
 			add_political_power = 50
 		}
 	}
-}  
+  
 	
 	Zhou_road = {
 		available = {
@@ -1244,14 +1244,12 @@ PRC_Buy_gun = {
 		}
 	}  
 }
+
+
 Long_march_decisions = {
 	Long_March_mobilization_meeting = {
-		available = {
-			
-		}
-		visible = {
-			
-		}
+		available = { has_completed_focus = PRC_focus38 NOT = { has_completed_focus = PRC_focus37 } NOT = { has_country_flag = Long_march_mission } NOT = { has_country_flag = Long_march_finished } NOT = { has_completed_focus = PRC_focus43 } date > 1934.10.14 }
+		visible = { NOT = { has_country_flag = Long_march_mission } NOT = { has_country_flag = Long_march_finished } }
 		cost = 25
 		days_remove= 55
 		fire_only_once = yes
@@ -1259,111 +1257,166 @@ Long_march_decisions = {
 			factor = 1
 		}
 		complete_effect = {
-			ROOT = {
-				become_exiled_in = { target = NSA legitimacy = 100}
-			}
-			606 = { Long_march_battle = yes } 
+			606 = { Long_march_battle = yes }
 			hidden_effect = {
 				country_event = {id=PRC_1934.6 days=124}
 				country_event = {id=PRC_1935.10 days=182}
 				country_event = {id=PRC_1935.11 days=320}
 			}
-			add_ideas = Chinese_red_army1
+			custom_effect_tooltip = bfy_march_war_tt
+			bfy_march_init = yes
 			PRC={
-				declare_war_on = {
-					target = CHI
-					type = annex_everything
-				} 
-				declare_war_on = {
-					target = YHC
-					type = annex_everything
-				} 
-				declare_war_on = {
-					target = JZZ
-					type = annex_everything
-				} 
-				declare_war_on = {
-					target = LDC
-					type = annex_everything
+				if = { limit = { CHI = { exists = yes } NOT = { has_war_with = CHI } NOT = { is_in_faction_with = CHI } }
+					set_country_flag = bfy_march_war_CHI
+					declare_war_on = {
+						target = CHI
+						type = annex_everything
+					}
 				}
-				declare_war_on = {
-					target = YUL
-					type = annex_everything
+				if = { limit = { YHC = { exists = yes } NOT = { has_war_with = YHC } NOT = { is_in_faction_with = YHC } }
+					set_country_flag = bfy_march_war_YHC
+					declare_war_on = {
+						target = YHC
+						type = annex_everything
+					}
 				}
-				declare_war_on = {
-					target = HZD
-					type = annex_everything
+				if = { limit = { JZZ = { exists = yes } NOT = { has_war_with = JZZ } NOT = { is_in_faction_with = JZZ } }
+					set_country_flag = bfy_march_war_JZZ
+					declare_war_on = {
+						target = JZZ
+						type = annex_everything
+					}
 				}
-				declare_war_on = {
-					target = ROC
-					type = annex_everything
-				} 
-				declare_war_on = {
-					target = ROH
-					type = annex_everything
-				} 
-				declare_war_on = {
-					target = ROS
-					type = annex_everything
+				if = { limit = { LDC = { exists = yes } NOT = { has_war_with = LDC } NOT = { is_in_faction_with = LDC } }
+					set_country_flag = bfy_march_war_LDC
+					declare_war_on = {
+						target = LDC
+						type = annex_everything
+					}
 				}
-				declare_war_on = {
-					target = ROY
-					type = annex_everything
+				if = { limit = { YUL = { exists = yes } NOT = { has_war_with = YUL } NOT = { is_in_faction_with = YUL } }
+					set_country_flag = bfy_march_war_YUL
+					declare_war_on = {
+						target = YUL
+						type = annex_everything
+					}
 				}
-				declare_war_on = {
-					target = RYS
-					type = annex_everything
+				if = { limit = { HZD = { exists = yes } NOT = { has_war_with = HZD } NOT = { is_in_faction_with = HZD } }
+					set_country_flag = bfy_march_war_HZD
+					declare_war_on = {
+						target = HZD
+						type = annex_everything
+					}
 				}
-				declare_war_on = {
-					target = ROW
-					type = annex_everything
+				if = { limit = { ROC = { exists = yes } NOT = { has_war_with = ROC } NOT = { is_in_faction_with = ROC } }
+					set_country_flag = bfy_march_war_ROC
+					declare_war_on = {
+						target = ROC
+						type = annex_everything
+					}
 				}
-				declare_war_on = {
-					target = ROT
-					type = annex_everything
+				if = { limit = { ROH = { exists = yes } NOT = { has_war_with = ROH } NOT = { is_in_faction_with = ROH } }
+					set_country_flag = bfy_march_war_ROH
+					declare_war_on = {
+						target = ROH
+						type = annex_everything
+					}
 				}
-				declare_war_on = {
-					target = RHC
-					type = annex_everything
-				} 
-				declare_war_on = {
-					target = RDX
-					type = annex_everything
+				if = { limit = { ROS = { exists = yes } NOT = { has_war_with = ROS } NOT = { is_in_faction_with = ROS } }
+					set_country_flag = bfy_march_war_ROS
+					declare_war_on = {
+						target = ROS
+						type = annex_everything
+					}
+				}
+				if = { limit = { ROY = { exists = yes } NOT = { has_war_with = ROY } NOT = { is_in_faction_with = ROY } }
+					set_country_flag = bfy_march_war_ROY
+					declare_war_on = {
+						target = ROY
+						type = annex_everything
+					}
+				}
+				if = { limit = { RYS = { exists = yes } NOT = { has_war_with = RYS } NOT = { is_in_faction_with = RYS } }
+					set_country_flag = bfy_march_war_RYS
+					declare_war_on = {
+						target = RYS
+						type = annex_everything
+					}
+				}
+				if = { limit = { ROW = { exists = yes } NOT = { has_war_with = ROW } NOT = { is_in_faction_with = ROW } }
+					set_country_flag = bfy_march_war_ROW
+					declare_war_on = {
+						target = ROW
+						type = annex_everything
+					}
+				}
+				if = { limit = { ROT = { exists = yes } NOT = { has_war_with = ROT } NOT = { is_in_faction_with = ROT } }
+					set_country_flag = bfy_march_war_ROT
+					declare_war_on = {
+						target = ROT
+						type = annex_everything
+					}
+				}
+				if = { limit = { RHC = { exists = yes } NOT = { has_war_with = RHC } NOT = { is_in_faction_with = RHC } }
+					set_country_flag = bfy_march_war_RHC
+					declare_war_on = {
+						target = RHC
+						type = annex_everything
+					}
+				}
+				if = { limit = { RDX = { exists = yes } NOT = { has_war_with = RDX } NOT = { is_in_faction_with = RDX } }
+					set_country_flag = bfy_march_war_RDX
+					declare_war_on = {
+						target = RDX
+						type = annex_everything
+					}
 				}
 				# 按用户要求：长征不对粤系（ROG）宣战
-			}
-			PRH={  
-				add_to_war = {
-					targeted_alliance = ROOT
-					enemy = CHI
-					hostility_reason = asked_to_join
+				# 若 ROG 因阵营/同盟被卷入战争，立即与其单独停战
+				if = {
+					limit = { has_war_with = ROG }
+					white_peace = ROG
 				}
 			}
-			NHA={
-				add_to_war = {
-					targeted_alliance = ROOT
-					enemy = CHI
-					hostility_reason = asked_to_join
+			if = { limit = { PRH = { exists = yes } has_war_with = CHI }
+				PRH={
+					add_to_war = {
+						targeted_alliance = ROOT
+						enemy = CHI
+						hostility_reason = asked_to_join
+					}
 				}
 			}
-			PRQ={
-				add_to_war = {
-					targeted_alliance = ROOT
-					enemy = CHI
-					hostility_reason = asked_to_join
+			if = { limit = { NHA = { exists = yes } has_war_with = CHI }
+				NHA={
+					add_to_war = {
+						targeted_alliance = ROOT
+						enemy = CHI
+						hostility_reason = asked_to_join
+					}
 				}
 			}
-			PRJ={
-				add_to_war = {
-					targeted_alliance = ROOT
-					enemy = CHI
-					hostility_reason = asked_to_join
+			if = { limit = { PRQ = { exists = yes } has_war_with = CHI }
+				PRQ={
+					add_to_war = {
+						targeted_alliance = ROOT
+						enemy = CHI
+						hostility_reason = asked_to_join
+					}
+				}
+			}
+			if = { limit = { PRJ = { exists = yes } has_war_with = CHI }
+				PRJ={
+					add_to_war = {
+						targeted_alliance = ROOT
+						enemy = CHI
+						hostility_reason = asked_to_join
+					}
 				}
 			}
 			hidden_effect = {
 				country_event = {id=PRC_1934.5 days=5}
 			}
-			set_country_flag = Long_march_mission
 		}
 		remove_effect = {
 		}
@@ -1380,8 +1433,8 @@ Long_march_decisions = {
 		ai_will_do = {
 			factor = 1
 		}
-		complete_effect = { 
-			
+		complete_effect = {
+			add_to_variable = { bfy_supply = -12 } add_to_variable = { bfy_morale = 4 } bfy_bound = yes
 			swap_ideas = {
 				remove_idea = Chinese_red_army1
 				add_idea = Chinese_red_army2
@@ -1408,38 +1461,43 @@ Long_march_decisions = {
 					}
 				}
 			}
-
-
 		}
+		cancel_trigger = { OR = { has_country_flag = Long_march_finished has_country_flag = bfy_contact } }
 		days_mission_timeout = 25
 		activation = {
-			has_country_flag = Long_march_mission
+			has_country_flag = Long_march_mission has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no
+			NOT = { has_country_flag = bfy_contact }
 		}
 		visible = {
-			 
-		}	
-		modifier = { 
-			
-		}	
+		}
+		modifier = {
+		}
 		fixed_random_seed = no
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
-			add_manpower = -5000
-			add_war_support = -0.05
+			# 信丰：突破第一道封锁线（1934.10）
+			add_manpower = -2500
+			add_war_support = -0.03
 			set_country_flag = Long_march_mission0
-		} 
+			add_to_variable = { bfy_strength = -4 }
+			add_to_variable = { bfy_supply = -4 }
+			add_to_variable = { bfy_morale = -6 }
+			add_to_variable = { bfy_authority = -3 }
+			bfy_attrition = yes
+		}
 		complete_effect = {
 			if = {
 				limit = { NOT = { has_country_flag = Long_march_finished } }
 				608 = { Long_march_battle = yes }
-				add_manpower = 1000
-				add_war_support = 0.05
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1000
-					producer = PRC
-				}
+				add_to_variable = { bfy_strength = -2 }
+				add_to_variable = { bfy_supply = -4 }
+				add_to_variable = { bfy_morale = 3 }
+				add_to_variable = { bfy_authority = 2 }
+				bfy_attrition = yes
+				add_to_variable = { bfy_legs = 1 }
+				add_war_support = 0.005
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 120 }
 			}
 			set_country_flag = Long_march_mission0
 		}
@@ -1463,32 +1521,39 @@ Long_march_decisions = {
 				}
 			}
 		}
+		cancel_trigger = { OR = { has_country_flag = Long_march_finished has_country_flag = bfy_contact } }
 		days_mission_timeout = 25
 		activation = {
-			has_country_flag = Long_march_mission0
+			has_country_flag = Long_march_mission0 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no
+			NOT = { has_country_flag = bfy_contact }
 		}
 		visible = {
-			
-		}		
+		}
 		fixed_random_seed = no
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
-			add_manpower = -5000
-			add_war_support = -0.05
+			# 汝城：突破第二道封锁线
+			add_manpower = -3000
+			add_war_support = -0.03
 			set_country_flag = Long_march_mission1
+			add_to_variable = { bfy_strength = -5 }
+			add_to_variable = { bfy_supply = -4 }
+			add_to_variable = { bfy_morale = -6 }
+			add_to_variable = { bfy_authority = -3 }
+			bfy_attrition = yes
 		}
 		complete_effect = {
 			if = {
 				limit = { NOT = { has_country_flag = Long_march_finished } }
 				607 = { Long_march_battle = yes }
-				add_manpower = 1000
-				add_war_support = 0.05
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1000
-					producer = PRC
-				}
+				add_to_variable = { bfy_strength = -2 }
+				add_to_variable = { bfy_supply = -4 }
+				add_to_variable = { bfy_morale = 3 }
+				add_to_variable = { bfy_authority = 2 }
+				bfy_attrition = yes
+				add_to_variable = { bfy_legs = 1 }
+				add_war_support = 0.005
 			}
 			set_country_flag = Long_march_mission1
 		}
@@ -1512,31 +1577,39 @@ Long_march_decisions = {
 				}
 			}
 		}
+		cancel_trigger = { OR = { has_country_flag = Long_march_finished has_country_flag = bfy_contact } }
 		days_mission_timeout = 30
 		activation = {
-			has_country_flag = Long_march_mission1
+			has_country_flag = Long_march_mission1 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no
+			NOT = { has_country_flag = bfy_contact }
 		}
 		visible = {
-		}		
+		}
 		fixed_random_seed = no
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
-			add_manpower = -5000
-			add_war_support = -0.05
+			# 宜章：突破第三道封锁线
+			add_manpower = -3500
+			add_war_support = -0.04
 			set_country_flag = Long_march_mission2
+			add_to_variable = { bfy_strength = -5 }
+			add_to_variable = { bfy_supply = -5 }
+			add_to_variable = { bfy_morale = -6 }
+			add_to_variable = { bfy_authority = -3 }
+			bfy_attrition = yes
 		}
 		complete_effect = {
 			if = {
 				limit = { NOT = { has_country_flag = Long_march_finished } }
 				611 = { Long_march_battle = yes }
-				add_manpower = 1000
-				add_war_support = 0.05
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1000
-					producer = PRC
-				}
+				add_to_variable = { bfy_strength = -2 }
+				add_to_variable = { bfy_supply = -5 }
+				add_to_variable = { bfy_morale = 3 }
+				add_to_variable = { bfy_authority = 2 }
+				bfy_attrition = yes
+				add_to_variable = { bfy_legs = 1 }
+				add_war_support = 0.005
 			}
 			set_country_flag = Long_march_mission2
 		}
@@ -1560,31 +1633,40 @@ Long_march_decisions = {
 				}
 			}
 		}
+		cancel_trigger = { OR = { has_country_flag = Long_march_finished has_country_flag = bfy_contact } }
 		days_mission_timeout = 30
 		activation = {
-			has_country_flag = Long_march_mission2
+			has_country_flag = Long_march_mission2 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no
+			NOT = { has_country_flag = bfy_contact }
 		}
 		visible = {
-		}		
+		}
 		fixed_random_seed = no
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
-			add_manpower = -5000
-			add_war_support = -0.05
+			# 道县：强渡潇水
+			add_manpower = -3500
+			add_war_support = -0.04
 			set_country_flag = Long_march_mission3
+			add_to_variable = { bfy_strength = -5 }
+			add_to_variable = { bfy_supply = -5 }
+			add_to_variable = { bfy_morale = -6 }
+			add_to_variable = { bfy_authority = -3 }
+			bfy_attrition = yes
 		}
 		complete_effect = {
 			if = {
 				limit = { NOT = { has_country_flag = Long_march_finished } }
 				610 = { Long_march_battle = yes }
-				add_manpower = 1000
-				add_war_support = 0.05
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1000
-					producer = PRC
-				}
+				add_to_variable = { bfy_strength = -2 }
+				add_to_variable = { bfy_supply = -5 }
+				add_to_variable = { bfy_morale = 3 }
+				add_to_variable = { bfy_authority = 2 }
+				bfy_attrition = yes
+				add_to_variable = { bfy_legs = 1 }
+				add_war_support = 0.005
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 150 }
 			}
 			set_country_flag = Long_march_mission3
 		}
@@ -1608,37 +1690,47 @@ Long_march_decisions = {
 				}
 			}
 		}
+		cancel_trigger = { OR = { has_country_flag = Long_march_finished has_country_flag = bfy_contact } }
 		days_mission_timeout = 30
 		activation = {
-			has_country_flag = Long_march_mission3
+			has_country_flag = Long_march_mission3 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no
+			NOT = { has_country_flag = bfy_contact }
 		}
 		visible = {
-		}		
+		}
 		fixed_random_seed = no
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
-			616 = { Long_march_battle = yes } 
-			275 = { Long_march_battle = yes } 
-			617 = { Long_march_battle = yes } 
-			618 = { Long_march_battle = yes } 
-			304 = { Long_march_battle = yes }
-			add_manpower = -5000
-			add_war_support = -0.05
-			set_country_flag = Long_march_mission3
+			# 兴安：湘江战役，中央红军由8.6万锐减至3万，损失最惨重
+			add_manpower = -15000
+			add_war_support = -0.1
+			add_stability = -0.05
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1500
+			}
+			set_country_flag = Long_march_mission4
+			add_to_variable = { bfy_strength = -23 }
+			add_to_variable = { bfy_supply = -9 }
+			add_to_variable = { bfy_morale = -6 }
+			add_to_variable = { bfy_authority = -3 }
+			bfy_attrition = yes
+			country_event = { id = bfy_march.1 }
 		}
 		complete_effect = {
 			if = {
 				limit = { NOT = { has_country_flag = Long_march_finished } }
-				add_manpower = 1000
-				add_war_support = 0.05
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1000
-					producer = PRC
-				}
+				add_to_variable = { bfy_strength = -12 }
+				add_to_variable = { bfy_supply = -9 }
+				add_to_variable = { bfy_morale = 3 }
+				add_to_variable = { bfy_authority = 2 }
+				bfy_attrition = yes
+				add_to_variable = { bfy_legs = 1 }
+				add_war_support = 0.005
+				country_event = { id = bfy_march.1 }
 			}
-			set_country_flag = Long_march_mission3
+			set_country_flag = Long_march_mission4
 		}
 	}
 	Long_march_mission5 = {
@@ -1663,35 +1755,45 @@ Long_march_decisions = {
 				}
 			}
 		}
-		days_mission_timeout = 245
+		cancel_trigger = { OR = { has_country_flag = Long_march_finished has_country_flag = bfy_contact } }
+		days_mission_timeout = 105
 		activation = {
-			has_country_flag = Long_march_mission3
+			has_country_flag = Long_march_mission4 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no has_country_flag = bfy_zunyi
+			NOT = { has_country_flag = bfy_contact }
 		}
 		visible = {
-		}		
+		}
 		fixed_random_seed = no
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
-			add_manpower = -5000
+			# 遵义/赤水：四渡赤水与遵义会议受挫
+			add_manpower = -4000
 			add_war_support = -0.05
+			add_stability = -0.03
 			set_country_flag = Long_march_mission5
+			add_to_variable = { bfy_strength = -5 }
+			add_to_variable = { bfy_supply = -7 }
+			add_to_variable = { bfy_morale = -6 }
+			add_to_variable = { bfy_authority = -3 }
+			bfy_attrition = yes
 		}
 		complete_effect = {
 			if = {
 				limit = { NOT = { has_country_flag = Long_march_finished } }
 				263 = { Long_march_battle = yes }
-				add_manpower = 1000
-				add_war_support = 0.05
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1000
-					producer = PRC
-				}
+				add_to_variable = { bfy_strength = -2 }
+				add_to_variable = { bfy_supply = -7 }
+				add_to_variable = { bfy_morale = 3 }
+				add_to_variable = { bfy_authority = 2 }
+				bfy_attrition = yes
+				add_to_variable = { bfy_legs = 1 }
+				add_war_support = 0.005
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 220 }
 			}
 			set_country_flag = Long_march_mission5
 		}
-	} 
+	}
 	Long_march_mission6 = {
 		icon = generic_civil_support
 		available = {
@@ -1705,30 +1807,38 @@ Long_march_decisions = {
 				}
 			}
 		}
-		days_mission_timeout = 135
+		cancel_trigger = { OR = { has_country_flag = Long_march_finished has_country_flag = bfy_contact } }
+		days_mission_timeout = 65
 		activation = {
-			has_country_flag = Long_march_mission5
+			has_country_flag = Long_march_mission5 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no
+			NOT = { has_country_flag = bfy_contact }
 		}
 		visible = {
-		}		
+		}
 		fixed_random_seed = no
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
-			add_manpower = -5000
-			add_war_support = -0.05
+			# 皎平渡：巧渡金沙江
+			add_manpower = -2500
+			add_war_support = -0.04
 			set_country_flag = Long_march_mission6
+			add_to_variable = { bfy_strength = -4 }
+			add_to_variable = { bfy_supply = -4 }
+			add_to_variable = { bfy_morale = -6 }
+			add_to_variable = { bfy_authority = -3 }
+			bfy_attrition = yes
 		}
 		complete_effect = {
 			if = {
 				limit = { NOT = { has_country_flag = Long_march_finished } }
-				add_manpower = 1000
-				add_war_support = 0.05
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1000
-					producer = PRC
-				}
+				add_to_variable = { bfy_strength = -1 }
+				add_to_variable = { bfy_supply = -4 }
+				add_to_variable = { bfy_morale = 3 }
+				add_to_variable = { bfy_authority = 2 }
+				bfy_attrition = yes
+				add_to_variable = { bfy_legs = 1 }
+				add_war_support = 0.005
 			}
 			set_country_flag = Long_march_mission6
 		}
@@ -1746,30 +1856,38 @@ Long_march_decisions = {
 				}
 			}
 		}
+		cancel_trigger = { OR = { has_country_flag = Long_march_finished has_country_flag = bfy_contact } }
 		days_mission_timeout = 35
 		activation = {
-			has_country_flag = Long_march_mission6
+			has_country_flag = Long_march_mission6 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no
+			NOT = { has_country_flag = bfy_contact }
 		}
 		visible = {
-		}		
+		}
 		fixed_random_seed = no
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
-			add_manpower = -5000
+			# 泸定：飞夺泸定桥，失败则重蹈石达开覆辙
+			add_manpower = -3000
 			add_war_support = -0.05
 			set_country_flag = Long_march_mission7
+			add_to_variable = { bfy_strength = -5 }
+			add_to_variable = { bfy_supply = -5 }
+			add_to_variable = { bfy_morale = -6 }
+			add_to_variable = { bfy_authority = -3 }
+			bfy_attrition = yes
 		}
 		complete_effect = {
 			if = {
 				limit = { NOT = { has_country_flag = Long_march_finished } }
-				add_manpower = 1000
-				add_war_support = 0.05
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1000
-					producer = PRC
-				}
+				add_to_variable = { bfy_strength = -2 }
+				add_to_variable = { bfy_supply = -5 }
+				add_to_variable = { bfy_morale = 3 }
+				add_to_variable = { bfy_authority = 2 }
+				bfy_attrition = yes
+				add_to_variable = { bfy_legs = 1 }
+				add_war_support = 0.005
 			}
 			set_country_flag = Long_march_mission7
 		}
@@ -1787,51 +1905,43 @@ Long_march_decisions = {
 				}
 			}
 		}
+		cancel_trigger = { OR = { has_country_flag = Long_march_finished has_country_flag = bfy_contact } }
 		days_mission_timeout = 50
 		activation = {
-			has_country_flag = Long_march_mission7
+			has_country_flag = Long_march_mission7 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no
+			NOT = { has_country_flag = bfy_contact }
 		}
 		visible = {
-		}		
+		}
 		fixed_random_seed = no
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
-			add_manpower = -5000
-			add_war_support = -0.05
+			# 达维：翻越夹金山，高原冻饿减员
+			add_manpower = -6000
+			add_war_support = -0.04
 			set_country_flag = Long_march_mission8
+			add_to_variable = { bfy_strength = -8 }
+			add_to_variable = { bfy_supply = -9 }
+			add_to_variable = { bfy_morale = -6 }
+			add_to_variable = { bfy_authority = -3 }
+			bfy_attrition = yes
 		}
 		complete_effect = {
 			if = {
 				limit = { NOT = { has_country_flag = Long_march_finished } }
-				687={
-					transfer_state_to = PRC
-				}
-				634={
-					transfer_state_to = NSD
-				}
-				602={
-					transfer_state_to = ROT
-				}
-				204={
-					transfer_state_to = RHC
-				}
-				add_manpower = 1000
-				add_war_support = 0.05
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1000
-					producer = PRC
-				}
+				set_country_flag = bfy_maogong
+				add_to_variable = { bfy_strength = -4 }
+				add_to_variable = { bfy_supply = -9 }
+				add_to_variable = { bfy_morale = 3 }
+				add_to_variable = { bfy_authority = 2 }
+				bfy_attrition = yes
+				add_to_variable = { bfy_legs = 1 }
+				add_war_support = 0.005
 			}
 			set_country_flag = Long_march_mission8
 		}
 	}
-
-
-
-
-
 	Long_march_mission9 = {
 		icon = generic_civil_support
 		available = {
@@ -1845,9 +1955,11 @@ Long_march_decisions = {
 				}
 			}
 		}
+		cancel_trigger = { OR = { has_country_flag = Long_march_finished has_country_flag = bfy_contact } }
 		days_mission_timeout = 55
 		activation = {
-			has_country_flag = Long_march_mission8
+			has_country_flag = Long_march_mission8 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no
+			NOT = { has_country_flag = bfy_contact }
 		}
 		visible = {
 		}
@@ -1855,26 +1967,35 @@ Long_march_decisions = {
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
-			add_manpower = -5000
+			# 包座：过草地，沼泽饥寒造成大量非战斗减员
+			add_manpower = -8000
 			add_war_support = -0.05
+			add_stability = -0.03
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
 			set_country_flag = Long_march_mission9
+			add_to_variable = { bfy_strength = -10 }
+			add_to_variable = { bfy_supply = -12 }
+			add_to_variable = { bfy_morale = -6 }
+			add_to_variable = { bfy_authority = -3 }
+			bfy_attrition = yes
 		}
 		complete_effect = {
 			if = {
 				limit = { NOT = { has_country_flag = Long_march_finished } }
-				add_manpower = 1000
-				add_war_support = 0.05
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1000
-					producer = PRC
-				}
+				add_to_variable = { bfy_strength = -5 }
+				add_to_variable = { bfy_supply = -12 }
+				add_to_variable = { bfy_morale = 3 }
+				add_to_variable = { bfy_authority = 2 }
+				bfy_attrition = yes
+				add_to_variable = { bfy_legs = 1 }
+				add_war_support = 0.005
 			}
 			set_country_flag = Long_march_mission9
 		}
 	}
-
-
 	Long_march_mission10 = {
 		icon = generic_civil_support
 		available = {
@@ -1888,9 +2009,11 @@ Long_march_decisions = {
 				}
 			}
 		}
+		cancel_trigger = { OR = { has_country_flag = Long_march_finished has_country_flag = bfy_contact } }
 		days_mission_timeout = 55
 		activation = {
-			has_country_flag = Long_march_mission9
+			has_country_flag = Long_march_mission9 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no
+			NOT = { has_country_flag = bfy_contact }
 		}
 		visible = {
 		}
@@ -1898,20 +2021,29 @@ Long_march_decisions = {
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
-			add_manpower = -5000
-			add_war_support = -0.05
+			# 腊子口：突破天险腊子口
+			add_manpower = -2500
+			add_war_support = -0.03
 			set_country_flag = Long_march_mission10
+			add_to_variable = { bfy_strength = -5 }
+			add_to_variable = { bfy_supply = -5 }
+			add_to_variable = { bfy_morale = -6 }
+			add_to_variable = { bfy_authority = -3 }
+			bfy_attrition = yes
+			set_country_flag = bfy_approach
 		}
 		complete_effect = {
 			if = {
 				limit = { NOT = { has_country_flag = Long_march_finished } }
-				add_manpower = 1000
-				add_war_support = 0.05
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1000
-					producer = PRC
-				}
+				add_to_variable = { bfy_strength = -2 }
+				add_to_variable = { bfy_supply = -5 }
+				add_to_variable = { bfy_morale = 3 }
+				add_to_variable = { bfy_authority = 2 }
+				bfy_attrition = yes
+				add_to_variable = { bfy_legs = 1 }
+				add_war_support = 0.005
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 130 }
+				set_country_flag = bfy_approach
 			}
 			set_country_flag = Long_march_mission10
 		}
@@ -1923,15 +2055,16 @@ Long_march_decisions = {
 				has_country_flag = Long_march_finished
 				PRC = {
 					AND={
-						has_war = yes
 						controls_province = 1829
 					}
 				}
 			}
 		}
+		cancel_trigger = { has_country_flag = Long_march_finished }
 		days_mission_timeout = 45
 		activation = {
-			has_country_flag = Long_march_mission10
+			has_country_flag = Long_march_mission10 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no
+			NOT = { has_country_flag = bfy_contact }
 		}
 		visible = {
 		}
@@ -1939,1174 +2072,457 @@ Long_march_decisions = {
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
-			add_manpower = -5000
-			add_war_support = -0.05
+			# 吴起镇：抵达陕北，长征结束
+			add_manpower = -1500
+			add_war_support = -0.02
+			add_to_variable = { bfy_strength = -3 }
+			add_to_variable = { bfy_supply = -2 }
+			add_to_variable = { bfy_morale = -6 }
+			add_to_variable = { bfy_authority = -3 }
+			bfy_attrition = yes set_country_flag = bfy_missed_wuqi
 		}
 		complete_effect = {
 			if = {
 				limit = { NOT = { has_country_flag = Long_march_finished } }
-				add_manpower = 1000
-				add_war_support = 0.05
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1000
-					producer = PRC
-				}
+				add_to_variable = { bfy_strength = 0 }
+				add_to_variable = { bfy_supply = -2 }
+				add_to_variable = { bfy_morale = 3 }
+				add_to_variable = { bfy_authority = 2 }
+				bfy_attrition = yes
+				add_to_variable = { bfy_legs = 1 }
+				add_war_support = 0.005
 				# 正常走完全程同样结算长征
-				country_event = { id = PRC_1935.20 days = 2 }
+				bfy_contact = yes
 			}
 		}
 	}
-	Long_march_mission_state0 = { 
-		icon = GFX_decision_Covert_Action_choose_target_state_A 
-		visible = { 
-			has_active_mission =  Long_march_mission0 
-			#has_active_mission =Long_march_mission0 
-			FROM = { 
-				state = 606 
-			} 
-		} 
-		 
-		available = { 
-		} 
-		cost = 40 
-		days_remove = 15 
-		 
-		state_target = yes 
-		on_map_mode = map_only 
-		 
-		target_trigger = { 
-			FROM = { 
-				state = 606 
-			} 
-		} 
-		complete_effect = { 
-			hidden_effect = { 
-				every_country = { 
-					limit = { 
-						NOT = { 
-							tag = ROOT 
-						} 
-					} 
-				} 
-			} 
-		} 
-		remove_effect = { 
-			if = { 
-				limit = { 
-				} 
-				hidden_effect = { 
-					if = { 
-						limit = { 
-							FROM = { 
-								controller = { 
-									has_war_with = ROOT 
-								} 
-							} 
-						} 
-						FROM = { 
-							ROOT = { 
-								divisions_in_state = { 
-									state = PREV 
-									size < 1 
-								} 
-							} 
-						} 
-						FROM = { 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.6" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.1 start_equipment_factor = 0.4" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.1 start_equipment_factor = 0.35" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-						} 
-					} 
-					FROM = { 
-						teleport_armies = { 
-							limit = { 
-								tag = ROOT 
-							} 
-							to_state = FROM 
-						} 
-						add_manpower = -100 
-						custom_effect_tooltip=Covert_Action_select_unit_A17_IA_Team_tt 
-					} 
-				} 
-			} 
-			hidden_effect = { 
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment 
-					amount = -20 
-				} 
-			} 
-		} 
-	} 
-	Long_march_mission_state1 = { 
-		icon = GFX_decision_Covert_Action_choose_target_state_A 
-		visible = { 
-			has_active_mission =Long_march_mission1 
-			FROM = { 
+	Long_march_mission_state0 = {
+		icon = GFX_decision_Covert_Action_choose_target_state_A
+		visible = {
+			has_active_mission =  Long_march_mission0
+			#has_active_mission =Long_march_mission0
+			FROM = {
+				state = 606
+			}
+		}
+		available = {
+			has_active_mission = Long_march_mission0 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } }
+		}
+		cost = 15
+		days_remove = 15
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
+				state = 606
+			}
+		}
+		complete_effect = {
+			bfy_bound = yes
+		}
+		remove_effect = {
+			if = { limit = { has_active_mission = Long_march_mission0 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } } NOT = { divisions_in_state = { state = FROM size > 0 } } }
+				add_to_variable = { bfy_supply = -5 }
+				add_manpower = -250
+				FROM = { create_unit = {
+						division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.45"
+						owner = ROOT allow_spawning_on_enemy_provs = yes count = 1
+					} }
+			}
+		}
+	}
+	Long_march_mission_state1 = {
+		icon = GFX_decision_Covert_Action_choose_target_state_A
+		visible = {
+			has_active_mission =Long_march_mission1
+			FROM = {
 				state = 607
-			} 
-		} 
-		 
-		available = { 
-		} 
-		cost = 40 
-		days_remove = 15 
-		 
-		state_target = yes 
-		on_map_mode = map_only 
-		 
-		target_trigger = { 
-			FROM = { 
+			}
+		}
+		available = {
+			has_active_mission = Long_march_mission1 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } }
+		}
+		cost = 15
+		days_remove = 15
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
 				state = 607
-			} 
-		} 
-		complete_effect = { 
-			hidden_effect = { 
-				every_country = { 
-					limit = { 
-						NOT = { 
-							tag = ROOT 
-						} 
-					} 
-				} 
-			} 
-		} 
-		remove_effect = { 
-			if = { 
-				limit = { 
-				} 
-				hidden_effect = { 
-					if = { 
-						limit = { 
-							FROM = { 
-								controller = { 
-									has_war_with = ROOT 
-								} 
-							} 
-						} 
-						FROM = { 
-							ROOT = { 
-								divisions_in_state = { 
-									state = PREV 
-									size < 1 
-								} 
-							} 
-						} 
-						FROM = { 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.15 start_equipment_factor = 0.5" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.1 start_equipment_factor = 0.4" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.05 start_equipment_factor = 0.3" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-						} 
-					} 
-					FROM = { 
-						teleport_armies = { 
-							limit = { 
-								tag = ROOT 
-							} 
-							to_state = FROM 
-						} 
-						add_manpower = -100 
-					} 
-				} 
-			} 
-			hidden_effect = { 
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment 
-					amount = -15 
-				} 
-			} 
-		} 
-	} 
-	Long_march_mission_state2 = { 
-		icon = GFX_decision_Covert_Action_choose_target_state_A 
-		visible = { 
-			has_active_mission =Long_march_mission2 
-			FROM = { 
+			}
+		}
+		complete_effect = {
+			bfy_bound = yes
+		}
+		remove_effect = {
+			if = { limit = { has_active_mission = Long_march_mission1 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } } NOT = { divisions_in_state = { state = FROM size > 0 } } }
+				add_to_variable = { bfy_supply = -5 }
+				add_manpower = -250
+				FROM = { create_unit = {
+						division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.45"
+						owner = ROOT allow_spawning_on_enemy_provs = yes count = 1
+					} }
+			}
+		}
+	}
+	Long_march_mission_state2 = {
+		icon = GFX_decision_Covert_Action_choose_target_state_A
+		visible = {
+			has_active_mission =Long_march_mission2
+			FROM = {
 				state = 607
-			} 
-		} 
-		 
-		available = { 
-		} 
-		cost = 40 
-		days_remove = 15 
-		 
-		state_target = yes 
-		on_map_mode = map_only 
-		 
-		target_trigger = { 
-			FROM = { 
+			}
+		}
+		available = {
+			has_active_mission = Long_march_mission2 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } }
+		}
+		cost = 15
+		days_remove = 15
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
 				state = 607
-			} 
-		} 
-		complete_effect = { 
-			hidden_effect = { 
-				every_country = { 
-					limit = { 
-						NOT = { 
-							tag = ROOT 
-						} 
-					} 
-				} 
-			} 
-		} 
-		remove_effect = { 
-			if = { 
-				limit = { 
-				} 
-				hidden_effect = { 
-					if = { 
-						limit = { 
-							FROM = { 
-								controller = { 
-									has_war_with = ROOT 
-								} 
-							} 
-						} 
-						FROM = { 
-							ROOT = { 
-								divisions_in_state = { 
-									state = PREV 
-									size < 1 
-								} 
-							} 
-						} 
-						FROM = { 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.15 start_equipment_factor = 0.45" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.1 start_equipment_factor = 0.35" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.05 start_equipment_factor = 0.25" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-						} 
-					} 
-					FROM = { 
-						teleport_armies = { 
-							limit = { 
-								tag = ROOT 
-							} 
-							to_state = FROM 
-						} 
-						add_manpower = -100 
-					} 
-				} 
-			} 
-			hidden_effect = { 
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment 
-					amount = -12 
-				} 
-			} 
-		} 
-	} 
-	Long_march_mission_state3 = { 
-		icon = GFX_decision_Covert_Action_choose_target_state_A 
-		visible = { 
-			has_active_mission =Long_march_mission3 
-			FROM = { 
+			}
+		}
+		complete_effect = {
+			bfy_bound = yes
+		}
+		remove_effect = {
+			if = { limit = { has_active_mission = Long_march_mission2 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } } NOT = { divisions_in_state = { state = FROM size > 0 } } }
+				add_to_variable = { bfy_supply = -5 }
+				add_manpower = -250
+				FROM = { create_unit = {
+						division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.45"
+						owner = ROOT allow_spawning_on_enemy_provs = yes count = 1
+					} }
+			}
+		}
+	}
+	Long_march_mission_state3 = {
+		icon = GFX_decision_Covert_Action_choose_target_state_A
+		visible = {
+			has_active_mission =Long_march_mission3
+			FROM = {
 				state = 611
-			} 
-		} 
-		 
-		available = { 
-		} 
-		cost = 40 
-		days_remove = 15 
-		 
-		state_target = yes 
-		on_map_mode = map_only 
-		 
-		target_trigger = { 
-			FROM = { 
-				state = 611 
-			} 
-		} 
-		complete_effect = { 
-			hidden_effect = { 
-				every_country = { 
-					limit = { 
-						NOT = { 
-							tag = ROOT 
-						} 
-					} 
-				} 
-			} 
-		} 
-		remove_effect = { 
-			if = { 
-				limit = { 
-				} 
-				hidden_effect = { 
-					if = { 
-						limit = { 
-							FROM = { 
-								controller = { 
-									has_war_with = ROOT 
-								} 
-							} 
-						} 
-						FROM = { 
-							ROOT = { 
-								divisions_in_state = { 
-									state = PREV 
-									size < 1 
-								} 
-							} 
-						} 
-						FROM = { 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.12 start_equipment_factor = 0.4" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.08 start_equipment_factor = 0.3" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.05 start_equipment_factor = 0.2" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-						} 
-					} 
-					FROM = { 
-						teleport_armies = { 
-							limit = { 
-								tag = ROOT 
-							} 
-							to_state = FROM 
-						} 
-						add_manpower = -100 
-					} 
-				} 
-			} 
-			hidden_effect = { 
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment 
-					amount = -10 
-				} 
-			} 
-		} 
-	} 
-	Long_march_mission_state4 = { 
-		icon = GFX_decision_Covert_Action_choose_target_state_A 
-		visible = { 
-			has_active_mission =Long_march_mission4 
-			FROM = { 
+			}
+		}
+		available = {
+			has_active_mission = Long_march_mission3 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } }
+		}
+		cost = 15
+		days_remove = 15
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
+				state = 611
+			}
+		}
+		complete_effect = {
+			bfy_bound = yes
+		}
+		remove_effect = {
+			if = { limit = { has_active_mission = Long_march_mission3 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } } NOT = { divisions_in_state = { state = FROM size > 0 } } }
+				add_to_variable = { bfy_supply = -5 }
+				add_manpower = -250
+				FROM = { create_unit = {
+						division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.45"
+						owner = ROOT allow_spawning_on_enemy_provs = yes count = 1
+					} }
+			}
+		}
+	}
+	Long_march_mission_state4 = {
+		icon = GFX_decision_Covert_Action_choose_target_state_A
+		visible = {
+			has_active_mission =Long_march_mission4
+			FROM = {
 				state = 610
-			} 
-		} 
-		 
-		available = { 
-		} 
-		cost = 40 
-		days_remove = 15 
-		 
-		state_target = yes 
-		on_map_mode = map_only 
-		 
-		target_trigger = { 
-			FROM = { 
+			}
+		}
+		available = {
+			has_active_mission = Long_march_mission4 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } }
+		}
+		cost = 15
+		days_remove = 15
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
 				state = 610
-			} 
-		} 
-		complete_effect = { 
-			hidden_effect = { 
-				every_country = { 
-					limit = { 
-						NOT = { 
-							tag = ROOT 
-						} 
-					} 
-				} 
-			} 
-		} 
-		remove_effect = { 
-			if = { 
-				limit = { 
-				} 
-				hidden_effect = { 
-					if = { 
-						limit = { 
-							FROM = { 
-								controller = { 
-									has_war_with = ROOT 
-								} 
-							} 
-						} 
-						FROM = { 
-							ROOT = { 
-								divisions_in_state = { 
-									state = PREV 
-									size < 1 
-								} 
-							} 
-						} 
-						FROM = { 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.1 start_equipment_factor = 0.35" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.06 start_equipment_factor = 0.25" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.03 start_equipment_factor = 0.15" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-						} 
-					} 
-					FROM = { 
-						teleport_armies = { 
-							limit = { 
-								tag = ROOT 
-							} 
-							to_state = FROM 
-						} 
-						add_manpower = -100 
-					} 
-				} 
-			} 
-			hidden_effect = { 
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment 
-					amount = -8 
-				} 
-			} 
-		} 
-	} 
-	Long_march_mission_state5 = { 
-		icon = GFX_decision_Covert_Action_choose_target_state_A 
-		visible = { 
-			has_active_mission =Long_march_mission5 
-			FROM = { 
+			}
+		}
+		complete_effect = {
+			bfy_bound = yes
+		}
+		remove_effect = {
+			if = { limit = { has_active_mission = Long_march_mission4 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } } NOT = { divisions_in_state = { state = FROM size > 0 } } }
+				add_to_variable = { bfy_supply = -5 }
+				add_manpower = -250
+				FROM = { create_unit = {
+						division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.45"
+						owner = ROOT allow_spawning_on_enemy_provs = yes count = 1
+					} }
+			}
+		}
+	}
+	Long_march_mission_state5 = {
+		icon = GFX_decision_Covert_Action_choose_target_state_A
+		visible = {
+			has_active_mission =Long_march_mission5
+			FROM = {
 				OR={
-					state = 616 
-					state = 283
-					state = 648
+					state = 616
+					state = 617
+					state = 615
 					state = 618
 					state = 311
 					state = 304
 					state = 286
 					state = 278
 				}
-				
-			} 
-		} 
-		 
-		available = { 
-		} 
-		cost = 40 
-		days_remove = 15 
-		 
-		state_target = yes 
-		on_map_mode = map_only 
-		 
-		target_trigger = { 
-			FROM = { 
+			}
+		}
+		available = {
+			has_active_mission = Long_march_mission5 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } }
+		}
+		cost = 15
+		days_remove = 15
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
 				OR={
-					state = 616 
-					state = 283
-					state = 648
+					state = 616
+					state = 617
+					state = 615
 					state = 618
 					state = 311
 					state = 304
 					state = 286
 					state = 278
 				}
-				
-			} 
-		} 
-		complete_effect = { 
-			hidden_effect = { 
-				every_country = { 
-					limit = { 
-						NOT = { 
-							tag = ROOT 
-						} 
-					} 
-				} 
-			} 
-		} 
-		remove_effect = { 
-			if = { 
-				limit = { 
-				} 
-				hidden_effect = { 
-					if = { 
-						limit = { 
-							FROM = { 
-								controller = { 
-									has_war_with = ROOT 
-								} 
-							} 
-						} 
-						FROM = { 
-							ROOT = { 
-								divisions_in_state = { 
-									state = PREV 
-									size < 1 
-								} 
-							} 
-						} 
-						FROM = { 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.08 start_equipment_factor = 0.3" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.05 start_equipment_factor = 0.2" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.02 start_equipment_factor = 0.1" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-						} 
-					} 
-					FROM = { 
-						teleport_armies = { 
-							limit = { 
-								tag = ROOT 
-							} 
-							to_state = FROM 
-						} 
-						add_manpower = -100 
-					} 
-				} 
-			} 
-			hidden_effect = { 
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment 
-					amount = -6 
-				} 
-			} 
-		} 
-	} 
-	Long_march_mission_state6 = { 
-		icon = GFX_decision_Covert_Action_choose_target_state_A 
-		visible = { 
-			has_active_mission =Long_march_mission6 
-			FROM = { 
+			}
+		}
+		complete_effect = {
+			bfy_bound = yes
+		}
+		remove_effect = {
+			if = { limit = { has_active_mission = Long_march_mission5 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } } NOT = { divisions_in_state = { state = FROM size > 0 } } }
+				add_to_variable = { bfy_supply = -5 }
+				add_manpower = -250
+				FROM = { create_unit = {
+						division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.45"
+						owner = ROOT allow_spawning_on_enemy_provs = yes count = 1
+					} }
+			}
+		}
+	}
+	Long_march_mission_state6 = {
+		icon = GFX_decision_Covert_Action_choose_target_state_A
+		visible = {
+			has_active_mission =Long_march_mission6
+			FROM = {
 				state = 620
-			} 
-		} 
-		 
-		available = { 
-		} 
-		cost = 40 
-		days_remove = 15 
-		 
-		state_target = yes 
-		on_map_mode = map_only 
-		 
-		target_trigger = { 
-			FROM = { 
+			}
+		}
+		available = {
+			has_active_mission = Long_march_mission6 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } }
+		}
+		cost = 15
+		days_remove = 15
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
 				state =  620
-			} 
-		} 
-		complete_effect = { 
-			hidden_effect = { 
-				every_country = { 
-					limit = { 
-						NOT = { 
-							tag = ROOT 
-						} 
-					} 
-				} 
-			} 
-		} 
-		remove_effect = { 
-			if = { 
-				limit = { 
-				} 
-				hidden_effect = { 
-					if = { 
-						limit = { 
-							FROM = { 
-								controller = { 
-									has_war_with = ROOT 
-								} 
-							} 
-						} 
-						FROM = { 
-							ROOT = { 
-								divisions_in_state = { 
-									state = PREV 
-									size < 1 
-								} 
-							} 
-						} 
-						FROM = { 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.06 start_equipment_factor = 0.25" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.04 start_equipment_factor = 0.15" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.02 start_equipment_factor = 0.08" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-						} 
-					} 
-					FROM = { 
-						teleport_armies = { 
-							limit = { 
-								tag = ROOT 
-							} 
-							to_state = FROM 
-						} 
-						add_manpower = -100 
-					} 
-				} 
-			} 
-			hidden_effect = { 
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment 
-					amount = -5 
-				} 
-			} 
-		} 
-	} 
-	Long_march_mission_state7 = { 
-		icon = GFX_decision_Covert_Action_choose_target_state_A 
-		visible = { 
-			has_active_mission =Long_march_mission7 
-			FROM = { 
+			}
+		}
+		complete_effect = {
+			bfy_bound = yes
+		}
+		remove_effect = {
+			if = { limit = { has_active_mission = Long_march_mission6 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } } NOT = { divisions_in_state = { state = FROM size > 0 } } }
+				add_to_variable = { bfy_supply = -5 }
+				add_manpower = -250
+				FROM = { create_unit = {
+						division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.45"
+						owner = ROOT allow_spawning_on_enemy_provs = yes count = 1
+					} }
+			}
+		}
+	}
+	Long_march_mission_state7 = {
+		icon = GFX_decision_Covert_Action_choose_target_state_A
+		visible = {
+			has_active_mission =Long_march_mission7
+			FROM = {
 				state = 627
-			} 
-		} 
-		 
-		available = { 
-		} 
-		cost = 40 
-		days_remove = 15 
-		 
-		state_target = yes 
-		on_map_mode = map_only 
-		 
-		target_trigger = { 
-			FROM = { 
+			}
+		}
+		available = {
+			has_active_mission = Long_march_mission7 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } }
+		}
+		cost = 15
+		days_remove = 15
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
 				state = 627
-			} 
-		} 
-		complete_effect = { 
-			hidden_effect = { 
-				every_country = { 
-					limit = { 
-						NOT = { 
-							tag = ROOT 
-						} 
-					} 
-				} 
-			} 
-		} 
-		remove_effect = { 
-			if = { 
-				limit = { 
-				} 
-				hidden_effect = { 
-					if = { 
-						limit = { 
-							FROM = { 
-								controller = { 
-									has_war_with = ROOT 
-								} 
-							} 
-						} 
-						FROM = { 
-							ROOT = { 
-								divisions_in_state = { 
-									state = PREV 
-									size < 1 
-								} 
-							} 
-						} 
-						FROM = { 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.05 start_equipment_factor = 0.2" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.03 start_equipment_factor = 0.1" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.01 start_equipment_factor = 0.05" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-						} 
-					} 
-					FROM = { 
-						teleport_armies = { 
-							limit = { 
-								tag = ROOT 
-							} 
-							to_state = FROM 
-						} 
-						add_manpower = -100 
-					} 
-				} 
-			} 
-			hidden_effect = { 
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment 
-					amount = -4 
-				} 
-			} 
-		} 
-	} 
-	Long_march_mission_state8 = { 
-		icon = GFX_decision_Covert_Action_choose_target_state_A 
-		visible = { 
-			has_active_mission =Long_march_mission8 
-			FROM = { 
+			}
+		}
+		complete_effect = {
+			bfy_bound = yes
+		}
+		remove_effect = {
+			if = { limit = { has_active_mission = Long_march_mission7 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } } NOT = { divisions_in_state = { state = FROM size > 0 } } }
+				add_to_variable = { bfy_supply = -5 }
+				add_manpower = -250
+				FROM = { create_unit = {
+						division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.45"
+						owner = ROOT allow_spawning_on_enemy_provs = yes count = 1
+					} }
+			}
+		}
+	}
+	Long_march_mission_state8 = {
+		icon = GFX_decision_Covert_Action_choose_target_state_A
+		visible = {
+			has_active_mission =Long_march_mission8
+			FROM = {
 				state = 687
-			} 
-		} 
-		 
-		available = { 
-		} 
-		cost = 40 
-		days_remove = 15 
-		 
-		state_target = yes 
-		on_map_mode = map_only 
-		 
-		target_trigger = { 
-			FROM = { 
+			}
+		}
+		available = {
+			has_active_mission = Long_march_mission8 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } }
+		}
+		cost = 15
+		days_remove = 15
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
 				state = 687
-			} 
-		} 
-		complete_effect = { 
-			hidden_effect = { 
-				every_country = { 
-					limit = { 
-						NOT = { 
-							tag = ROOT 
-						} 
-					} 
-				} 
-			} 
-		} 
-		remove_effect = { 
-			if = { 
-				limit = { 
-				} 
-				hidden_effect = { 
-					if = { 
-						limit = { 
-							FROM = { 
-								controller = { 
-									has_war_with = ROOT 
-								} 
-							} 
-						} 
-						FROM = { 
-							ROOT = { 
-								divisions_in_state = { 
-									state = PREV 
-									size < 1 
-								} 
-							} 
-						} 
-						FROM = { 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.04 start_equipment_factor = 0.15" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.02 start_equipment_factor = 0.08" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.01 start_equipment_factor = 0.03" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-						} 
-					} 
-					FROM = { 
-						teleport_armies = { 
-							limit = { 
-								tag = ROOT 
-							} 
-							to_state = FROM 
-						} 
-						add_manpower = -100 
-					} 
-				} 
-			} 
-			hidden_effect = { 
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment 
-					amount = -3 
-				} 
-			} 
-		} 
-	} 
-	Long_march_mission_state9 = { 
-		icon = GFX_decision_Covert_Action_choose_target_state_A 
-		visible = { 
-			has_active_mission =Long_march_mission9 
-			FROM = { 
+			}
+		}
+		complete_effect = {
+			bfy_bound = yes
+		}
+		remove_effect = {
+			if = { limit = { has_active_mission = Long_march_mission8 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } } NOT = { divisions_in_state = { state = FROM size > 0 } } }
+				add_to_variable = { bfy_supply = -5 }
+				add_manpower = -250
+				FROM = { create_unit = {
+						division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.45"
+						owner = ROOT allow_spawning_on_enemy_provs = yes count = 1
+					} }
+			}
+		}
+	}
+	Long_march_mission_state9 = {
+		icon = GFX_decision_Covert_Action_choose_target_state_A
+		visible = {
+			has_active_mission =Long_march_mission9
+			FROM = {
 				state = 633
-			} 
-		} 
-		 
-		available = { 
-		} 
-		cost = 40 
-		days_remove = 15 
-		 
-		state_target = yes 
-		on_map_mode = map_only 
-		 
-		target_trigger = { 
-			FROM = { 
+			}
+		}
+		available = {
+			has_active_mission = Long_march_mission9 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } }
+		}
+		cost = 15
+		days_remove = 15
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
 				state = 633
-			} 
-		} 
-		complete_effect = { 
-			hidden_effect = { 
-				every_country = { 
-					limit = { 
-						NOT = { 
-							tag = ROOT 
-						} 
-					} 
-				} 
-			} 
-		} 
-		remove_effect = { 
-			if = { 
-				limit = { 
-				} 
-				hidden_effect = { 
-					if = { 
-						limit = { 
-							FROM = { 
-								controller = { 
-									has_war_with = ROOT 
-								} 
-							} 
-						} 
-						FROM = { 
-							ROOT = { 
-								divisions_in_state = { 
-									state = PREV 
-									size < 1 
-								} 
-							} 
-						} 
-						FROM = { 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.03 start_equipment_factor = 0.1" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.02 start_equipment_factor = 0.05" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.01 start_equipment_factor = 0.02" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-						} 
-					} 
-					FROM = { 
-						teleport_armies = { 
-							limit = { 
-								tag = ROOT 
-							} 
-							to_state = FROM 
-						} 
-						add_manpower = -100 
-					} 
-				} 
-			} 
-			hidden_effect = { 
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment 
-					amount = -2 
-				} 
-			} 
-		} 
-	} 
-	Long_march_mission_state10 = { 
-		icon = GFX_decision_Covert_Action_choose_target_state_A 
-		visible = { 
-			has_active_mission =Long_march_mission10 
-			FROM = { 
+			}
+		}
+		complete_effect = {
+			bfy_bound = yes
+		}
+		remove_effect = {
+			if = { limit = { has_active_mission = Long_march_mission9 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } } NOT = { divisions_in_state = { state = FROM size > 0 } } }
+				add_to_variable = { bfy_supply = -5 }
+				add_manpower = -250
+				FROM = { create_unit = {
+						division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.45"
+						owner = ROOT allow_spawning_on_enemy_provs = yes count = 1
+					} }
+			}
+		}
+	}
+	Long_march_mission_state10 = {
+		icon = GFX_decision_Covert_Action_choose_target_state_A
+		visible = {
+			has_active_mission =Long_march_mission10
+			FROM = {
 				state =174
-			} 
-		} 
-		 
-		available = { 
-		} 
-		cost = 40 
-		days_remove = 15 
-		 
-		state_target = yes 
-		on_map_mode = map_only 
-		 
-		target_trigger = { 
-			FROM = { 
+			}
+		}
+		available = {
+			has_active_mission = Long_march_mission10 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } }
+		}
+		cost = 15
+		days_remove = 15
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
 				state = 174
-			} 
-		} 
-		complete_effect = { 
-			hidden_effect = { 
-				every_country = { 
-					limit = { 
-						NOT = { 
-							tag = ROOT 
-						} 
-					} 
-				} 
-			} 
-		} 
-		remove_effect = { 
-			if = { 
-				limit = { 
-				} 
-				hidden_effect = { 
-					if = { 
-						limit = { 
-							FROM = { 
-								controller = { 
-									has_war_with = ROOT 
-								} 
-							} 
-						} 
-						FROM = { 
-							ROOT = { 
-								divisions_in_state = { 
-									state = PREV 
-									size < 1 
-								} 
-							} 
-						} 
-						FROM = { 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.02 start_equipment_factor = 0.08" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.01 start_equipment_factor = 0.03" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.01 start_equipment_factor = 0.01" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-						} 
-					} 
-					FROM = { 
-						teleport_armies = { 
-							limit = { 
-								tag = ROOT 
-							} 
-							to_state = FROM 
-						} 
-						add_manpower = -100 
-					} 
-				} 
-			} 
-			hidden_effect = { 
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment 
-					amount = -1 
-				} 
-			} 
-		} 
-	} 
-	Long_march_mission_state11 = { 
-		icon = GFX_decision_Covert_Action_choose_target_state_A 
-		visible = { 
-			has_active_mission =Long_march_mission11 
-			FROM = { 
+			}
+		}
+		complete_effect = {
+			bfy_bound = yes
+		}
+		remove_effect = {
+			if = { limit = { has_active_mission = Long_march_mission10 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } } NOT = { divisions_in_state = { state = FROM size > 0 } } }
+				add_to_variable = { bfy_supply = -5 }
+				add_manpower = -250
+				FROM = { create_unit = {
+						division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.45"
+						owner = ROOT allow_spawning_on_enemy_provs = yes count = 1
+					} }
+			}
+		}
+	}
+	Long_march_mission_state11 = {
+		icon = GFX_decision_Covert_Action_choose_target_state_A
+		visible = {
+			has_active_mission =Long_march_mission11
+			FROM = {
 				state = 658
-			} 
-		} 
-		 
-		available = { 
-		} 
-		cost = 40 
-		days_remove = 15 
-		 
-		state_target = yes 
-		on_map_mode = map_only 
-		 
-		target_trigger = { 
-			FROM = { 
-				state = 658 
-			} 
-		} 
-		complete_effect = { 
-			hidden_effect = { 
-				every_country = { 
-					limit = { 
-						NOT = { 
-							tag = ROOT 
-						} 
-					} 
-				} 
-			} 
-		} 
-		remove_effect = { 
-			if = { 
-				limit = { 
-				} 
-				hidden_effect = { 
-					if = { 
-						limit = { 
-							FROM = { 
-								controller = { 
-									has_war_with = ROOT 
-								} 
-							} 
-						} 
-						FROM = { 
-							ROOT = { 
-								divisions_in_state = { 
-									state = PREP 
-									size < 1 
-								} 
-							} 
-						} 
-						FROM = { 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.01 start_equipment_factor = 0.05" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.01 start_equipment_factor = 0.02" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-							create_unit = { 
-								division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.01 start_equipment_factor = 0.01" 
-								owner = ROOT 
-								allow_spawning_on_enemy_provs = yes 
-								count = 1 
-							} 
-						} 
-					} 
-					FROM = { 
-						teleport_armies = { 
-							limit = { 
-								tag = ROOT 
-							} 
-							to_state = FROM 
-						} 
-						add_manpower = -100 
-					} 
-				} 
-			} 
-			hidden_effect = { 
-				add_equipment_to_stockpile = { 
-					type = infantry_equipment 
-					amount = -1 
-				} 
-			} 
-		} 
-	} 
+			}
+		}
+		available = {
+			has_active_mission = Long_march_mission11 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } }
+		}
+		cost = 15
+		days_remove = 15
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
+				state = 658
+			}
+		}
+		complete_effect = {
+			bfy_bound = yes
+		}
+		remove_effect = {
+			if = { limit = { has_active_mission = Long_march_mission11 has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } check_variable = { bfy_supply > 4 } FROM = { controller = { has_war_with = ROOT } } NOT = { divisions_in_state = { state = FROM size > 0 } } }
+				add_to_variable = { bfy_supply = -5 }
+				add_manpower = -250
+				FROM = { create_unit = {
+						division = "name = \"红军先遣队\" division_template = \"游击支队\" start_experience_factor = 0.2 start_equipment_factor = 0.45"
+						owner = ROOT allow_spawning_on_enemy_provs = yes count = 1
+					} }
+			}
+		}
+	}
 }
 #########张国焘
 
@@ -3259,46 +2675,29 @@ PRC_struggle_balance_category = {
 }
 
 
-
-
-
-
-
 Expand_Shaanxi_Gansu_Ningxia = {
 	The_Eastern_Expedition_against_Yan_Xishan = {
 		available = {
 			OR = {
-				# 攻占太原
-				104={
-					is_controlled_by = PRC
-				}
-				# 或在晋西黄河沿岸任一州站稳脚跟（东征抢粮扩红即达目的）
-				99={
-					is_controlled_by = PRC
-				}
-				87={
-					is_controlled_by = PRC
-				}
-				131={
-					is_controlled_by = PRC
-				}
+				has_country_flag = bfy_east_done
+				controls_state = 104
+				controls_state = 99
+				controls_state = 87
+				controls_state = 131
 			}
 		}
 		days_mission_timeout = 90
-		activation = {  
+		activation = {
 			has_completed_focus = PRC_focus55
-		}		 
+			NOT = { has_country_flag = bfy_east_done }
+		}
 		fixed_random_seed = no
 		fire_only_once = yes
 		is_good = no
 		remove_effect = {
 		}
-		timeout_effect = {
-			PRC = {country_event = PRC_1936.9}
-		}
-		complete_effect = {
-			PRC = {country_event = PRC_1936.9}
-		}
+		timeout_effect = { bfy_east_end = yes }
+		complete_effect = { bfy_east_end = yes }
 	}
 	Western_Expedition_Ma_Family_Army = {
 		available = {
@@ -3307,16 +2706,15 @@ Expand_Shaanxi_Gansu_Ningxia = {
 			}
 		}
 		days_mission_timeout = 200
-		activation = {  
-			has_completed_focus = PRC_focus54
-		}		
+		activation = {
+			has_country_flag = bfy_hexiw
+		}
 		fixed_random_seed = no
 		fire_only_once = yes
 		is_good = no
 		timeout_effect = {
 			PRC = {country_event = PRC_focus.8}
 		}
-		complete_effect = {
-		}
+		complete_effect = { country_event = PRC_focus.9 }
 	}
 }

@@ -19,9 +19,12 @@ add_equipment_to_stockpile = {
 }
 recruit_character = ROG_ChenMingQu
 recruit_character = ROG_ChenJiTang
-
 recruit_character = ROG_WangJingWei
 recruit_character = ROG_YuHanMou
+recruit_character = ROG_CaiYangKai
+recruit_character = ROG_JiangGuangDing
+recruit_character = ROG_XueYue
+recruit_character = ROG_ZhangFaKui
 recruit_character = ROG_XiangHanPing
 recruit_character = ROG_MiaoPeiNan
 recruit_character = ROG_LiHanHun
@@ -46,6 +49,8 @@ set_politics = {
 	
 }
 add_ideas = Regionalist_warlords
+add_ideas = GD_idea_warlord
+add_ideas = GD_idea_swrc
 1931.5.12={
 	retire_country_leader = yes
 	add_ideas = Regionalist_warlords

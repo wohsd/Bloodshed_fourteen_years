@@ -1,73 +1,148 @@
-characters={
-    ROG_ChenMingQu={
-		name=ROG_ChenMingQu
-		portraits={
-			civilian={
-				large="gfx/leaders/ROG/ROG_ChenMingQu.png"
+characters = {
+	ROG_ChenMingQu = {
+		name = ROG_ChenMingQu
+		portraits = {
+			army = {
+				large = "gfx/leaders/ROG/ROG_ChenMingQu.png"
+			}
+			civilian = {
+				large = "gfx/leaders/ROG/ROG_ChenMingQu.png"
 			}
 		}
-		country_leader={	desc = ROG_ChenMingQu_leader_desc
-
-			ideology=despotism
-			traits={ }
-			expire="1965.1.1.1"
-			id=-1
+		country_leader = {
+			desc = ROG_ChenMingQu_leader_desc
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
 		}
-	
-			field_marshal={
-				traits={ }
-				skill=1
-				attack_skill=1
-				defense_skill=1
-				planning_skill=1
-				logistics_skill=1
-			}}
-	ROG_WangJingWei={
-		name=ROG_WangJingWei
-		portraits={
-			civilian={
-				large="gfx/leaders/ROG/ROG_WangJingWei.png"
-			}
-		}
-		country_leader={	desc = ROG_WangJingWei_leader_desc
-
-			ideology=despotism
-			traits={ }
-			expire="1965.1.1.1"
-			id=-1
+		field_marshal = {
+			desc = ROG_ChenMingQu_leader_desc
+			traits = { }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
 		}
 	}
-	ROG_ChenJiTang={
-		name=ROG_ChenJiTang
-		portraits={
-			civilian={
-				large="gfx/leaders/ROG/ROG_ChenJiTang.png"
+	ROG_WangJingWei = {
+		name = ROG_WangJingWei
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/ROG/ROG_WangJingWei.png"
 			}
 		}
-		country_leader={	desc = ROG_ChenJiTang_leader_desc
-
-			ideology=despotism
-			traits={ }
-			expire="1965.1.1.1"
-			id=-1
+		country_leader = {
+			desc = ROG_WangJingWei_leader_desc
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
 		}
-	}			
-	ROG_YuHanMou={
-		name=ROG_YuHanMou
-		portraits={
-			civilian={
-				large="gfx/leaders/ROG/ROG_YuHanMou.png"
+	}
+	ROG_ChenJiTang = {
+		name = ROG_ChenJiTang
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/ROG/ROG_ChenJiTang.png"
 			}
 		}
-		country_leader={	desc = ROG_YuHanMou_leader_desc
-
-			ideology=despotism
-			traits={ }
-			expire="1965.1.1.1"
-			id=-1
+		country_leader = {
+			desc = ROG_ChenJiTang_leader_desc
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
 		}
-	}			
-		ROG_XiangHanPing={
+	}
+	ROG_YuHanMou = {
+		name = ROG_YuHanMou
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/ROG/ROG_Yuhanmou.png"
+			}
+		}
+		country_leader = {
+			desc = ROG_YuHanMou_leader_desc
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ROG_CaiYangKai = {
+		name = ROG_CaiYangKai
+		portraits = {
+			army = {
+				large = "gfx/leaders/ROG/ROG_CaiYangKai.png"
+			}
+		}
+		corps_commander = {
+			desc = ROG_CaiYangKai_leader_desc
+			traits = {
+				defensive_doctrine
+				brave
+			}
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	ROG_JiangGuangDing = {
+		name = ROG_JiangGuangDing
+		portraits = {
+			army = {
+				large = "gfx/leaders/ROG/ROG_JiangGuangDing.png"
+			}
+		}
+		corps_commander = {
+			desc = ROG_JiangGuangDing_leader_desc
+			traits = { defensive_doctrine }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	ROG_XueYue = {
+		name = ROG_XueYue
+		portraits = {
+			army = {
+				large = "gfx/leaders/ROG/ROG_XueYue.png"
+			}
+		}
+		corps_commander = {
+			desc = ROG_XueYue_leader_desc
+			traits = { }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+	ROG_ZhangFaKui = {
+		name = ROG_ZhangFaKui
+		portraits = {
+			army = {
+				large = "gfx/leaders/ROG/ROG_ZhangFaKui.png"
+			}
+		}
+		field_marshal = {
+			desc = ROG_ZhangFaKui_leader_desc
+			traits = { offensive_doctrine }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+	ROG_XiangHanPing={
 		name=ROG_XiangHanPing
 		portraits={
 			civilian={

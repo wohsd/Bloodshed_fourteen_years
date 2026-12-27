@@ -16,7 +16,6 @@ recruit_character = PRC_XiangZhongFa
 recruit_character = PRC_WangMing
 recruit_character = PRC_BoGu
 recruit_character = PRC_ZhangWengTian
-recruit_character = PRC_LingBoQu
 recruit_character = PRC_MaoZeDong
 recruit_character = PRC_ZhuDe
 recruit_character = PRC_ZhouEngLai
@@ -26,21 +25,20 @@ recruit_character = PRC_LingBiao
 recruit_character =PRC_LuoBinHui
 recruit_character =PRC_ZhouKun
 recruit_character =PRC_XunHuaiZhou
-recruit_character =PRC_DongZhenTang
+#recruit_character =PRC_DongZhenTang
 recruit_character =PRC_GuZuoLing
 recruit_character =PRC_RenBiShi
 recruit_character =PRC_WangJiaXiang
 recruit_character =PRC_LiuBoChen
-recruit_character =PRC_FangZhiMing
+#recruit_character =PRC_FangZhiMing
 recruit_character =PRC_ChenYun
-recruit_character =PRC_DengPing
+#recruit_character =PRC_DengPing
 recruit_character =PRC_ChenDuXiu
 recruit_character =PRC_LiuTaoXi
-recruit_character =PRC_WangRuChi
-
-
-
-
+#recruit_character = PRC_WangRuChi
+recruit_character = PRC_YeJianYing
+#recruit_character = PRC_ZuoQuan
+#recruit_character = PRC_ZhouShiDi
 
 
 recruit_character =PRC_XieJueZai
@@ -229,11 +227,11 @@ set_power_balance = {
 	complete_national_focus = PRC_focus45
 	complete_national_focus = PRC_focus39
 	retire_character = PRC_BoGu
-	retire_character = PRC_FangZhiMing
+	#retire_character = PRC_FangZhiMing
 	retire_character = PRC_XunHuaiZhou
-	retire_character = PRC_WangRuChi
+	#retire_character = PRC_WangRuChi
 	retire_character = PRC_LiuTaoXi
-	retire_character = PRC_DengPing
+	#retire_character = PRC_DengPing
 	add_country_leader_role = {
 		character = PRC_ZhangWengTian
 		promote_leader = yes

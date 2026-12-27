@@ -6,8 +6,12 @@ focus_tree = {
 			add = 10
 			tag = PRC
 		}
-	}
+	} 
 	default = no
+	inlay_window = {
+		id = PRC_politburo_inlay_window
+		position = { x = 248 y = 760 }
+	}
 	focus = {
 		id = PRC_focus0
 		icon = GFX_goal_generic_construction2
@@ -31,6 +35,9 @@ focus_tree = {
 		x = 13
 		y = 0
 
+		completion_reward = {
+			add_political_power = 50
+		}
 	}
 	focus = {
 		id = PRC_focus17
@@ -91,10 +98,15 @@ focus_tree = {
 						}
 				}
 
+		completion_reward = {
+			add_manpower = 2000
+			add_war_support = 0.05
+			add_stability = 0.03
+		}
 	}
 	focus = {
 		id = PRC_focus85
-		icon = GFX_goal_unknown
+		icon = GFX_focus_generic_national_security
 		cost = 8.00
 		x = 44
 		y = 14
@@ -652,7 +664,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus_116
-		text = 人民的胜利
+		text = PRC_focus_116_title
 		icon = GFX_focus_AFG_adopt_nufus
 		cost = 10.00
 		prerequisite = {
@@ -662,10 +674,15 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_focus40
 
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
 	}
 	focus = {
 		id = PRC_focus_138
-		text = 转守为攻
+		text = PRC_focus_138_title
 		icon = GFX_focus_AFG_against_kabul
 		cost = 10.00
 		prerequisite = {
@@ -674,11 +691,15 @@ focus_tree = {
 		x = 12
 		y = 9
 
+		completion_reward = {
+			army_experience = 25
+			add_war_support = 0.03
+		}
 	}
 	focus = {
 		id = PRC_focus_117
-		text = 瑞金干部扩大会议
-		icon = GFX_goal_unknown
+		text = PRC_focus_117_title
+		icon = GFX_focus_SOV_the_supreme_soviet
 		cost = 10.00
 		prerequisite = {
 			focus = PRC_focus_116
@@ -686,10 +707,14 @@ focus_tree = {
 		x = 15
 		y = 9
 
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+		}
 	}
 	focus = {
 		id = PRC_focus_118
-		text = 瓦解毛派影响力
+		text = PRC_focus_118_title
 		icon = GFX_focus_generic_whispers
 		cost = 10.00
 		prerequisite = {
@@ -708,8 +733,8 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus_137
-		text = 抗日必先反蒋
-		icon = GFX_goal_unknown
+		text = PRC_focus_137_title
+		icon = GFX_focus_generic_conspiracy
 		cost = 10.00
 		prerequisite = {
 			focus = PRC_focus_118
@@ -717,10 +742,14 @@ focus_tree = {
 		x = 7
 		y = 11
 
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 25
+		}
 	}
 	focus = {
 		id = PRC_focus_120
-		text = 一切服务莫斯科
+		text = PRC_focus_120_title
 		icon = GFX_focus_SOV_father_of_nations
 		cost = 10.00
 		prerequisite = {
@@ -729,10 +758,15 @@ focus_tree = {
 		x = 9
 		y = 11
 
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+			add_dynamic_modifier = { modifier = PRC_Comintern_Line scope = ROOT }
+		}
 	}
 	focus = {
 		id = PRC_focus_128
-		text = 下放毛派核心
+		text = PRC_focus_128_title
 		icon = GFX_focus_ARG_keep_it_in_the_party
 		cost = 10.00
 		prerequisite = {
@@ -741,6 +775,10 @@ focus_tree = {
 		x = 11
 		y = 11
 
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
 	}
 	focus = {
 		id = PRC_focus10
@@ -776,7 +814,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus_122
-		text = 从废墟中恢复
+		text = PRC_focus_122_title
 		icon = GFX_focus_HUN_establish_the_mavag_aircraft_factory
 		cost = 10.00
 		prerequisite = {
@@ -785,10 +823,14 @@ focus_tree = {
 		x = 15
 		y = 11
 
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 1000
+		}
 	}
 	focus = {
 		id = PRC_focus_125
-		text = 开采矿场
+		text = PRC_focus_125_title
 		icon = GFX_focus_AFG_helmand_river_authority
 		cost = 10.00
 		prerequisite = {
@@ -816,8 +858,8 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus_133
-		text = 制定五年计划
-		icon = GFX_goal_unknown
+		text = PRC_focus_133_title
+		icon = GFX_goal_generic_production2
 		cost = 10.00
 		prerequisite = {
 			focus = PRC_focus_125
@@ -825,10 +867,20 @@ focus_tree = {
 		x = 13
 		y = 13
 
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_focus_133
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+			add_political_power = 50
+			add_dynamic_modifier = { modifier = PRC_Five_Year_Plan scope = ROOT }
+		}
 	}
 	focus = {
 		id = PRC_focus_143
-		text = 振兴民族工业
+		text = PRC_focus_143_title
 		icon = GFX_focus_HUN_establish_the_mavag_aircraft_factory
 		cost = 10.00
 		prerequisite = {
@@ -840,10 +892,23 @@ focus_tree = {
 		x = 14
 		y = 14
 
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_focus_143
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1000
+				producer = PRC
+			}
+		}
 	}
 	focus = {
 		id = PRC_focus_126
-		text = 推行新农业政策
+		text = PRC_focus_126_title
 		icon = GFX_focus_SOV_breadbasket_of_the_union
 		cost = 10.00
 		prerequisite = {
@@ -852,10 +917,14 @@ focus_tree = {
 		x = 15
 		y = 12
 
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 1000
+		}
 	}
 	focus = {
 		id = PRC_focus_127
-		text = 人人有耕田
+		text = PRC_focus_127_title
 		icon = GFX_focus_generic_farmland
 		cost = 10.00
 		prerequisite = {
@@ -864,11 +933,15 @@ focus_tree = {
 		x = 15
 		y = 13
 
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.03
+		}
 	}
 	focus = {
 		id = PRC_focus_119
-		text = 与毛派和解
-		icon = GFX_goal_unknown
+		text = PRC_focus_119_title
+		icon = GFX_focus_prc_maoism
 		cost = 10.00
 		prerequisite = {
 			focus = PRC_focus_117
@@ -879,10 +952,15 @@ focus_tree = {
 		x = 17
 		y = 10
 
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+			add_dynamic_modifier = { modifier = PRC_Maoist_Line scope = ROOT }
+		}
 	}
 	focus = {
 		id = PRC_focus_129
-		text = 完善地方政务
+		text = PRC_focus_129_title
 		icon = GFX_focus_BRA_rio_protocol
 		cost = 10.00
 		prerequisite = {
@@ -891,11 +969,15 @@ focus_tree = {
 		x = 17
 		y = 12
 
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
 	}
 	focus = {
 		id = PRC_focus_139
-		text = 瑞金中心化
-		icon = GFX_goal_unknown
+		text = PRC_focus_139_title
+		icon = GFX_focus_ARG_centralize_power
 		cost = 10.00
 		prerequisite = {
 			focus = PRC_focus_129
@@ -903,6 +985,10 @@ focus_tree = {
 		x = 17
 		y = 13
 
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
 	}
 	focus = {
 		id = PRC_focus12
@@ -1085,8 +1171,8 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus_140
-		text = 成立抗日联大
-		icon = GFX_goal_unknown
+		text = PRC_focus_140_title
+		icon = GFX_focus_chi_united_front
 		cost = 10.00
 		prerequisite = {
 			focus = PRC_focus_117
@@ -1096,11 +1182,14 @@ focus_tree = {
 		completion_reward={
 			add_research_slot = 1 
 		}
+		available = {
+			date > 1936.6.1
+		}
 	}
 	focus = {
 		id = PRC_focus_141
-		text = 开展扫盲运动
-		icon = GFX_goal_unknown
+		text = PRC_focus_141_title
+		icon = GFX_focus_AUS_womens_education_initiative
 		cost = 10.00
 		prerequisite = {
 			focus = PRC_focus_140
@@ -1148,10 +1237,14 @@ focus_tree = {
 		x = 20
 		y = 9
 
+		completion_reward = {
+			army_experience = 25
+			add_war_support = 0.05
+		}
 	}
 	focus = {
 		id = PRC_focus_144
-		text = 公审反革命战犯
+		text = PRC_focus_144_title
 		icon = GFX_focus_prc_remove_chiang_kai_shek
 		cost = 10.00
 		prerequisite = {
@@ -1160,11 +1253,15 @@ focus_tree = {
 		x = 20
 		y = 10
 
+		completion_reward = {
+			add_political_power = 50
+			add_war_support = 0.05
+		}
 	}
 	focus = {
 		id = PRC_focus_121
-		text = 北上抗日方针
-		icon = GFX_goal_unknown
+		text = PRC_focus_121_title
+		icon = GFX_goal_generic_major_war
 		cost = 10.00
 		prerequisite = {
 			focus = PRC_focus_118
@@ -1173,10 +1270,18 @@ focus_tree = {
 		x = 22
 		y = 11
 
+		available = {
+			date > 1935.6.1
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			army_experience = 25
+			add_dynamic_modifier = { modifier = PRC_United_Front_Line scope = ROOT }
+		}
 	}
 	focus = {
 		id = PRC_focus_136
-		text = 逼蒋抗日
+		text = PRC_focus_136_title
 		icon = GFX_focus_chi_proclaim_rival_government
 		cost = 10.00
 		prerequisite = {
@@ -1185,6 +1290,13 @@ focus_tree = {
 		x = 21
 		y = 12
 
+		available = {
+			date > 1936.12.1
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_war_support = 0.05
+		}
 	}
 	focus = {
 		id = PRC_focus50
@@ -1317,7 +1429,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus_130
-		text = 红军的现代化
+		text = PRC_focus_130_title
 		icon = GFX_focus_AFG_defender_of_central_asia
 		cost = 10.00
 		prerequisite = {
@@ -1329,10 +1441,20 @@ focus_tree = {
 		x = 25
 		y = 9
 
+		completion_reward = {
+			army_experience = 50
+			add_tech_bonus = {
+				name = PRC_focus_130
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+			add_dynamic_modifier = { modifier = PRC_Red_Army_Modernization scope = ROOT }
+		}
 	}
 	focus = {
 		id = PRC_focus_131
-		text = 组建炮兵部队
+		text = PRC_focus_131_title
 		icon = GFX_focus_PER_construct_air_defenses
 		cost = 10.00
 		prerequisite = {
@@ -1341,10 +1463,19 @@ focus_tree = {
 		x = 23
 		y = 10
 
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_focus_131
+				bonus = 0.5
+				uses = 1
+				category = artillery
+			}
+			army_experience = 25
+		}
 	}
 	focus = {
 		id = PRC_focus_132
-		text = 探索装甲先驱
+		text = PRC_focus_132_title
 		icon = GFX_focus_generic_tank_assembly
 		cost = 10.00
 		prerequisite = {
@@ -1353,10 +1484,19 @@ focus_tree = {
 		x = 25
 		y = 10
 
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_focus_132
+				bonus = 0.5
+				uses = 1
+				category = armor
+			}
+			army_experience = 25
+		}
 	}
 	focus = {
 		id = PRC_focus_134
-		text = 建立人民空军
+		text = PRC_focus_134_title
 		icon = GFX_focus_PER_the_peoples_airforce
 		cost = 10.00
 		prerequisite = {
@@ -1365,10 +1505,19 @@ focus_tree = {
 		x = 27
 		y = 10
 
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_focus_134
+				bonus = 0.5
+				uses = 1
+				category = air
+			}
+			air_experience = 25
+		}
 	}
 	focus = {
 		id = PRC_focus_135
-		text = 百年海军计划
+		text = PRC_focus_135_title
 		icon = GFX_focus_generic_air_carrier
 		cost = 10.00
 		prerequisite = {
@@ -1383,6 +1532,15 @@ focus_tree = {
 		x = 25
 		y = 11
 
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_focus_135
+				bonus = 0.5
+				uses = 1
+				category = naval
+			}
+			navy_experience = 50
+		}
 	}
 	focus = {
 		id = PRC_focus60
@@ -2354,7 +2512,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus98
-		icon = GFX_goal_unknown
+		icon = GFX_focus_generic_military_academy
 		cost = 8.00
 		prerequisite = {
 			focus = PRC_focus97
@@ -2368,7 +2526,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus99
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SOV_the_road_of_life
 		cost = 8.00
 		prerequisite = {
 			focus = PRC_focus98
@@ -2386,7 +2544,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus100
-		icon = GFX_goal_unknown
+		icon = GFX_focus_generic_social_democracy
 		cost = 8.00
 		prerequisite = {
 			focus = PRC_focus99
@@ -2418,7 +2576,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus116
-		icon = GFX_goal_unknown
+		icon = GFX_focus_eng_liberate_the_home_of_marx
 		cost = 8.00
 		prerequisite = {
 			focus = PRC_focus115
@@ -2514,7 +2672,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus89
-		icon = GFX_goal_unknown
+		icon = GFX_focus_ARG_keep_it_in_the_party
 		cost = 8.00
 		prerequisite = {
 			focus = PRC_focus86
@@ -2548,7 +2706,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus90
-		icon = GFX_goal_unknown
+		icon = GFX_focus_generic_national_security
 		cost = 8.00
 		prerequisite = {
 			focus = PRC_focus86
@@ -2615,7 +2773,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus92
-		icon = GFX_goal_unknown
+		icon = GFX_focus_AUS_lawmaking_leniency
 		cost = 8.00
 		prerequisite = {
 			focus = PRC_focus87
@@ -2642,7 +2800,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus93
-		icon = GFX_goal_unknown
+		icon = GFX_focus_ARG_legitimize_the_PCA
 		cost = 21.00
 		prerequisite = {
 			focus = PRC_focus91
@@ -2714,7 +2872,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus109
-		icon = GFX_goal_unknown
+		icon = GFX_focus_prc_maoism
 		cost = 8.00
 		prerequisite = {
 			focus = PRC_focus108
@@ -2734,7 +2892,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus113
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SOV_the_glory_of_the_red_army_communism
 		cost = 8.00
 		prerequisite = {
 			focus = PRC_focus109
@@ -2748,7 +2906,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus_123
-		text = 整合各部根据地
+		text = PRC_focus_123_title
 		icon = GFX_focus_generic_communist
 		cost = 10.00
 		prerequisite = {
@@ -2757,6 +2915,10 @@ focus_tree = {
 		x = 23
 		y = 12
 
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 2000
+		}
 	}
 	focus = {
 		id = PRC_focus65
@@ -3274,7 +3436,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus110
-		icon = GFX_goal_unknown
+		icon = GFX_focus_SOV_builder_of_the_red_army
 		cost = 8.00
 		prerequisite = {
 			focus = PRC_focus109
@@ -3361,7 +3523,7 @@ focus_tree = {
 	}
 	focus = {
 		id = PRC_focus_124
-		text = 申请加入共产国际
+		text = PRC_focus_124_title
 		icon = GFX_focus_SOV_stalins_cult_of_personality 
 		cost = 10.00
 		prerequisite = {
@@ -3370,10 +3532,13 @@ focus_tree = {
 		x = 9
 		y = 12
 
+		completion_reward = {
+			add_political_power = 75
+		}
 	}
 	focus = {
 		id = PRC_focus_142
-		text = 完全依赖苏联进口
+		text = PRC_focus_142_title
 		icon = GFX_focus_SOV_merge_plants
 		cost = 10.00
 		prerequisite = {
@@ -3385,11 +3550,24 @@ focus_tree = {
 		x = 11
 		y = 14
 
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1500
+				producer = PRC
+			}
+			add_tech_bonus = {
+				name = PRC_focus_142
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
 	}
 	focus = {
 		id = PRC_focus_145
-		text = 王明的个人崇拜
-		icon = GFX_goal_unknown
+		text = PRC_focus_145_title
+		icon = GFX_focus_SOV_stalins_cult_of_personality
 		cost = 10.00
 		prerequisite = {
 			focus = PRC_focus_128
@@ -3397,10 +3575,14 @@ focus_tree = {
 		x = 11
 		y = 12
 
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.03
+		}
 	}
 	focus = {
 		id = PRC_focus_146
-		text = 效仿苏联大清洗
+		text = PRC_focus_146_title
 		icon = GFX_focus_SOV_military_purge
 		cost = 10.00
 		prerequisite = {
@@ -3412,10 +3594,14 @@ focus_tree = {
 		x = 10
 		y = 13
 
+		completion_reward = {
+			add_political_power = 75
+			add_stability = -0.05
+		}
 	}
 	focus = {
 		id = PRC_focus_147
-		icon = GFX_goal_unknown
+		icon = GFX_focus_generic_soviet_politics
 		cost = 10.00
 		prerequisite = {
 			focus = PRC_focus_118

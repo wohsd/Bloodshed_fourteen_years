@@ -24,7 +24,7 @@ recruit_character = RFC_ZhuRunShan
 # 原在 1933.1.1 日期块招募，但 RFC 开局不存在、日期块招募不生效，导致福建事变后无领导人显示；
 # 移至顶层开局招募
 recruit_character = RFC_LiJiSheng
-recruit_character = RFC_HuangQiXiang
+# Transferred from CHI by uprising decisions.
 set_popularities = {
 	democratic = 50
 	neutrality = 25

@@ -1,642 +1,1955 @@
 focus_tree = {
 	id = ROG
+
 	country = {
 		factor = 0
+
 		modifier = {
-			add = 10
+			add = 100
 			tag = ROG
 		}
 	}
+
+	continuous_focus_position = { x = 10000 y = 10000 }
+
 	default = no
-	continuous_focus_position = {
-		x = 10000
-		y = 10000
-	}
-	# === 第一层：重回革命之地 ===
+
 	focus = {
-		id = rog_back_to_revolution
-		x = 0
+		id = GD_POL_ROOT
+		icon = GFX_focus_chi_legislative_yuan
+		x = 14
 		y = 0
-		cost = 5
-		icon = GFX_focus_CHI_nanjing
-		continue_if_invalid = no
+		cost = 10
 		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 10
+		}
+		completion_reward = {
+			add_ideas = GD_idea_swrc
+			add_political_power = 50
+			country_event = { id = gd.33 days = 1 }
 		}
 	}
-	# === 第二层：元老派归来 ===
+
 	focus = {
-		id = rog_elder_return
-		x = 0
+		id = GD_POL_01
+		icon = GFX_focus_generic_court
+		x = 4
 		y = 1
-		cost = 5
-		icon = GFX_focus_CHI_nanking_righteous_cause
-		continue_if_invalid = no
+		cost = 7
+		prerequisite = { focus = GD_POL_ROOT }
 		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 8
 		}
-		prerequisite = {
-			focus = rog_back_to_revolution
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
 		}
 	}
-	# === 第三层 ===
+
 	focus = {
-		id = rog_allies_arrival
-		x = -2
+		id = GD_POL_02
+		icon = GFX_focus_CHI_baojia_system
+		x = 1
 		y = 2
-		cost = 5
-		icon = GFX_focus_CHI_the_northern_mandate
-		continue_if_invalid = no
+		cost = 10
+		prerequisite = { focus = GD_POL_01 }
 		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 8
 		}
-		prerequisite = {
-			focus = rog_elder_return
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
 		}
 	}
+
 	focus = {
-		id = rog_clean_opposition
-		x = 0
-		y = 2
-		cost = 5
-		icon = GFX_focus_CHI_hunting_the_communists
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_elder_return
-		}
-	}
-	focus = {
-		id = rog_crown_prince_visit
-		x = 2
-		y = 2
-		cost = 5
-		icon = GFX_focus_CHI_sun不信
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_elder_return
-		}
-	}
-	# === 第四层：重塑联合政府 ===
-	focus = {
-		id = rog_reshape_coalition
+		id = GD_POL_03
+		icon = GFX_goal_generic_propaganda
 		x = 0
 		y = 3
-		cost = 5
-		icon = GFX_focus_CHI_united_front_dissolution
-		continue_if_invalid = no
+		cost = 7
+		prerequisite = { focus = GD_POL_02 }
 		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 7
 		}
-		prerequisite = {
-			focus = rog_allies_arrival
-		}
-		prerequisite = {
-			focus = rog_clean_opposition
-		}
-		prerequisite = {
-			focus = rog_crown_prince_visit
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 25
 		}
 	}
-	# === 第五层 ===
+
 	focus = {
-		id = rog_strengthen_belief
-		x = -1
+		id = GD_POL_04
+		icon = GFX_focus_chi_examination_yuan
+		x = 3
+		y = 2
+		cost = 10
+		prerequisite = { focus = GD_POL_01 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			add_political_power = 40
+			if = {
+				limit = {
+					has_idea = GD_idea_corruption
+				}
+				remove_ideas = GD_idea_corruption
+			}
+		}
+	}
+
+	focus = {
+		id = GD_POL_05
+		icon = GFX_focus_generic_printing_press
+		x = 5
+		y = 2
+		cost = 9
+		prerequisite = { focus = GD_POL_01 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_POL_A1
+		icon = GFX_focus_CHI_second_father_of_the_nation
+		x = 10
+		y = 1
+		cost = 10
+		prerequisite = { focus = GD_POL_ROOT }
+		available = {
+			NOT = { has_completed_focus = GD_POL_W1 }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_stability = 0.1
+			add_political_power = 75
+			set_country_flag = GD_hu_route
+			add_ideas = GD_idea_hu_route
+		}
+	}
+
+	focus = {
+		id = GD_POL_W1
+		icon = GFX_focus_CHI_restore_the_old_republic
+		x = 8
+		y = 1
+		cost = 10
+		prerequisite = { focus = GD_POL_ROOT }
+		available = {
+			NOT = { has_completed_focus = GD_POL_A1 }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			set_country_flag = GD_wang_route
+			add_ideas = GD_idea_wang_route
+		}
+	}
+
+	focus = {
+		id = GD_POL_A2
+		icon = GFX_goal_generic_alliance
+		x = 10
+		y = 2
+		cost = 7
+		prerequisite = { focus = GD_POL_A1 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_political_power = 50
+			set_country_flag = GD_gu_bridge
+		}
+	}
+
+	focus = {
+		id = GD_POL_A3
+		icon = GFX_focus_chi_proclaim_rival_government
+		x = 10
+		y = 3
+		cost = 10
+		prerequisite = { focus = GD_POL_A2 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_ideas = GD_idea_swrc_political
+			if = {
+				limit = {
+					has_country_flag = GD_gu_halved
+				}
+				add_political_power = 25
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = GD_gu_halved
+					}
+				}
+				add_political_power = 50
+			}
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = GD_POL_B1
+		icon = GFX_focus_CHI_punish_the_signatories
+		x = 12
+		y = 1
+		cost = 10
+		prerequisite = { focus = GD_POL_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_ideas = GD_idea_guangdong_garrison
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_POL_B2
+		icon = GFX_focus_CHI_generalissimo_for_all_of_china
+		x = 12
+		y = 2
+		cost = 10
+		prerequisite = { focus = GD_POL_B1 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_ideas = GD_idea_corruption
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = GD_POL_B3
+		icon = GFX_focus_CHI_the_southern_mandate
+		x = 12
+		y = 3
+		cost = 10
+		prerequisite = { focus = GD_POL_B2 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			remove_ideas = GD_idea_warlord
+			add_ideas = GD_idea_southwest_regime
+			add_trait = {
+				character = ROG_ChenJiTang
+				trait = GD_trait_guangdong_king
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_POL_C1
+		icon = GFX_focus_CHI_lay_the_foundation_for_a_united_china
+		x = 14
+		y = 1
+		cost = 10
+		prerequisite = { focus = GD_POL_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			remove_ideas = GD_idea_warlord
+			add_ideas = GD_idea_autonomous_province
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = GD_POL_C2
+		icon = GFX_focus_CHI_restore_the_old_republic
+		x = 14
+		y = 2
+		cost = 7
+		prerequisite = { focus = GD_POL_C1 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_stability = 0.1
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = GD_POL_C3
+		icon = GFX_focus_chi_legislative_yuan
+		x = 14
+		y = 3
+		cost = 10
+		prerequisite = { focus = GD_POL_C2 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_stability = 0.1
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = GD_IND_ROOT
+		icon = GFX_focus_generic_industry_2
+		x = 40
+		y = 0
+		cost = 10
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_ideas = GD_idea_three_year
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = GD_IND_I1a
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 33
+		y = 1
+		cost = 7
+		prerequisite = { focus = GD_IND_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_IND_I1b
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 37
+		y = 1
+		cost = 7
+		prerequisite = { focus = GD_IND_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_stability = 0.05
+			country_event = {
+				id = gd.4
+				days = 1
+			}
+		}
+	}
+
+	focus = {
+		id = GD_IND_I1c
+		icon = GFX_focus_generic_industry_1
+		x = 39
+		y = 1
+		cost = 9
+		prerequisite = { focus = GD_IND_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_IND_I1
+		icon = GFX_focus_generic_military_industry
+		x = 38
 		y = 4
-		cost = 5
-		icon = GFX_focus_CHI_speak_no_evil
-		continue_if_invalid = no
+		cost = 10
+		prerequisite = { focus = GD_IND_I1a focus = GD_IND_I1b focus = GD_IND_12 }
+		prerequisite = { focus = GD_IND_I1b focus = GD_IND_I1c focus = GD_IND_12 }
+		prerequisite = { focus = GD_IND_I1a focus = GD_IND_I1c focus = GD_IND_12 }
 		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 9
 		}
-		prerequisite = {
-			focus = rog_reshape_coalition
+		completion_reward = {
+			add_ideas = GD_idea_provincial_industry
+			add_political_power = 50
 		}
 	}
+
 	focus = {
-		id = rog_contact_south_asia
-		x = 1
+		id = GD_IND_I2a
+		icon = GFX_focus_generic_industry_3
+		x = 41
+		y = 1
+		cost = 7
+		prerequisite = { focus = GD_IND_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_IND_I2b
+		icon = GFX_focus_generic_industry_3
+		x = 41
+		y = 2
+		cost = 10
+		prerequisite = { focus = GD_IND_I2a }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_ideas = GD_idea_tungsten
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_IND_I2c
+		icon = GFX_focus_generic_industry_1
+		x = 41
+		y = 3
+		cost = 10
+		prerequisite = { focus = GD_IND_I2b }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_ideas = GD_idea_german_advisors
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+			country_event = {
+				id = gd.3
+				days = 1
+			}
+			if = {
+				limit = {
+					has_completed_focus = GD_IND_08
+				}
+				add_political_power = 25
+			}
+		}
+	}
+
+	focus = {
+		id = GD_IND_I3a
+		icon = GFX_focus_generic_military_industry
+		x = 43
+		y = 1
+		cost = 9
+		prerequisite = { focus = GD_IND_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_IND_I3b
+		icon = GFX_focus_generic_industry_3
+		x = 43
+		y = 2
+		cost = 10
+		prerequisite = { focus = GD_IND_I3a }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = GD_IND_I3c
+		icon = GFX_focus_CHI_Republic_of_china_navy
+		x = 18
 		y = 4
-		cost = 5
-		icon = GFX_focus_CHI_reach_out_to_the_uk
-		continue_if_invalid = no
+		cost = 9
+		prerequisite = { focus = GD_MIL_M2b }
 		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 6
 		}
-		prerequisite = {
-			focus = rog_reshape_coalition
+		completion_reward = {
+			add_offsite_building = {
+				type = naval_base
+				level = 1
+			}
+			navy_experience = 25
 		}
 	}
-	# === 第六层：二次北伐 ===
+
 	focus = {
-		id = rog_second_northern_expedition
-		x = 0
+		id = GD_IND_04
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 36
+		y = 2
+		cost = 7
+		prerequisite = { focus = GD_IND_I1b }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_IND_05
+		icon = GFX_focus_generic_industry_1
+		x = 37
 		y = 5
-		cost = 5
-		icon = GFX_focus_CHI_the_northern_expedition
-		continue_if_invalid = no
+		cost = 9
+		prerequisite = { focus = GD_IND_I1 }
 		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 7
 		}
-		prerequisite = {
-			focus = rog_strengthen_belief
-		}
-		prerequisite = {
-			focus = rog_contact_south_asia
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_political_power = 25
 		}
 	}
-	# === 第七层：最后的机会 ===
+
 	focus = {
-		id = rog_last_chance
-		x = 0
+		id = GD_IND_06
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 32
+		y = 2
+		cost = 7
+		prerequisite = { focus = GD_IND_I1a }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = GD_IND_07
+		icon = GFX_focus_generic_university_3
+		x = 40
+		y = 4
+		cost = 7
+		prerequisite = { focus = GD_IND_I2c }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = GD_MIL_ROOT
+		icon = GFX_focus_chi_army_reform
+		x = 23
+		y = 1
+		cost = 10
+		prerequisite = { focus = GD_POL_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_ideas = GD_idea_first_army
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M1a
+		icon = GFX_focus_CHI_decisive_battles
+		x = 16
+		y = 2
+		cost = 10
+		prerequisite = { focus = GD_MIL_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			army_experience = 75
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M1b
+		icon = GFX_focus_CHI_200th_division
+		x = 16
+		y = 3
+		cost = 9
+		prerequisite = { focus = GD_MIL_M1a }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 9
+		}
+		completion_reward = {
+			army_experience = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M1c
+		icon = GFX_focus_CHI_baojia_system
+		x = 18
+		y = 2
+		cost = 7
+		prerequisite = { focus = GD_MIL_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 5000
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M2a
+		icon = GFX_focus_CHI_air_force
+		x = 23
+		y = 2
+		cost = 10
+		prerequisite = { focus = GD_MIL_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_ideas = GD_idea_guangdong_airforce
+			air_experience = 75
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M2b
+		icon = GFX_focus_CHI_air_force
+		x = 20
+		y = 3
+		cost = 10
+		prerequisite = { focus = GD_MIL_M2a focus = GD_POL_B2 }
+		available = {
+			has_country_flag = GD_chen_navy_resolved
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			remove_ideas = GD_idea_first_army
+			add_political_power = 50
+			air_experience = 25
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M2c
+		icon = GFX_focus_CHI_the_4_defence_areas
+		x = 24
+		y = 3
+		cost = 7
+		prerequisite = { focus = GD_MIL_M2a }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M3
+		icon = GFX_focus_generic_military_industry
+		x = 43
+		y = 3
+		cost = 9
+		prerequisite = { focus = GD_IND_I3b }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			army_experience = 50
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M4
+		icon = GFX_focus_generic_university_3
+		x = 28
+		y = 2
+		cost = 9
+		prerequisite = { focus = GD_MIL_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			army_experience = 50
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M5
+		icon = GFX_focus_CHI_the_northern_mandate
+		x = 16
+		y = 4
+		cost = 10
+		prerequisite = { focus = GD_MIL_M1b }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			army_experience = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M6
+		icon = GFX_focus_CHI_Republic_of_china_navy
+		x = 20
+		y = 4
+		cost = 9
+		prerequisite = { focus = GD_MIL_M2b }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			navy_experience = 50
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M7
+		icon = GFX_focus_CHI_the_4_defence_areas
+		x = 24
+		y = 4
+		cost = 7
+		prerequisite = { focus = GD_MIL_M2c }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = GD_DIP_ROOT
+		icon = GFX_goal_generic_alliance
+		x = 56
+		y = 0
+		cost = 10
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 9
+		}
+		completion_reward = {
+			add_ideas = GD_idea_liangguang
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = GD_DIP_F1a
+		icon = GFX_focus_CHI_the_southern_mandate
+		x = 50
+		y = 1
+		cost = 9
+		prerequisite = { focus = GD_DIP_ROOT }
+		available = {
+			has_country_flag = GD_hu_route
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 9
+		}
+		completion_reward = {
+			add_political_power = 50
+			set_country_flag = GD_southwest_army
+		}
+	}
+
+	focus = {
+		id = GD_DIP_F1b
+		icon = GFX_focus_attack_japan
+		x = 52
+		y = 1
+		cost = 9
+		prerequisite = { focus = GD_DIP_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 9
+		}
+		completion_reward = {
+			add_stability = 0.1
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_DIP_F1c
+		icon = GFX_focus_chi_proclaim_rival_government
+		x = 50
+		y = 2
+		cost = 10
+		prerequisite = { focus = GD_DIP_F1a }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			remove_ideas = GD_idea_warlord
+			add_ideas = GD_idea_southwest_regime
+			add_war_support = 0.1
+			set_country_flag = GD_liangguang_war
+		}
+	}
+
+	focus = {
+		id = GD_DIP_F2a
+		icon = GFX_goal_generic_military_deal
+		x = 42
+		y = 4
+		cost = 9
+		prerequisite = { focus = GD_IND_I2c }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			army_experience = 50
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_DIP_F2b
+		icon = GFX_focus_generic_printing_press
+		x = 55
+		y = 1
+		cost = 7
+		prerequisite = { focus = GD_DIP_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_ideas = GD_idea_corruption
+		}
+	}
+
+	focus = {
+		id = GD_DIP_F2c
+		icon = GFX_focus_chi_collaboration_with_the_japanese
+		x = 54
+		y = 2
+		cost = 9
+		prerequisite = { focus = GD_DIP_F2b }
+		available = {
+			has_country_flag = GD_wang_route
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = GD_DIP_F3a
+		icon = GFX_focus_CHI_restore_the_old_republic
+		x = 64
+		y = 0
+		cost = 10
+		available = {
+			has_country_flag = GD_wang_route
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			remove_ideas = GD_idea_warlord
+			add_ideas = GD_idea_autonomous_province
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = GD_DIP_F4
+		icon = GFX_focus_chi_cooperation_with_the_communists
+		x = 58
+		y = 1
+		cost = 10
+		prerequisite = { focus = GD_DIP_ROOT }
+		available = {
+			NOT = {
+				has_completed_focus = GD_POL_B3
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			add_ideas = GD_idea_left_channel
+			add_political_power = 50
+			if = {
+				limit = {
+					country_exists = PRC
+				}
+				PRC = {
+					add_political_power = 25
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GD_DIP_05
+		icon = GFX_goal_generic_propaganda
+		x = 56
+		y = 2
+		cost = 7
+		prerequisite = { focus = GD_DIP_F2b }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_manpower = 3000
+			country_event = {
+				id = gd.14
+				days = 1
+			}
+		}
+	}
+
+	focus = {
+		id = GD_DIP_06
+		icon = GFX_focus_generic_printing_press
+		x = 60
+		y = 1
+		cost = 7
+		prerequisite = { focus = GD_DIP_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = GD_LATE_01
+		icon = GFX_focus_CHI_generalissimo_for_all_of_china
+		x = 62
+		y = 1
+		cost = 10
+		prerequisite = { focus = GD_DIP_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_LATE_02
+		icon = GFX_focus_CHI_the_southern_mandate
+		x = 49
+		y = 3
+		cost = 10
+		prerequisite = { focus = GD_DIP_F1c }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 9
+		}
+		completion_reward = {
+			add_war_support = 0.1
+			country_event = {
+				id = gd.7
+				days = 1
+			}
+		}
+	}
+
+	focus = {
+		id = GD_LATE_03
+		icon = GFX_focus_CHI_change_in_leadership
+		x = 51
+		y = 3
+		cost = 10
+		prerequisite = { focus = GD_DIP_F1c }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			add_stability = -0.05
+			country_event = {
+				id = gd.8
+				days = 1
+			}
+		}
+	}
+
+	focus = {
+		id = GD_LATE_04
+		icon = GFX_focus_CHI_change_in_leadership
+		x = 51
+		y = 4
+		cost = 10
+		prerequisite = { focus = GD_LATE_03 }
+		available = {
+			has_country_flag = GD_chen_compromise
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			retire_country_leader = yes
+			promote_character = ROG_YuHanMou
+			add_ideas = GD_idea_autonomous_province
+			add_trait = {
+				character = ROG_YuHanMou
+				trait = GD_trait_pragmatic_soldier
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_LATE_05
+		icon = GFX_focus_attack_japan
+		x = 52
+		y = 2
+		cost = 10
+		prerequisite = { focus = GD_DIP_F1b focus = GD_DIP_F3a }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			add_ideas = GD_idea_anti_japanese
+			add_war_support = 0.1
+		}
+	}
+
+	focus = {
+		id = GD_LATE_06
+		icon = GFX_focus_CHI_generalissimo_for_all_of_china
+		x = 49
+		y = 4
+		cost = 10
+		prerequisite = { focus = GD_LATE_02 }
+		available = {
+			has_country_flag = GD_liangguang_war
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			remove_ideas = GD_idea_warlord
+			add_ideas = GD_idea_southwest_regime
+			country_event = {
+				id = gd.15
+				days = 1
+			}
+		}
+	}
+
+	focus = {
+		id = GD_LATE_07
+		icon = GFX_focus_CHI_restore_the_old_republic
+		x = 64
+		y = 1
+		cost = 10
+		prerequisite = { focus = GD_DIP_F3a }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_ideas = GD_idea_autonomous_province
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = GD_LATE_08
+		icon = GFX_focus_chi_cooperation_with_the_communists
+		x = 58
+		y = 2
+		cost = 10
+		prerequisite = { focus = GD_DIP_F4 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_ideas = GD_idea_left_channel
+			add_political_power = 50
+			if = {
+				limit = {
+					country_exists = PRC
+				}
+				PRC = {
+					add_political_power = 50
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GD_POL_06
+		icon = GFX_focus_CHI_baojia_system
+		x = 7
+		y = 2
+		cost = 8
+		prerequisite = { focus = GD_POL_01 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_POL_07
+		icon = GFX_focus_chi_examination_yuan
+		x = 6
+		y = 3
+		cost = 8
+		prerequisite = { focus = GD_POL_06 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = GD_POL_08
+		icon = GFX_focus_generic_court
+		x = 6
+		y = 4
+		cost = 8
+		prerequisite = { focus = GD_POL_07 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_POL_09
+		icon = GFX_focus_CHI_the_4_defence_areas
+		x = 2
+		y = 3
+		cost = 10
+		prerequisite = { focus = GD_POL_02 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_ideas = GD_idea_five_pacification
+		}
+	}
+
+	focus = {
+		id = GD_POL_10
+		icon = GFX_focus_CHI_punish_the_signatories
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = GD_POL_09 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_ideas = GD_idea_guard_force
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_POL_11
+		icon = GFX_focus_CHI_the_southern_mandate
+		x = 8
+		y = 3
+		cost = 8
+		prerequisite = { focus = GD_POL_06 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			country_event = {
+				id = gd.29
+				days = 1
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_IND_08
+		icon = GFX_focus_generic_industry_1
+		x = 46
+		y = 1
+		cost = 8
+		prerequisite = { focus = GD_IND_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 9
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = GD_IND_09
+		icon = GFX_focus_chi_examination_yuan
+		x = 45
+		y = 2
+		cost = 8
+		prerequisite = { focus = GD_IND_08 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = GD_IND_10
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 47
+		y = 2
+		cost = 8
+		prerequisite = { focus = GD_IND_08 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_IND_11
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 38
+		y = 2
+		cost = 8
+		prerequisite = { focus = GD_IND_I1b }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 9
+		}
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = GD_IND_12
+		icon = GFX_focus_generic_industry_3
+		x = 38
+		y = 3
+		cost = 10
+		prerequisite = { focus = GD_IND_11 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 9
+		}
+		completion_reward = {
+			add_ideas = GD_idea_sugar_industry
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+		}
+	}
+
+	focus = {
+		id = GD_IND_13
+		icon = GFX_focus_generic_industry_2
+		x = 39
+		y = 5
+		cost = 10
+		prerequisite = { focus = GD_IND_I1 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+		}
+	}
+
+	focus = {
+		id = GD_IND_14
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 34
+		y = 2
+		cost = 10
+		prerequisite = { focus = GD_IND_I1a }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = GD_IND_15
+		icon = GFX_focus_generic_industry_1
+		x = 34
+		y = 3
+		cost = 8
+		prerequisite = { focus = GD_IND_14 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M8
+		icon = GFX_focus_chi_army_reform
+		x = 30
+		y = 2
+		cost = 10
+		prerequisite = { focus = GD_MIL_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 9
+		}
+		completion_reward = {
+			add_ideas = GD_idea_expanded_army
+			add_manpower = 8000
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M9
+		icon = GFX_focus_generic_university_3
+		x = 28
+		y = 3
+		cost = 8
+		prerequisite = { focus = GD_MIL_M4 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			army_experience = 75
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M10
+		icon = GFX_focus_CHI_decisive_battles
+		x = 27
+		y = 4
+		cost = 8
+		prerequisite = { focus = GD_MIL_M9 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			army_experience = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M11
+		icon = GFX_focus_CHI_baojia_system
+		x = 18
+		y = 3
+		cost = 10
+		prerequisite = { focus = GD_MIL_M1c }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_manpower = 10000
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M12
+		icon = GFX_focus_CHI_Republic_of_china_navy
+		x = 22
+		y = 4
+		cost = 8
+		prerequisite = { focus = GD_MIL_M2b }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			navy_experience = 50
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M13
+		icon = GFX_focus_CHI_air_force
+		x = 26
+		y = 3
+		cost = 10
+		prerequisite = { focus = GD_MIL_M2a }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_ideas = GD_idea_airforce_expansion
+			air_experience = 50
+		}
+	}
+
+	focus = {
+		id = GD_MIL_M14
+		icon = GFX_goal_generic_propaganda
+		x = 29
+		y = 4
+		cost = 8
+		prerequisite = { focus = GD_MIL_M9 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			country_event = {
+				id = gd.26
+				days = 1
+			}
+		}
+	}
+
+	focus = {
+		id = GD_CUL_ROOT
+		icon = GFX_focus_generic_university_3
+		x = 14
+		y = 4
+		cost = 8
+		prerequisite = { focus = GD_POL_C3 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_CUL_01
+		icon = GFX_focus_generic_university_3
+		x = 14
+		y = 5
+		cost = 8
+		prerequisite = { focus = GD_CUL_ROOT }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_research_slot = 1
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_CUL_02
+		icon = GFX_focus_generic_university_3
+		x = 12
 		y = 6
-		cost = 5
-		icon = GFX_focus_CHI_one_last_chance
-		continue_if_invalid = no
+		cost = 8
+		prerequisite = { focus = GD_CUL_01 }
 		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 7
 		}
-		prerequisite = {
-			focus = rog_second_northern_expedition
+		completion_reward = {
+			add_ideas = GD_idea_education_reform
 		}
 	}
-	# === 第八层 ===
+
 	focus = {
-		id = rog_prime_minister_successor
-		x = -2
+		id = GD_CUL_03
+		icon = GFX_focus_chi_examination_yuan
+		x = 11
 		y = 7
-		cost = 5
-		icon = GFX_focus_CHI_the_successor
-		continue_if_invalid = no
+		cost = 10
+		prerequisite = { focus = GD_CUL_02 }
 		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 6
 		}
-		prerequisite = {
-			focus = rog_last_chance
+		completion_reward = {
+			add_manpower = 3000
+			add_stability = 0.05
 		}
 	}
+
 	focus = {
-		id = rog_new_national_revolutionary_army
-		x = 0
+		id = GD_CUL_04
+		icon = GFX_focus_generic_university_3
+		x = 11
+		y = 8
+		cost = 8
+		prerequisite = { focus = GD_CUL_03 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = GD_CUL_05
+		icon = GFX_focus_generic_university_3
+		x = 13
 		y = 7
-		cost = 5
-		icon = GFX_focus_CHI_the_national_revolutionary_army
-		continue_if_invalid = no
+		cost = 10
+		prerequisite = { focus = GD_CUL_02 }
 		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 7
 		}
-		prerequisite = {
-			focus = rog_last_chance
+		completion_reward = {
+			add_research_slot = 1
 		}
 	}
+
 	focus = {
-		id = rog_revive_guangdong
-		x = 2
+		id = GD_CUL_06
+		icon = GFX_focus_generic_university_3
+		x = 13
+		y = 8
+		cost = 8
+		prerequisite = { focus = GD_CUL_05 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			army_experience = 25
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = GD_CUL_07
+		icon = GFX_focus_generic_industry_1
+		x = 11
+		y = 9
+		cost = 8
+		prerequisite = { focus = GD_CUL_04 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = GD_CUL_08
+		icon = GFX_focus_generic_court
+		x = 16
+		y = 6
+		cost = 8
+		prerequisite = { focus = GD_CUL_01 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 7
+		}
+		completion_reward = {
+			add_ideas = GD_idea_confucian
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GD_CUL_09
+		icon = GFX_focus_generic_university_3
+		x = 15
 		y = 7
-		cost = 5
-		icon = GFX_focus_CHI_the_guardians_of_the_state
-		continue_if_invalid = no
+		cost = 8
+		prerequisite = { focus = GD_CUL_08 }
 		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 6
 		}
-		prerequisite = {
-			focus = rog_last_chance
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
 		}
 	}
-	# === 第九层 ===
+
 	focus = {
-		id = rog_japanese_educated_talents
-		x = -3
-		y = 8
-		cost = 5
-		icon = GFX_focus_CHI_invest_in_military
-		continue_if_invalid = no
+		id = GD_CUL_10
+		icon = GFX_focus_generic_printing_press
+		x = 17
+		y = 7
+		cost = 8
+		prerequisite = { focus = GD_CUL_08 }
 		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_prime_minister_successor
-		}
-	}
-	focus = {
-		id = rog_south_asia_aid
-		x = -1
-		y = 8
-		cost = 5
-		icon = GFX_focus_CHI_diplomatic_loans
 		continue_if_invalid = no
-		cancel_if_invalid = yes
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 6
 		}
-		prerequisite = {
-			focus = rog_prime_minister_successor
-		}
-	}
-	focus = {
-		id = rog_south_asia_cooperation
-		x = 1
-		y = 8
-		cost = 5
-		icon = GFX_focus_CHI_invest_in_national_industry
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_revive_guangdong
-		}
-	}
-	focus = {
-		id = rog_improve_school_education
-		x = 3
-		y = 8
-		cost = 5
-		icon = GFX_focus_CHI_land_reform
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_revive_guangdong
-		}
-	}
-	# === 第十层 ===
-	focus = {
-		id = rog_low_key_figures
-		x = -3
-		y = 9
-		cost = 5
-		icon = GFX_focus_CHI_internal_security
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_japanese_educated_talents
-		}
-	}
-	focus = {
-		id = rog_overseas_chinese
-		x = -1
-		y = 9
-		cost = 5
-		icon = GFX_focus_CHI_overseas_chinese
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_south_asia_aid
-		}
-	}
-	focus = {
-		id = rog_south_asia_mission
-		x = 1
-		y = 9
-		cost = 5
-		icon = GFX_focus_CHI_manchurian_academy
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_south_asia_cooperation
-		}
-	}
-	focus = {
-		id = rog_call_to_people
-		x = 3
-		y = 9
-		cost = 5
-		icon = GFX_focus_CHI_school_education
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_improve_school_education
-		}
-	}
-	# === 第十一层：新政府新军队 ===
-	focus = {
-		id = rog_new_government_new_army
-		x = 0
-		y = 10
-		cost = 5
-		icon = GFX_focus_CHI_army_reform
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_new_national_revolutionary_army
-		}
-	}
-	# === 军事改革分支 - 黄埔精神线 ===
-	focus = {
-		id = rog_whampoa_spirit
-		x = -2
-		y = 11
-		cost = 5
-		icon = GFX_focus_CHI_whampoa_military_academy
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		mutually_exclusive = {
-			focus = rog_new_model
-		}
-		prerequisite = {
-			focus = rog_new_government_new_army
-		}
-	}
-	focus = {
-		id = rog_new_model
-		x = 2
-		y = 11
-		cost = 5
-		icon = GFX_focus_CHI_modernize_the_army
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		mutually_exclusive = {
-			focus = rog_whampoa_spirit
-		}
-		prerequisite = {
-			focus = rog_new_government_new_army
-		}
-	}
-	# === 军事改革分支 - 第二层 ===
-	focus = {
-		id = rog_national_will
-		x = -2
-		y = 12
-		cost = 5
-		icon = GFX_focus_CHI_the_military_affairs_commission
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_whampoa_spirit
-		}
-	}
-	focus = {
-		id = rog_new_training_policy
-		x = 2
-		y = 12
-		cost = 5
-		icon = GFX_focus_CHI_military_training
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_new_model
-		}
-	}
-	# === 军事改革分支 - 第三层 ===
-	focus = {
-		id = rog_new_central_army
-		x = -2
-		y = 13
-		cost = 5
-		icon = GFX_focus_CHI_fujian_army_clique
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_national_will
-		}
-	}
-	focus = {
-		id = rog_loyalty_to_leader
-		x = 2
-		y = 13
-		cost = 5
-		icon = GFX_focus_CHI_strength_military
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_new_training_policy
-		}
-	}
-	# === 军事改革分支 - 第四层 ===
-	focus = {
-		id = rog_destroy_red_elements
-		x = -2
-		y = 14
-		cost = 5
-		icon = GFX_focus_CHI_hunting_the_communists
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_new_central_army
-			focus = rog_loyalty_to_leader
-		}
-	}
-	focus = {
-		id = rog_absorb_defectors
-		x = 0
-		y = 14
-		cost = 5
-		icon = GFX_focus_CHI_reclaim_the_defectors
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_loyalty_to_leader
-			focus = rog_new_central_army
-		}
-	}
-	focus = {
-		id = rog_destroy_jiang_elements
-		x = 2
-		y = 14
-		cost = 5
-		icon = GFX_focus_CHI_destroy_chiang_叛徒
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_new_central_army
-			focus = rog_loyalty_to_leader
-		}
-	}
-	# === 军事改革分支 - 第五层 ===
-	focus = {
-		id = rog_blockade_red_areas
-		x = -3
-		y = 15
-		cost = 5
-		icon = GFX_focus_CHI_blockade_the_communists
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_destroy_red_elements
-		}
-	}
-	focus = {
-		id = rog_seize_materials
-		x = -1
-		y = 15
-		cost = 5
-		icon = GFX_focus_CHI_anti__banditry_campaign
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_destroy_red_elements
-		}
-	}
-	focus = {
-		id = rog_final_settlement
-		x = 1
-		y = 15
-		cost = 5
-		icon = GFX_focus_CHI_anti_chiang_叛徒
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_destroy_jiang_elements
-		}
-	}
-	focus = {
-		id = rog_public_propaganda
-		x = 3
-		y = 15
-		cost = 5
-		icon = GFX_focus_CHI_propaganda_campaign
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_destroy_jiang_elements
-		}
-	}
-	# === 军事改革分支 - 第六层 ===
-	focus = {
-		id = rog_no_more_red_elements
-		x = -2
-		y = 16
-		cost = 5
-		icon = GFX_focus_CHI_anti_communist
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_blockade_red_areas
-		}
-		prerequisite = {
-			focus = rog_seize_materials
-		}
-	}
-	focus = {
-		id = rog_target_nanjing
-		x = 2
-		y = 16
-		cost = 5
-		icon = GFX_focus_CHI_march_on_nanjing
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_final_settlement
-		}
-		prerequisite = {
-			focus = rog_public_propaganda
-		}
-	}
-	# === 最终层 ===
-	focus = {
-		id = rog_dust_settled
-		x = 0
-		y = 17
-		cost = 5
-		icon = GFX_focus_CHI_united_under_one_leader
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_no_more_red_elements
-		}
-		prerequisite = {
-			focus = rog_target_nanjing
-		}
-	}
-	focus = {
-		id = rog_return_to_nanjing
-		x = 0
-		y = 18
-		cost = 5
-		icon = GFX_focus_CHI_return_to_nanjing
-		continue_if_invalid = no
-		cancel_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = {
-			focus = rog_dust_settled
+		completion_reward = {
+			add_ideas = GD_idea_tcm
+			add_stability = 0.05
 		}
 	}
 }

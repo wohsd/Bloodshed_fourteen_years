@@ -833,27 +833,29 @@ country_event = {
 		}
     }
     immediate = {
-		news_event = {id=PRC_1931.1}
-		country_event = {id=PRC_1931.18 days=365}
-		PRC={
-			582={
-				create_unit = {
-					division = "name = \"红军旅第13军\" division_template = \"红军旅\" start_experience_factor = 1 start_equipment_factor = 1"
-					owner = PRC
-					prioritize_location = 3989
-				}
-				create_unit = {
-					division = "name = \"红军旅第14军\" division_template = \"红军旅\" start_experience_factor = 1 start_equipment_factor = 1"
-					owner = PRC
-					prioritize_location = 3989
-				}
-				create_unit = {
-					division = "name = \"红军旅第15军\" division_template = \"红军旅\" start_experience_factor = 1 start_equipment_factor = 1"
-					owner = PRC
-					prioritize_location = 3989
+    	hidden_effect = {
+			news_event = {id=PRC_1931.1}
+			country_event = {id=PRC_1931.18 days=365}
+			PRC={
+				582={
+					create_unit = {
+						division = "name = \"红军旅第13军\" division_template = \"红军旅\" start_experience_factor = 1 start_equipment_factor = 1"
+						owner = PRC
+						prioritize_location = 3989
+					}
+					create_unit = {
+						division = "name = \"红军旅第14军\" division_template = \"红军旅\" start_experience_factor = 1 start_equipment_factor = 1"
+						owner = PRC
+						prioritize_location = 3989
+					}
+					create_unit = {
+						division = "name = \"红军旅第15军\" division_template = \"红军旅\" start_experience_factor = 1 start_equipment_factor = 1"
+						owner = PRC
+						prioritize_location = 3989
+					}
 				}
 			}
-		}
+    	}
     } 
     
 	option = {
@@ -873,9 +875,11 @@ country_event = {
 		}
     }
     immediate = {
-		PRC={
-			country_event = {id=PRC_1931.2 days=1}
-		}
+    	hidden_effect = {
+			PRC={
+				country_event = {id=PRC_1931.2 days=1}
+			}
+    	}
     } 
     
 	option = {
@@ -1105,7 +1109,9 @@ country_event = {
 		date < 1932.1.1
 	}
 	immediate = {
-		set_country_flag = PRC_1931_13
+		hidden_effect = {
+			set_country_flag = PRC_1931_13
+		}
 	}
 	option = {
 		name = PRC_1931.13.a

@@ -453,3 +453,13 @@ ROD_idea_pledge_to_central_desc:0 "张学良于东北易帜后正式归附国民
 ROD_idea_black_land:0 "黑土地"
 ROD_idea_black_land_desc:0 "北大荒无垠的黑土地是东北粮仓，抚顺煤矿、鞍山铁矿则是近代化工业的根基。得之则甲天下，失之则一无凭依。"
 
+ PRC_Maoist_Line:0 "毛派路线"
+ PRC_Maoist_Line_desc:0 "以毛泽东为核心的本土革命路线：政治点数获取、战争支持与红军组织度提升。"
+ PRC_Comintern_Line:0 "共产国际路线"
+ PRC_Comintern_Line_desc:0 "服从莫斯科的指示：科研与政治点数略升，但党内稳定下降。"
+ PRC_United_Front_Line:0 "抗日民族统一战线"
+ PRC_United_Front_Line_desc:0 "团结一切可以团结的力量共同抗日：战争支持与稳定提升，但红军进攻能力受限。"
+ PRC_Red_Army_Modernization:0 "红军现代化"
+ PRC_Red_Army_Modernization_desc:0 "向正规化、现代化转型：组织度、突破与计划速度提升。"
+ PRC_Five_Year_Plan:0 "五年计划"
+ PRC_Five_Year_Plan_desc:0 "集中力量发展重工业：民用工厂建设与工业产出提升，消费品需求增加。"

@@ -1,0 +1,466 @@
+defined_text = {
+	name = GetPRCPolitburoLeaderName
+	text = {
+		trigger = {
+			has_country_leader = {
+				ruling_only = yes
+				character = PRC_XiangZhongFa
+			}
+		}
+		localization_key = PRC_XiangZhongFa
+	}
+	text = {
+		trigger = {
+			has_country_leader = {
+				ruling_only = yes
+				character = PRC_ChenDuXiu
+			}
+		}
+		localization_key = PRC_ChenDuXiu
+	}
+	text = {
+		trigger = {
+			has_country_leader = {
+				ruling_only = yes
+				character = PRC_WangMing
+			}
+		}
+		localization_key = PRC_WangMing
+	}
+	text = {
+		trigger = {
+			has_country_leader = {
+				ruling_only = yes
+				character = PRC_ZhangWengTian
+			}
+		}
+		localization_key = PRC_ZhangWengTian
+	}
+	text = {
+		trigger = {
+			has_country_leader = {
+				ruling_only = yes
+				character = PRC_BoGu
+			}
+		}
+		localization_key = PRC_BoGu
+	}
+	text = {
+		localization_key = PRC_MaoZeDong
+	}
+}
+
+defined_text = {
+	name = GetPRCPolitburoLeaderTitle
+	text = {
+		trigger = {
+			has_country_leader = {
+				ruling_only = yes
+				character = PRC_XiangZhongFa
+			}
+		}
+		localization_key = PRC_politburo_title_general_secretary
+	}
+	text = {
+		trigger = {
+			has_country_leader = {
+				ruling_only = yes
+				character = PRC_ChenDuXiu
+			}
+		}
+		localization_key = PRC_politburo_title_general_secretary
+	}
+	text = {
+		trigger = {
+			has_country_leader = {
+				ruling_only = yes
+				character = PRC_WangMing
+			}
+		}
+		localization_key = PRC_politburo_title_general_secretary
+	}
+	text = {
+		trigger = {
+			has_country_leader = {
+				ruling_only = yes
+				character = PRC_ZhangWengTian
+			}
+		}
+		localization_key = PRC_politburo_title_general_secretary
+	}
+	text = {
+		trigger = {
+			has_country_leader = {
+				ruling_only = yes
+				character = PRC_BoGu
+			}
+		}
+		localization_key = PRC_politburo_title_general_secretary
+	}
+	text = {
+		localization_key = PRC_politburo_title_chairman
+	}
+}
+
+defined_text = {
+	name = GetPRCPolitburoMember1Name
+	text = {
+		trigger = {
+			has_character = PRC_ZhuDe
+			date > 1944.12.31
+		}
+		localization_key = PRC_ZhuDe
+	}
+	text = {
+		trigger = {
+			has_character = PRC_ZhangWengTian
+			date > 1937.12.31
+			date < 1945.1.1
+		}
+		localization_key = PRC_ZhangWengTian
+	}
+	text = {
+		trigger = {
+			has_character = PRC_ZhouEngLai
+			date > 1935.12.31
+			date < 1938.1.1
+		}
+		localization_key = PRC_ZhouEngLai
+	}
+	text = {
+		trigger = {
+			has_character = PRC_ZhangWengTian
+			date > 1932.12.31
+			date < 1936.1.1
+		}
+		localization_key = PRC_ZhangWengTian
+	}
+	text = {
+		trigger = {
+			has_character = PRC_ZhangWengTian
+			NOT = {
+				has_country_leader = {
+					ruling_only = yes
+					character = PRC_ZhangWengTian
+				}
+			}
+		}
+		localization_key = PRC_ZhangWengTian
+	}
+	text = {
+		trigger = {
+			has_character = PRC_BoGu
+			NOT = {
+				has_country_leader = {
+					ruling_only = yes
+					character = PRC_BoGu
+				}
+			}
+		}
+		localization_key = PRC_BoGu
+	}
+	text = {
+		localization_key = PRC_politburo_vacant
+	}
+}
+
+defined_text = {
+	name = GetPRCPolitburoMember2Name
+	text = {
+		trigger = {
+			has_character = PRC_LiuShaoQi
+			date > 1944.12.31
+		}
+		localization_key = PRC_LiuShaoQi
+	}
+	text = {
+		trigger = {
+			has_character = PRC_ZhouEngLai
+			date > 1937.12.31
+			date < 1945.1.1
+		}
+		localization_key = PRC_ZhouEngLai
+	}
+	text = {
+		trigger = {
+			has_character = PRC_MaoZeDong
+			date > 1935.12.31
+			date < 1938.1.1
+		}
+		localization_key = PRC_MaoZeDong
+	}
+	text = {
+		trigger = {
+			has_character = PRC_ZhouEngLai
+			date < 1936.1.1
+		}
+		localization_key = PRC_ZhouEngLai
+	}
+	text = {
+		localization_key = PRC_politburo_vacant
+	}
+}
+
+defined_text = {
+	name = GetPRCPolitburoMember3Name
+	text = {
+		trigger = {
+			has_character = PRC_ZhouEngLai
+			date > 1944.12.31
+		}
+		localization_key = PRC_ZhouEngLai
+	}
+	text = {
+		trigger = {
+			has_character = PRC_ZhuDe
+			date > 1937.12.31
+			date < 1945.1.1
+		}
+		localization_key = PRC_ZhuDe
+	}
+	text = {
+		trigger = {
+			has_character = PRC_WangJiaXiang
+			date > 1935.12.31
+			date < 1938.1.1
+		}
+		localization_key = PRC_WangJiaXiang
+	}
+	text = {
+		trigger = {
+			has_character = PRC_ChenYun
+			date > 1932.12.31
+			date < 1936.1.1
+		}
+		localization_key = PRC_ChenYun
+	}
+	text = {
+		trigger = {
+			has_character = PRC_WangJiaXiang
+		}
+		localization_key = PRC_WangJiaXiang
+	}
+	text = {
+		localization_key = PRC_politburo_vacant
+	}
+}
+
+defined_text = {
+	name = GetPRCPolitburoMember4Name
+	text = {
+		trigger = {
+			has_character = PRC_RenBiShi
+			date > 1944.12.31
+		}
+		localization_key = PRC_RenBiShi
+	}
+	text = {
+		trigger = {
+			has_character = PRC_ChenYun
+			date > 1935.12.31
+			date < 1945.1.1
+		}
+		localization_key = PRC_ChenYun
+	}
+	text = {
+		trigger = {
+			has_character = PRC_WangJiaXiang
+			date > 1932.12.31
+			date < 1936.1.1
+		}
+		localization_key = PRC_WangJiaXiang
+	}
+	text = {
+		trigger = {
+			has_character = PRC_BoGu
+			NOT = {
+				has_country_leader = {
+					ruling_only = yes
+					character = PRC_BoGu
+				}
+			}
+		}
+		localization_key = PRC_BoGu
+	}
+	text = {
+		localization_key = PRC_politburo_vacant
+	}
+}
+
+defined_text = {
+	name = GetPRCPolitburoMember5Name
+	text = {
+		trigger = {
+			has_character = PRC_ChenYun
+			date > 1944.12.31
+		}
+		localization_key = PRC_ChenYun
+	}
+	text = {
+		trigger = {
+			has_character = PRC_WangJiaXiang
+			date > 1937.12.31
+			date < 1945.1.1
+		}
+		localization_key = PRC_WangJiaXiang
+	}
+	text = {
+		trigger = {
+			has_character = PRC_RenBiShi
+			date > 1932.12.31
+			date < 1938.1.1
+		}
+		localization_key = PRC_RenBiShi
+	}
+	text = {
+		trigger = {
+			has_character = PRC_WangMing
+			NOT = {
+				has_country_leader = {
+					ruling_only = yes
+					character = PRC_WangMing
+				}
+			}
+		}
+		localization_key = PRC_WangMing
+	}
+	text = {
+		localization_key = PRC_politburo_vacant
+	}
+}
+
+defined_text = {
+	name = GetPRCPolitburoCandidate1Name
+	text = {
+		trigger = {
+			has_character = PRC_KangSheng
+			date > 1944.12.31
+		}
+		localization_key = PRC_KangSheng
+	}
+	text = {
+		trigger = {
+			has_character = PRC_LiuShaoQi
+			date > 1932.12.31
+			date < 1945.1.1
+		}
+		localization_key = PRC_LiuShaoQi
+	}
+	text = {
+		trigger = {
+			has_character = PRC_ZhuDe
+		}
+		localization_key = PRC_ZhuDe
+	}
+	text = {
+		localization_key = PRC_politburo_vacant
+	}
+}
+
+defined_text = {
+	name = GetPRCPolitburoCandidate2Name
+	text = {
+		trigger = {
+			has_character = PRC_WangJiaXiang
+			date > 1944.12.31
+		}
+		localization_key = PRC_WangJiaXiang
+	}
+	text = {
+		trigger = {
+			has_character = PRC_RenBiShi
+			date > 1937.12.31
+			date < 1945.1.1
+		}
+		localization_key = PRC_RenBiShi
+	}
+	text = {
+		trigger = {
+			has_character = PRC_ZhuDe
+			date > 1932.12.31
+			date < 1938.1.1
+		}
+		localization_key = PRC_ZhuDe
+	}
+	text = {
+		trigger = {
+			has_character = PRC_ChenYun
+		}
+		localization_key = PRC_ChenYun
+	}
+	text = {
+		localization_key = PRC_politburo_vacant
+	}
+}
+
+defined_text = {
+	name = GetPRCPolitburoCandidate3Name
+	text = {
+		trigger = {
+			has_character = PRC_PengDeHuai
+			date > 1944.12.31
+		}
+		localization_key = PRC_PengDeHuai
+	}
+	text = {
+		trigger = {
+			has_character = PRC_KangSheng
+			date > 1935.12.31
+			date < 1945.1.1
+		}
+		localization_key = PRC_KangSheng
+	}
+	text = {
+		trigger = {
+			has_character = PRC_GuZuoLing
+			date > 1932.12.31
+			date < 1936.1.1
+		}
+		localization_key = PRC_GuZuoLing
+	}
+	text = {
+		trigger = {
+			has_character = PRC_RenBiShi
+		}
+		localization_key = PRC_RenBiShi
+	}
+	text = {
+		localization_key = PRC_politburo_vacant
+	}
+}
+
+defined_text = {
+	name = GetPRCPolitburoCandidate4Name
+	text = {
+		trigger = {
+			has_character = PRC_DongBiWu
+			date > 1944.12.31
+		}
+		localization_key = PRC_DongBiWu
+	}
+	text = {
+		trigger = {
+			has_character = PRC_PengDeHuai
+			date > 1935.12.31
+			date < 1945.1.1
+		}
+		localization_key = PRC_PengDeHuai
+	}
+	text = {
+		trigger = {
+			has_character = PRC_KangSheng
+			date > 1932.12.31
+			date < 1936.1.1
+		}
+		localization_key = PRC_KangSheng
+	}
+	text = {
+		trigger = {
+			has_character = PRC_LiuShaoQi
+		}
+		localization_key = PRC_LiuShaoQi
+	}
+	text = {
+		localization_key = PRC_politburo_vacant
+	}
+}

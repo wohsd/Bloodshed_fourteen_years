@@ -1,0 +1,251 @@
+bfy_march_init = {
+	set_country_flag = bfy_stats
+	set_variable = { bfy_strength = 86 }
+	set_variable = { bfy_supply = 75 }
+	set_variable = { bfy_morale = 55 }
+	set_variable = { bfy_authority = 45 }
+	set_variable = { bfy_legs = 0 }
+	set_variable = { Chi_Shui = 0 }
+	set_country_flag = Long_march_mission
+	set_global_flag = start_of_ChangZheng
+	add_ideas = Chinese_red_army1
+}
+
+bfy_bound = {
+	clamp_variable = { var = bfy_strength min = 0 max = 100 }
+	clamp_variable = { var = bfy_morale min = 0 max = 100 }
+	clamp_variable = { var = bfy_supply min = 0 max = 100 }
+	clamp_variable = { var = bfy_authority min = 0 max = 100 }
+}
+
+bfy_attrition = {
+	if = { limit = { check_variable = { bfy_supply < 15 } }
+		add_to_variable = { bfy_strength = -2 }
+		add_to_variable = { bfy_morale = -3 }
+		add_manpower = -350
+	}
+	if = { limit = { check_variable = { bfy_morale < 25 } }
+		add_to_variable = { bfy_strength = -1 }
+	}
+	bfy_bound = yes
+}
+
+bfy_contact = {
+	if = { limit = { has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } has_country_flag = bfy_approach OR = { controls_province = 1829 controls_state = 655 has_country_flag = bfy_ai_arrived } NOT = { has_country_flag = bfy_contact } }
+		set_country_flag = bfy_contact
+		country_event = { id = bfy_march.5 }
+	}
+}
+
+bfy_receive = {
+	if = { limit = { has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } has_country_flag = bfy_liaison NOT = { has_country_flag = bfy_pending } NOT = { NSA = { exists = yes is_ai = no } } 655 = { OR = { is_owned_by = PRC owner = { is_ai = yes } } OR = { is_owned_by = PRC is_owned_by = YUL is_owned_by = NSA is_owned_by = YHC is_owned_by = CHI is_owned_by = ROD } OR = { is_controlled_by = PRC is_controlled_by = YUL is_controlled_by = NSA is_controlled_by = YHC is_controlled_by = CHI is_controlled_by = ROD } } 658 = { OR = { is_owned_by = PRC owner = { is_ai = yes } } OR = { is_owned_by = PRC is_owned_by = YUL is_owned_by = NSA is_owned_by = YHC is_owned_by = CHI is_owned_by = ROD } OR = { is_controlled_by = PRC is_controlled_by = YUL is_controlled_by = NSA is_controlled_by = YHC is_controlled_by = CHI is_controlled_by = ROD } } NOT = { has_border_war = yes } NOT = { NSA = { has_border_war = yes } } }
+		set_country_flag = bfy_pending
+		country_event = { id = PRC_1935.20 }
+	}
+}
+
+bfy_settle = {
+	if = { limit = { has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } has_country_flag = bfy_pending }
+		set_country_flag = Long_march_finished
+		set_country_flag = fall_of_ChangZheng_end
+		set_global_flag = fall_of_ChangZheng_end
+		clr_global_flag = fall_of_ChangZheng
+		clr_country_flag = bfy_pending
+		bfy_bound = yes
+		if = { limit = { NSA = { exists = yes is_ai = yes } }
+			NSA = { if = { limit = { has_character = NSA_LiuZhiDan } NSA_LiuZhiDan = { set_nationality = PRC } } }
+			annex_country = { target = NSA transfer_troops = yes }
+		}
+		if = { limit = { has_war_with = YUL OR = { has_country_flag = bfy_march_war_YUL YUL = { is_ai = yes } } }
+			white_peace = YUL
+		}
+		if = { limit = { has_war_with = YHC OR = { has_country_flag = bfy_march_war_YHC YHC = { is_ai = yes } } }
+			white_peace = YHC
+		}
+		if = { limit = { has_war_with = JZZ OR = { has_country_flag = bfy_march_war_JZZ JZZ = { is_ai = yes } } }
+			white_peace = JZZ
+		}
+		if = { limit = { has_war_with = LDC OR = { has_country_flag = bfy_march_war_LDC LDC = { is_ai = yes } } }
+			white_peace = LDC
+		}
+		if = { limit = { has_war_with = HZD OR = { has_country_flag = bfy_march_war_HZD HZD = { is_ai = yes } } }
+			white_peace = HZD
+		}
+		if = { limit = { has_war_with = ROC OR = { has_country_flag = bfy_march_war_ROC ROC = { is_ai = yes } } }
+			white_peace = ROC
+		}
+		if = { limit = { has_war_with = ROH OR = { has_country_flag = bfy_march_war_ROH ROH = { is_ai = yes } } }
+			white_peace = ROH
+		}
+		if = { limit = { has_war_with = ROS OR = { has_country_flag = bfy_march_war_ROS ROS = { is_ai = yes } } }
+			white_peace = ROS
+		}
+		if = { limit = { has_war_with = ROY OR = { has_country_flag = bfy_march_war_ROY ROY = { is_ai = yes } } }
+			white_peace = ROY
+		}
+		if = { limit = { has_war_with = RYS OR = { has_country_flag = bfy_march_war_RYS RYS = { is_ai = yes } } }
+			white_peace = RYS
+		}
+		if = { limit = { has_war_with = ROW OR = { has_country_flag = bfy_march_war_ROW ROW = { is_ai = yes } } }
+			white_peace = ROW
+		}
+		if = { limit = { has_war_with = ROT OR = { has_country_flag = bfy_march_war_ROT ROT = { is_ai = yes } } }
+			white_peace = ROT
+		}
+		if = { limit = { has_war_with = RHC OR = { has_country_flag = bfy_march_war_RHC RHC = { is_ai = yes } } }
+			white_peace = RHC
+		}
+		if = { limit = { has_war_with = RDX OR = { has_country_flag = bfy_march_war_RDX RDX = { is_ai = yes } } }
+			white_peace = RDX
+		}
+		if = { limit = { has_war_with = RON OR = { has_country_flag = bfy_march_war_RON RON = { is_ai = yes } } }
+			white_peace = RON
+		}
+		if = { limit = { has_war_with = CHI OR = { has_country_flag = bfy_march_war_CHI CHI = { is_ai = yes } } }
+			white_peace = CHI
+		}
+		655 = { add_core_of = PRC transfer_state_to = PRC }
+		658 = { add_core_of = PRC transfer_state_to = PRC }
+		630 = { if = { limit = { is_owned_by = PRC } add_core_of = PRC } }
+		656 = { if = { limit = { is_owned_by = PRC } add_core_of = PRC } }
+		657 = { if = { limit = { is_owned_by = PRC } add_core_of = PRC } }
+		677 = { if = { limit = { is_owned_by = PRC } add_core_of = PRC } }
+		629 = { if = { limit = { is_owned_by = PRC } add_core_of = PRC } }
+		set_capital = { state = 655 }
+        if = {
+            limit = { is_ai = yes has_country_flag = bfy_ai_route }
+            every_controlled_state = { limit = { OR = { state = 582 state = 589 state = 593 state = 595 state = 598 state = 599 state = 666 } } teleport_armies = { limit = { original_tag = PRC } to_state = 655 } }
+        }
+		if = { limit = { CHI = { exists = yes } }
+			582 = { if = { limit = { is_owned_by = PRC OR = { is_controlled_by = PRC is_controlled_by = CHI } } transfer_state_to = CHI } }
+			589 = { if = { limit = { is_owned_by = PRC OR = { is_controlled_by = PRC is_controlled_by = CHI } } transfer_state_to = CHI } }
+			593 = { if = { limit = { is_owned_by = PRC OR = { is_controlled_by = PRC is_controlled_by = CHI } } transfer_state_to = CHI } }
+			595 = { if = { limit = { is_owned_by = PRC OR = { is_controlled_by = PRC is_controlled_by = CHI } } transfer_state_to = CHI } }
+			598 = { if = { limit = { is_owned_by = PRC OR = { is_controlled_by = PRC is_controlled_by = CHI } } transfer_state_to = CHI } }
+			599 = { if = { limit = { is_owned_by = PRC OR = { is_controlled_by = PRC is_controlled_by = CHI } } transfer_state_to = CHI } }
+			666 = { if = { limit = { is_owned_by = PRC OR = { is_controlled_by = PRC is_controlled_by = CHI } } transfer_state_to = CHI } }
+		}
+		remove_ideas = Chinese_red_army1 remove_ideas = Chinese_red_army2 add_ideas = Chinese_red_army3
+		add_ideas = Long_March_Trauma add_ideas = Shortage_commanders_fighters
+		add_ideas = bfy_winter
+		add_ideas = bfy_land
+		add_ideas = bfy_finance
+		add_ideas = bfy_friction
+		add_political_power = 35
+		add_war_support = 0.04
+		if = { limit = { check_variable = { bfy_strength > 41 } }
+			add_manpower = 3500
+		} else_if = { limit = { check_variable = { bfy_strength > 24 } } add_manpower = 1800 } else = { add_manpower = 600 }
+		if = { limit = { check_variable = { bfy_supply > 19 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 400 }
+		} else = { add_equipment_to_stockpile = { type = infantry_equipment amount = -150 } }
+		if = { limit = { check_variable = { bfy_authority > 54 } }
+			add_political_power = 25
+		}
+		if = { limit = { check_variable = { bfy_morale > 54 } }
+			add_stability = 0.04
+		} else = { add_stability = -0.02 }
+		if = { limit = { NOT = { has_country_flag = PRC_SiFang } }
+			set_power_balance = { id = PRC_struggle_balance1 }
+		}
+		news_event = WorldNew.17
+		country_event = { id = bfy_march.7 days = 3 }
+		set_country_flag = bfy_base
+	}
+}
+
+bfy_battle_end = {
+	clr_country_flag = bfy_battle
+	remove_ideas = bfy_defence
+	set_country_flag = bfy_battle_over
+	if = { limit = { NOT = { controls_state = 655 } }
+		country_event = { id = bfy_march.13 }
+	} else_if = { limit = { controls_state = 655 divisions_in_state = { state = 655 size > 1 } has_country_flag = bfy_ambush has_country_flag = bfy_positions OR = { check_variable = { bfy_morale > 39 } has_country_flag = bfy_local_army } } country_event = { id = bfy_march.10 } } else_if = { limit = { OR = { controls_state = 655 divisions_in_state = { state = 655 size > 1 } has_country_flag = bfy_positions has_country_flag = bfy_defensive } } country_event = { id = bfy_march.11 } } else = { country_event = { id = bfy_march.12 } }
+}
+
+bfy_east_end = {
+	if = { limit = { NOT = { has_country_flag = bfy_east_done } }
+		set_country_flag = bfy_east_done
+		if = { limit = { controls_state = 104 }
+			country_event = { id = bfy_march.14 }
+		} else_if = { limit = { OR = { controls_state = 99 controls_state = 87 controls_state = 131 } } country_event = { id = bfy_march.15 } } else_if = { limit = { has_country_flag = bfy_withdraw } country_event = { id = bfy_march.16 } } else = { country_event = { id = bfy_march.17 } }
+		country_event = { id = PRC_1936.9 days = 1 }
+	}
+}
+
+bfy_west = {
+	if = { limit = { has_border_war = no NOT = { has_war_with = ROJ } NOT = { has_country_flag = bfy_west_delay } NOT = { has_country_flag = bfy_huining } }
+		if = { limit = { controls_state = 132 NOT = { controls_state = 114 } 114 = { controller = { NOT = { has_war_with = PRC } } } }
+			start_border_war = {
+				change_state_after_war = yes
+				attacker = { state = 132 num_provinces = 1 on_win = PRC_1936.3 on_lose = bfy_march.18 on_cancel = bfy_march.18 }
+				defender = { state = 114 num_provinces = 1 }
+			}
+			set_border_war_data = { attacker = 132 defender = 114 attacker_modifier = 0.50 defender_modifier = -0.50 combat_width = 80 }
+		}
+		else_if = { limit = { controls_state = 122 NOT = { controls_state = 132 } 132 = { controller = { NOT = { has_war_with = PRC } } } }
+			start_border_war = {
+				change_state_after_war = yes
+				attacker = { state = 122 num_provinces = 1 on_win = PRC_1936.2 on_lose = bfy_march.18 on_cancel = bfy_march.18 }
+				defender = { state = 132 num_provinces = 1 }
+			}
+			set_border_war_data = { attacker = 122 defender = 132 attacker_modifier = 0.50 defender_modifier = -0.50 combat_width = 80 }
+		}
+		else_if = { limit = { controls_state = 658 NOT = { controls_state = 122 } 122 = { controller = { NOT = { has_war_with = PRC } } } }
+			start_border_war = {
+				change_state_after_war = yes
+				attacker = { state = 658 num_provinces = 1 on_win = PRC_1936.1 on_lose = bfy_march.18 on_cancel = bfy_march.18 }
+				defender = { state = 122 num_provinces = 1 }
+			}
+			set_border_war_data = { attacker = 658 defender = 122 attacker_modifier = 0.50 defender_modifier = -0.50 combat_width = 80 }
+		}
+	}
+}
+
+bfy_hexi_close = {
+	if = { limit = { has_country_flag = bfy_war_mbq has_war_with = MBQ }
+		white_peace = MBQ
+	}
+	if = { limit = { has_country_flag = bfy_war_roq has_war_with = ROQ }
+		white_peace = ROQ
+	}
+	clr_country_flag = bfy_hexiw
+	set_country_flag = bfy_hexi_end
+}
+
+bfy_weekly = {
+	if = { limit = { has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } NOT = { has_country_flag = bfy_stats } }
+		set_country_flag = bfy_stats
+		set_variable = { bfy_strength = 44 } set_variable = { bfy_morale = 45 } set_variable = { bfy_supply = 40 } set_variable = { bfy_authority = 45 }
+		if = { limit = { has_country_flag = Long_march_mission3 } set_country_flag = Long_march_mission4 set_country_flag = bfy_zunyi }
+		if = { limit = { has_country_flag = Long_march_mission10 } set_country_flag = bfy_approach }
+	}
+	if = { limit = { has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } has_country_flag = bfy_approach OR = { controls_province = 1829 controls_state = 655 has_country_flag = bfy_ai_arrived } }
+		bfy_contact = yes
+	}
+	if = { limit = { has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } has_country_flag = bfy_liaison }
+		bfy_receive = yes
+	}
+	if = { limit = { has_completed_focus = PRC_focus43 controls_state = 655 NOT = { has_country_flag = bfy_base } NOT = { has_country_flag = Long_march_mission } date < 1938.1.1 }
+		set_country_flag = bfy_base
+		set_country_flag = bfy_released
+		set_country_flag = bfy_battle_over
+		set_country_flag = Long_march_finished
+		set_country_flag = fall_of_ChangZheng_end
+		set_variable = { bfy_strength = 35 } set_variable = { bfy_morale = 55 } set_variable = { bfy_supply = 30 } set_variable = { bfy_authority = 55 }
+	}
+	if = { limit = { has_completed_focus = PRC_focus54 NOT = { has_completed_focus = PRC_focus59 } controls_state = 114 NOT = { has_country_flag = bfy_huining } NOT = { has_country_flag = bfy_meeting_queued } has_border_war = no }
+		set_country_flag = bfy_meeting_queued country_event = { id = PRC_1936.3 }
+	}
+	if = { limit = { has_completed_focus = PRC_focus55 NOT = { has_country_flag = bfy_east_done } NOT = { ROJ = { exists = yes } } }
+		set_country_flag = bfy_east_done
+	}
+	if = { limit = { has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no has_country_flag = Long_march_mission8 NOT = { has_country_flag = PRC_SiFang } NOT = { has_country_flag = bfy_sifang_requested } }
+		set_country_flag = bfy_sifang_requested country_event = { id = PRC_SiFang.1 }
+	}
+    if = {
+        limit = { has_global_flag = bfy_xian_news has_country_flag = bfy_base NOT = { has_country_flag = bfy_xian_called } date < 1937.7.7 }
+        set_country_flag = bfy_xian_called
+        country_event = { id = bfy_march.21 days = 1 }
+    }
+}

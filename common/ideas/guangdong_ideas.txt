@@ -1,0 +1,300 @@
+ideas = {
+	country = {
+
+		# ===== 初始民族精神 =====
+		GD_idea_warlord = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Sichuan_Army
+			modifier = {
+				political_power_factor = -0.10
+				stability_factor = -0.05
+			}
+		}
+
+		GD_idea_swrc = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Political_Department
+			modifier = {
+				political_power_factor = -0.10
+				stability_factor = -0.05
+			}
+		}
+
+		# ===== 政治线 =====
+		GD_idea_swrc_political = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Political_Department
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = -0.05
+			}
+		}
+
+		GD_idea_guangdong_garrison = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Encourage_enlistment_military
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+
+		GD_idea_corruption = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Four_families
+			modifier = {
+				political_power_factor = -0.05
+				stability_factor = -0.05
+			}
+		}
+
+		# ===== 工业线 =====
+		GD_idea_three_year = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Five_year_plan
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				consumer_goods_need_factor = 0.05
+			}
+		}
+
+		GD_idea_provincial_industry = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Mass_production_movement
+			modifier = {
+				industrial_capacity_factory = 0.05
+				political_power_factor = -0.05
+			}
+		}
+
+		GD_idea_tungsten = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Rich_minerals
+			modifier = {
+				industrial_capacity_factory = 0.03
+				consumer_goods_need_factor = 0.02
+			}
+		}
+
+		GD_idea_german_advisors = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Republic_of_China_Military_Academy
+			modifier = {
+				experience_gain_army_factor = 0.10
+				research_speed_factor = 0.05
+				consumer_goods_need_factor = 0.05
+			}
+		}
+
+		# ===== 军事线 =====
+		GD_idea_first_army = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Revolutionary_Armed_Forces
+			modifier = {
+				army_org_factor = 0.05
+			}
+		}
+
+		GD_idea_guangdong_airforce = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_CHI_air
+			modifier = {
+				experience_gain_air_factor = 0.15
+				air_agility_factor = 0.10
+			}
+		}
+
+		# ===== 外交线 =====
+		GD_idea_liangguang = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_The_winner_Central
+			modifier = {
+				army_speed_factor = 0.05
+			}
+		}
+
+		GD_idea_left_channel = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Leftism
+			modifier = {
+				political_power_factor = 0.05
+				industrial_capacity_factory = 0.03
+			}
+		}
+
+		# ===== 路线锁定 =====
+		GD_idea_southwest_regime = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_The_winner_Central
+			modifier = {
+				army_attack_factor = 0.10
+				consumer_goods_need_factor = 0.10
+				political_power_factor = 0.05
+			}
+		}
+
+		GD_idea_autonomous_province = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_CHI_the_republic_restored
+			modifier = {
+				stability_factor = 0.10
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		GD_idea_anti_japanese = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Anti_Japanese_zeal
+			modifier = {
+				war_support_factor = 0.10
+				army_defence_factor = 0.10
+			}
+		}
+
+		# ===== v1.2 扩充 =====
+		GD_idea_five_pacification = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Encourage_enlistment_military
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		GD_idea_guard_force = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Sichuan_Army
+			modifier = {
+				stability_factor = 0.05
+				conscription_factor = 0.02
+			}
+		}
+
+		GD_idea_sugar_industry = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Rich_minerals
+			modifier = {
+				consumer_goods_need_factor = -0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		GD_idea_expanded_army = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Revolutionary_Armed_Forces
+			modifier = {
+				army_org_factor = 0.05
+				conscription_factor = 0.03
+			}
+		}
+
+		GD_idea_airforce_expansion = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_CHI_air
+			modifier = {
+				experience_gain_air_factor = 0.10
+				air_agility_factor = 0.05
+			}
+		}
+
+		GD_idea_education_reform = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Five_year_plan
+			modifier = {
+				research_speed_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+
+		GD_idea_confucian = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_The_winner_Central
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.05
+				research_speed_factor = -0.02
+			}
+		}
+
+		GD_idea_tcm = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Anti_Japanese_zeal
+			modifier = {
+				stability_factor = 0.05
+				experience_loss_factor = -0.05
+			}
+		}
+
+		# ===== 政治路线分歧：胡汉民 / 汪精卫 =====
+		GD_idea_hu_route = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_Political_Department
+			modifier = {
+				political_power_factor = 0.10
+				war_support_factor = 0.05
+			}
+		}
+
+		GD_idea_wang_route = {
+			allowed = { original_tag = ROG }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = GFX_idea_CHI_the_republic_restored
+			modifier = {
+				stability_factor = 0.10
+				industrial_capacity_factory = 0.05
+				consumer_goods_need_factor = -0.05
+			}
+		}
+
+	}
+}

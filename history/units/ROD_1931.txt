@@ -144,7 +144,7 @@ units = {
 		start_experience_factor = 0.4
 	}
 	division= {	
-		location = 4955
+		location = 3114
 		name = "东北军独立第24旅"
 		division_template = "东北军步兵旅"
 		start_experience_factor = 0.4

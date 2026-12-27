@@ -1,4 +1,6 @@
-﻿characters={
+characters={
+	# ============ 党的最高领导人（country_leader） ============
+
 	PRC_XiangZhongFa={
 		name=PRC_XiangZhongFa
 		portraits={
@@ -6,15 +8,15 @@
 				large="gfx/leaders/PRC/PRC_XiangZhongFa.png"
 			}
 		}
-		country_leader={	desc = PRC_XiangZhongFa_leader_desc
-
-			desc=PRC_XiangZhongFa_leader_desc
+		country_leader={
+			desc = PRC_XiangZhongFa_leader_desc
 			ideology=marxism
 			traits={Puppet_leader}
 			expire="1965.1.1.1"
 			id=-1
 		}
 	}
+
 	PRC_ChenDuXiu={
 		name=PRC_ChenDuXiu
 		portraits={
@@ -22,14 +24,15 @@
 				large="gfx/leaders/PRC/PRC_ChenDuXiu.png"
 			}
 		}
-		country_leader={	desc = PRC_ChenDuXiu_leader_desc
-
+		country_leader={
+			desc = PRC_ChenDuXiu_leader_desc
 			ideology=marxism
 			traits={}
 			expire="1965.1.1.1"
 			id=-1
 		}
 	}
+
 	PRC_WangMing={
 		name=PRC_WangMing
 		portraits={
@@ -37,14 +40,15 @@
 				large="gfx/leaders/PRC/PRC_WangMing.png"
 			}
 		}
-		country_leader={	desc = PRC_WangMing_leader_desc
-
+		country_leader={
+			desc = PRC_WangMing_leader_desc
 			ideology=marxism
 			traits={}
 			expire="1965.1.1.1"
 			id=-1
 		}
 	}
+
 	PRC_MaoZeDong={
 		name=PRC_MaoZeDong
 		portraits={
@@ -52,23 +56,28 @@
 				large="gfx/leaders/PRC/PRC_MaoZeDong1933.png"
 			}
 		}
-		country_leader={	
+		country_leader={
 			desc = PRC_MaoZeDong_leader_desc
 			ideology=marxism
 			traits={Talented_conductor hero_of_the_peasantry communist_revolutionary comintern_workhorse communist_theorist veteran_communist JUNO_unpopular}
 			expire="1965.1.1.1"
 			id=-1
 		}
-		corps_commander={	desc = PRC_XiangZhongFa_leader_desc
-
+		# 1931前期参与方面军指挥，宁都会议（1931.11）后被调离一线
+		corps_commander={
+			desc = PRC_MaoZeDong_leader_desc
 			traits={trickster fast_planner inspirational_leader thorough_planner }
 			skill=5
 			attack_skill=5
 			defense_skill=5
 			planning_skill=5
 			logistics_skill=5
+			available={
+				date < 1932.1.1
+			}
 		}
 	}
+
 	PRC_ZhangWengTian={
 		name=PRC_ZhangWengTian
 		portraits={
@@ -76,125 +85,54 @@
 				large="gfx/leaders/PRC/PRC_ZhangWengTian.png"
 			}
 		}
-		country_leader={	desc = PRC_ZhangWengTian_leader_desc
-
+		country_leader={
+			desc = PRC_ZhangWengTian_leader_desc
 			ideology=marxism
 			traits={}
 			expire="1965.1.1.1"
 			id=-1
 		}
 	}
-	PRC_ZhuDe={
-		name=PRC_ZhuDe
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_ZhuDe.png"
-				small = "gfx/interface/advisers/PRC_ZhuDe.png"
-			}
-		}
-		advisor={	desc = PRC_XiangZhongFa_leader_desc
 
-			slot = high_command
-			idea_token = PRC_ZhuDe_H
-			allowed  = {
-				original_tag  = PRC
-			}
-			available  = {
-			PRC_ZhuDe_H = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
-			}
-			traits  = {
-				red_army_organizer
-				army_chief_offensive_2
-			}
-			ai_will_do  = {
-				factor  = 0.000
-			}
-		}
-		corps_commander={	desc = PRC_ZhangWengTian_leader_desc
-
-			traits={ brilliant_strategist organizer }
-			skill=4
-			attack_skill=5
-			defense_skill=3
-			planning_skill=3
-			logistics_skill=2
-		}
-	}
-	PRC_ZhouEngLai={
-		name=PRC_ZhouEngLai
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_ZhouEngLai.png"
-				small = "gfx/interface/advisers/PRC_ZhouEngLai.png"
-			}
-		}
-		advisor={	desc = PRC_ZhouEngLai_leader_desc
-
-			slot = political_advisor
-			idea_token = PRC_ZhouEngLai_P
-			allowed  = {
-				original_tag  = PRC
-			}
-			available  = {
-				PRC_ZhouEngLai_P = {
-					is_hired_as_advisor = no
-					is_country_leader = no
-				}
-				has_country_flag = PRC_1931_16
-			}
-			traits  = {
-				labor_defense_organizer
-				emergency_powers
-			}
-			ai_will_do  = {
-				factor  = 0.000
-			}
-		}
-		corps_commander={	desc = PRC_ZhouEngLai_leader_desc
-
-			traits={ politically_connected }
-			skill=2
-			attack_skill=2
-			defense_skill=3
-			planning_skill=2
-			logistics_skill=2
-		}
-	}
 	PRC_BoGu={
 		name=PRC_BoGu
 		portraits={
 			civilian={
-				large="gfx/leaders/PRC/PRC_BoGu1.png"
+				large="gfx/leaders/PRC/PRC_BoGu.png"
 				small = "gfx/interface/advisers/PRC_BoGu.png"
 			}
 		}
-		advisor={	desc = PRC_BoGu_leader_desc
-
+		country_leader={
+			desc = PRC_BoGu_leader_desc
+			ideology=marxism
+			traits={ }
+			expire="1965.1.1.1"
+			id=-1
+		}
+		# 五反围剿阶段最高政治决策者
+		advisor={
+			desc = PRC_BoGu_leader_desc
 			slot = political_advisor
 			idea_token = PRC_BoGu_P
 			allowed  = {
 				original_tag  = PRC
 			}
 			available  = {
-			PRC_BoGu_P = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
+				PRC_BoGu_P = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
 			}
 			traits  = {
 				warmonger
-				
 			}
 			ai_will_do  = {
 				factor  = 0.000
 			}
 		}
+		# 博古也参与军事决策（三人团成员）
 		advisor={
+			desc = PRC_BoGu_leader_desc
 			slot = high_command
 			idea_token = PRC_BoGu_H
 			allowed  = {
@@ -217,14 +155,429 @@
 				factor  = 0.000
 			}
 		}
-		country_leader={	desc = PRC_ZhuDe_leader_desc
+	}
 
-			ideology=marxism
-			traits={ }
-			expire="1965.1.1.1"
-			id=-1
+	# ============ 最高军事领导（军委/红军总部） ============
+
+	# 朱德：中革军委主席、红军总司令
+	PRC_ZhuDe={
+		name=PRC_ZhuDe
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_ZhuDe.png"
+				small = "gfx/interface/advisers/PRC_ZhuDe.png"
+			}
+		}
+		advisor={
+			desc = PRC_ZhuDe_leader_desc
+			slot = high_command
+			idea_token = PRC_ZhuDe_H
+			allowed  = {
+				original_tag  = PRC
+			}
+			available  = {
+				PRC_ZhuDe_H = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
+			}
+			traits  = {
+				red_army_organizer
+				army_chief_offensive_2
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+		corps_commander={
+			desc = PRC_ZhuDe_leader_desc
+			traits={ brilliant_strategist organizer }
+			skill=4
+			attack_skill=5
+			defense_skill=3
+			planning_skill=3
+			logistics_skill=3
 		}
 	}
+
+	# 叶剑英：红军总参谋长（新增！原文件缺失）
+	PRC_YeJianYing={
+		name=PRC_YeJianYing
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_YeJiangYing.png"
+				small = "gfx/interface/advisers/PRC_YeJiangYing.png"
+			}
+		}
+		advisor={
+			desc = PRC_YeJianYing_leader_desc
+			slot = high_command
+			idea_token = PRC_YeJianYing_H
+			allowed  = {
+				original_tag  = PRC
+			}
+			available  = {
+				PRC_YeJianYing_H = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
+			}
+			traits  = {
+				army_chief_organizational_2
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+		corps_commander={
+			desc = PRC_YeJianYing_leader_desc
+			traits={ organizer staff_officer }
+			skill=3
+			attack_skill=2
+			defense_skill=3
+			planning_skill=4
+			logistics_skill=3
+		}
+	}
+
+	# 彭德怀：中革军委副主席、红三军团军团长
+	PRC_PengDeHuai={
+		name=PRC_PengDeHuai
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_PengDeHuai.png"
+				small = "gfx/interface/advisers/PRC_PengDeHuai.png"
+			}
+		}
+		advisor={
+			desc = PRC_PengDeHuai_leader_desc
+			slot = high_command
+			idea_token = PRC_PengDeHuai_H
+			allowed  = {
+				original_tag  = PRC
+			}
+			available  = {
+				PRC_PengDeHuai_H = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
+			}
+			traits  = {
+				army_chief_maneuver_2
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+		corps_commander={
+			desc = PRC_PengDeHuai_leader_desc
+			traits={ infantry_officer trait_mountaineer brave }
+			skill=4
+			attack_skill=4
+			defense_skill=4
+			planning_skill=3
+			logistics_skill=3
+		}
+	}
+
+	# 林彪：红一军团军团长
+	PRC_LingBiao={
+		name=PRC_LingBiao
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_LingBiao.png"
+				small = "gfx/interface/advisers/PRC_LingBiao.png"
+			}
+		}
+		advisor={
+			desc = PRC_LingBiao_leader_desc
+			slot = high_command
+			idea_token = PRC_LingBiao_H
+			allowed  = {
+				original_tag  = PRC
+			}
+			available  = {
+				PRC_LingBiao_H = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
+			}
+			traits  = {
+				army_chief_offensive_3
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+		corps_commander={
+			desc = PRC_LingBiao_leader_desc
+			traits={ infantry_officer trait_mountaineer fast_planner }
+			skill=5
+			attack_skill=5
+			defense_skill=3
+			planning_skill=4
+			logistics_skill=3
+		}
+	}
+
+	# ============ 中央苏区军团长级军事首长 ============
+
+	# [已注册，开局不招募] 董振堂：红五军团军团长——1931年不在中央苏区（宁都起义1931.12后才组建红五军团）
+	PRC_DongZhenTang={
+		name=PRC_DongZhenTang
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_DongZhenTang.png"
+			}
+		}
+		corps_commander={
+			desc = PRC_DongZhenTang_leader_desc
+			traits={ brave }
+			skill=3
+			attack_skill=3
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=2
+		}
+	}
+
+	# 寻淮洲：红七军团军团长（北上抗日先遣队）
+	PRC_XunHuaiZhou={
+		name=PRC_XunHuaiZhou
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_XunHuaiZhou.png"
+			}
+		}
+		corps_commander={
+			desc = PRC_XunHuaiZhou_leader_desc
+			traits={ brave guerilla_fighter }
+			skill=3
+			attack_skill=3
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=3
+		}
+	}
+
+	# 周昆：红八军团军团长
+	PRC_ZhouKun={
+		name=PRC_ZhouKun
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_ZhouKun.png"
+			}
+		}
+		corps_commander={
+			desc = PRC_ZhouKun_leader_desc
+			traits={ infantry_officer }
+			skill=3
+			attack_skill=3
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+		}
+	}
+
+	# 罗炳辉：红九军团军团长
+	PRC_LuoBinHui={
+		name=PRC_LuoBinHui
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_LuoBinHui.png"
+			}
+		}
+		corps_commander={
+			desc = PRC_LuoBinHui_leader_desc
+			traits={ guerilla_fighter organizer }
+			skill=3
+			attack_skill=3
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=3
+		}
+	}
+
+	# 刘畴西：红十军团军团长（红七+红十合编， character ID 沿用历史）
+	PRC_LiuTaoXi={
+		name=PRC_LiuTaoXi
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_LiuTaoXi.png"
+			}
+		}
+		corps_commander={
+			desc = PRC_LiuTaoXi_leader_desc
+			traits={ brave infantry_officer }
+			skill=3
+			attack_skill=3
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+		}
+	}
+
+	# [已注册，开局不招募] 方志敏：红十军团军政委员会主席（非军团长）
+	PRC_FangZhiMing={
+		name=PRC_FangZhiMing
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_FangZhiMing.png"
+				small = "gfx/interface/advisers/PRC_FangZhiMing.png"
+			}
+		}
+		corps_commander={
+			desc = PRC_FangZhiMing_leader_desc
+			traits={ guerilla_fighter }
+			skill=3
+			attack_skill=3
+			defense_skill=3
+			planning_skill=3
+			logistics_skill=3
+		}
+		advisor={
+			desc = PRC_FangZhiMing_leader_desc
+			slot = high_command
+			idea_token = PRC_FangZhiMing_H
+			allowed  = {
+				original_tag  = PRC
+			}
+			available  = {
+				PRC_FangZhiMing_H = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
+			}
+			traits  = {
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+	}
+
+	# ============ 军团参谋长级（仅注册，保留原开局安排） ============
+
+	# [已注册，开局不招募] 左权：红一军团参谋长（非军团长/总参谋长）
+	PRC_ZuoQuan={
+		name=PRC_ZuoQuan
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_ZuoQuan.png"
+			}
+		}
+		corps_commander={
+			desc = PRC_ZuoQuan_leader_desc
+			traits={ offensive_doctrine staff_officer }
+			skill=3
+			attack_skill=3
+			defense_skill=2
+			planning_skill=4
+			logistics_skill=2
+		}
+	}
+
+	# [已注册，开局不招募] 邓萍：红三军团参谋长（非军团长/总参谋长）
+	PRC_DengPing={
+		name=PRC_DengPing
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_DengPing.png"
+			}
+		}
+		corps_commander={
+			desc = PRC_DengPing_leader_desc
+			traits={ infantry_officer staff_officer }
+			skill=3
+			attack_skill=3
+			defense_skill=2
+			planning_skill=3
+			logistics_skill=2
+		}
+	}
+
+	# ============ 其他中央苏区军事将领 ============
+
+	# 刘伯承：红军总参谋长（1932 冬到中央苏区，1934 长征前在瑞金）
+	PRC_LiuBoChen={
+		name=PRC_LiuBoChen
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_LiuBoChen.png"
+				small = "gfx/interface/advisers/PRC_LiuBoChen.png"
+			}
+		}
+		corps_commander={
+			desc = PRC_LiuBoChen_leader_desc
+			traits={ infantry_officer staff_officer }
+			skill=4
+			attack_skill=3
+			defense_skill=3
+			planning_skill=4
+			logistics_skill=2
+		}
+		advisor={
+			desc = PRC_LiuBoChen_leader_desc
+			slot = high_command
+			idea_token = PRC_LiuBoChen_H
+			allowed  = {
+				original_tag  = PRC
+			}
+			available  = {
+				PRC_LiuBoChen_H = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
+			}
+			traits  = {
+				army_chief_organizational_2
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+	}
+
+	# [已注册，开局不招募] 周士第：早期红军参谋长（非军团长/总参谋长）
+	PRC_ZhouShiDi={
+		name=PRC_ZhouShiDi
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_ZhouShiDi.png"
+			}
+		}
+		corps_commander={
+			desc = PRC_ZhouShiDi_leader_desc
+			traits={ organizer staff_officer }
+			skill=3
+			attack_skill=2
+			defense_skill=3
+			planning_skill=3
+			logistics_skill=3
+		}
+	}
+
+	# [已注册，开局不招募] 王如痴：红十军团参谋长（非军团长/总参谋长）
+	PRC_WangRuChi={
+		name=PRC_WangRuChi
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_WangRuChi.png"
+			}
+		}
+		corps_commander={
+			desc = PRC_WangRuChi_leader_desc
+			traits={ infantry_officer }
+			skill=3
+			attack_skill=3
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+		}
+	}
+
+	# ============ 李德：共产国际军事顾问（五反围剿阶段） ============
+
 	PRC_LiDe={
 		name=PRC_LiDe
 		portraits={
@@ -233,30 +586,28 @@
 				small = "gfx/interface/advisers/PRC_LiDe.png"
 			}
 		}
-		advisor={	desc = PRC_LiDe_leader_desc
-
+		advisor={
+			desc = PRC_LiDe_leader_desc
 			slot = political_advisor
 			idea_token = PRC_LiDe_P
 			allowed  = {
 				original_tag  = PRC
 			}
 			available  = {
-			PRC_LiDe_P = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
-				
+				PRC_LiDe_P = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
 			}
 			traits  = {
 				proletariat_internationalist
-				
 			}
 			ai_will_do  = {
 				factor  = 0.000
 			}
 		}
 		advisor={
+			desc = PRC_LiDe_leader_desc
 			slot = high_command
 			idea_token = PRC_LiDe_H
 			allowed  = {
@@ -281,6 +632,42 @@
 		}
 	}
 
+	# ============ 文职顾问（党务/政务/政治工作） ============
+
+	# 周恩来：红军总政委（文职，仅政治顾问，无军事指挥权）
+	PRC_ZhouEngLai={
+		name=PRC_ZhouEngLai
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_ZhouEngLai.png"
+				small = "gfx/interface/advisers/PRC_ZhouEngLai.png"
+			}
+		}
+		advisor={
+			desc = PRC_ZhouEngLai_leader_desc
+			slot = political_advisor
+			idea_token = PRC_ZhouEngLai_P
+			allowed  = {
+				original_tag  = PRC
+			}
+			available  = {
+				PRC_ZhouEngLai_P = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
+				has_country_flag = PRC_1931_16
+			}
+			traits  = {
+				labor_defense_organizer
+				emergency_powers
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+	}
+
+	# 王稼祥：总政治部主任（文职）
 	PRC_WangJiaXiang={
 		name=PRC_WangJiaXiang
 		portraits={
@@ -288,22 +675,52 @@
 				small = "gfx/interface/advisers/PRC_WangJiaXiang.png"
 			}
 		}
-		advisor={	desc = PRC_WangJiaXiang_leader_desc
-
+		advisor={
+			desc = PRC_WangJiaXiang_leader_desc
 			slot = political_advisor
 			idea_token = PRC_WangJiaXiang_P
 			allowed  = {
 				original_tag  = PRC
 			}
 			available  = {
-			PRC_WangJiaXiang_P = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
+				PRC_WangJiaXiang_P = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
 			}
 			traits  = {
 				strong_party_discipline
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+	}
+
+	# 林伯渠（统一用小写 ID PRC_lingboqu，history 里引用的是小写）
+	PRC_lingboqu={
+		name=PRC_lingboqu
+		portraits={
+			civilian={
+				large="gfx/leaders/PRC/PRC_LingBoQu.png"
+				small = "gfx/interface/advisers/PRC_lingboqu.png"
+			}
+		}
+		advisor={
+			desc = PRC_lingboqu_leader_desc
+			slot = political_advisor
+			idea_token = PRC_lingboqu_P
+			allowed  = {
+				original_tag  = PRC
+			}
+			available  = {
+				PRC_lingboqu_P = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
+			}
+			traits  = {
+				connected_citizen
 			}
 			ai_will_do  = {
 				factor  = 0.000
@@ -318,8 +735,8 @@
 				small = "gfx/interface/advisers/PRC_GuZuoLing.png"
 			}
 		}
-		advisor={	desc = PRC_GuZuoLing_leader_desc
-
+		advisor={
+			desc = PRC_GuZuoLing_leader_desc
 			slot = political_advisor
 			idea_token = PRC_GuZuoLing_P
 			allowed  = {
@@ -327,11 +744,10 @@
 				date < 1935.1.1
 			}
 			available  = {
-			PRC_GuZuoLing_P = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
+				PRC_GuZuoLing_P = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
 			}
 			traits  = {
 				partisans_organizer
@@ -349,19 +765,18 @@
 				small = "gfx/interface/advisers/PRC_RenBiShi.png"
 			}
 		}
-		advisor={	desc = PRC_RenBiShi_leader_desc
-
+		advisor={
+			desc = PRC_RenBiShi_leader_desc
 			slot = political_advisor
 			idea_token = PRC_RenBiShi_P
 			allowed  = {
 				original_tag  = PRC
 			}
 			available  = {
-			PRC_RenBiShi_P = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
+				PRC_RenBiShi_P = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
 			}
 			traits  = {
 				modernizer_and_diplomat
@@ -379,19 +794,18 @@
 				small = "gfx/interface/advisers/PRC_ChenYun.png"
 			}
 		}
-		advisor={	desc = PRC_ChenYun_leader_desc
-
+		advisor={
+			desc = PRC_ChenYun_leader_desc
 			slot = political_advisor
 			idea_token = PRC_ChenYun_P
 			allowed  = {
 				original_tag  = PRC
 			}
 			available  = {
-			PRC_ChenYun_P = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
+				PRC_ChenYun_P = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
 			}
 			traits  = {
 				ecomonist_publicist
@@ -401,64 +815,6 @@
 			}
 		}
 	}
-	PRC_LiuBoChen={
-		name=PRC_LiuBoChen
-		portraits={
-			army = {
-				large="gfx/leaders/PRC/PRC_LiuBoCheng.png"
-			}
-			civilian={
-				small = "gfx/interface/advisers/PRC_LiuBoChen.png"
-			}
-		}
-		corps_commander = {
-			skill = 3
-			attack_skill = 2
-			defense_skill = 3
-			planning_skill = 2
-			logistics_skill = 2
-		}
-		advisor={	desc = PRC_LiuBoChen_leader_desc
-
-			slot = high_command
-			idea_token = PRC_LiuBoChen_H
-			allowed  = {
-				original_tag  = PRC
-			}
-			available  = {
-			PRC_LiuBoChen_H = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
-			}
-			traits  = {
-				army_chief_organizational_2
-			}
-			ai_will_do  = {
-				factor  = 0.000
-			}
-		}
-	}
-	PRC_DengPing={
-		name=PRC_DengPing
-		portraits={
-			army = {
-				large="gfx/leaders/PRC/PRC_DengPing.png"
-			}
-			civilian={
-				small = "gfx/interface/advisers/PRC_DengPing.png"
-			}
-		}
-		corps_commander = {
-			skill = 2
-			attack_skill = 2
-			defense_skill = 2
-			planning_skill = 1
-			logistics_skill = 1
-		}
-	}
-
 
 	PRC_WuYuZhang={
 		name=PRC_WuYuZhang
@@ -467,8 +823,8 @@
 				small = "gfx/interface/advisers/PRC_WuYuZhang.png"
 			}
 		}
-		advisor={	desc = PRC_DengPing_leader_desc
-
+		advisor={
+			desc = PRC_WuYuZhang_leader_desc
 			slot = political_advisor
 			idea_token = PRC_WuYuZhang_P
 			allowed  = {
@@ -490,36 +846,6 @@
 		}
 	}
 
-	PRC_lingboqu={
-		name=PRC_lingboqu
-		portraits={
-			civilian={
-				small = "gfx/interface/advisers/PRC_lingboqu.png"
-			}
-		}
-		advisor={	desc = PRC_lingboqu_leader_desc
-
-			slot = political_advisor
-			idea_token = PRC_lingboqu_P
-			allowed  = {
-				original_tag  = PRC
-			}
-			available  = {
-			PRC_lingboqu_P = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
-			}
-			traits  = {
-				connected_citizen
-			}
-			ai_will_do  = {
-				factor  = 0.000
-			}
-		}
-	}
-
 	PRC_XuTeLi={
 		name=PRC_XuTeLi
 		portraits={
@@ -527,19 +853,18 @@
 				small = "gfx/interface/advisers/PRC_XuTeLi.png"
 			}
 		}
-		advisor={	desc = PRC_XuTeLi_leader_desc
-
+		advisor={
+			desc = PRC_XuTeLi_leader_desc
 			slot = political_advisor
 			idea_token = PRC_XuTeLi_P
 			allowed  = {
 				original_tag  = PRC
 			}
 			available  = {
-			PRC_XuTeLi_P = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
+				PRC_XuTeLi_P = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
 			}
 			traits  = {
 				propaganda_expert
@@ -550,7 +875,6 @@
 		}
 	}
 
-
 	PRC_LiuShaoQi={
 		name=PRC_LiuShaoQi
 		portraits={
@@ -558,19 +882,18 @@
 				small = "gfx/interface/advisers/PRC_LiuShaoQi.png"
 			}
 		}
-		advisor={	desc = PRC_LiuShaoQi_leader_desc
-
+		advisor={
+			desc = PRC_LiuShaoQi_leader_desc
 			slot = political_advisor
 			idea_token = PRC_LiuShaoQi_P
 			allowed  = {
 				original_tag  = PRC
 			}
 			available  = {
-			PRC_LiuShaoQi_P = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
+				PRC_LiuShaoQi_P = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
 			}
 			traits  = {
 				appeaser
@@ -580,6 +903,7 @@
 			}
 		}
 	}
+
 	PRC_RaoShuShi={
 		name=PRC_RaoShuShi
 		portraits={
@@ -587,19 +911,18 @@
 				small = "gfx/interface/advisers/PRC_RaoShuShi.png"
 			}
 		}
-		advisor={	desc = PRC_RaoShuShi_leader_desc
-
+		advisor={
+			desc = PRC_RaoShuShi_leader_desc
 			slot = political_advisor
 			idea_token = PRC_RaoShuShi_P
 			allowed  = {
 				original_tag  = PRC
 			}
 			available  = {
-			PRC_RaoShuShi_P = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
+				PRC_RaoShuShi_P = {
+					is_hired_as_advisor = no
+					is_country_leader = no
+				}
 			}
 			traits  = {
 				partisans_organizer
@@ -610,7 +933,6 @@
 		}
 	}
 
-
 	PRC_DongBiWu={
 		name=PRC_DongBiWu
 		portraits={
@@ -618,8 +940,8 @@
 				small = "gfx/interface/advisers/PRC_DongBiWu.png"
 			}
 		}
-		advisor={	desc = PRC_DongBiWu_leader_desc
-
+		advisor={
+			desc = PRC_DongBiWu_leader_desc
 			slot = political_advisor
 			idea_token = PRC_DongBiWu_P
 			allowed  = {
@@ -640,6 +962,7 @@
 			}
 		}
 	}
+
 	PRC_KangSheng={
 		name=PRC_KangSheng
 		portraits={
@@ -647,8 +970,8 @@
 				small = "gfx/interface/advisers/PRC_KangSheng.png"
 			}
 		}
-		advisor={	desc = PRC_KangSheng_leader_desc
-
+		advisor={
+			desc = PRC_KangSheng_leader_desc
 			slot = political_advisor
 			idea_token = PRC_KangSheng_P
 			allowed  = {
@@ -677,8 +1000,8 @@
 				small = "gfx/interface/advisers/PRC_XieJueZai.png"
 			}
 		}
-		advisor={	desc = PRC_XieJueZai_leader_desc
-
+		advisor={
+			desc = PRC_XieJueZai_leader_desc
 			slot = political_advisor
 			idea_token = PRC_XieJueZai_P
 			allowed  = {
@@ -700,310 +1023,7 @@
 		}
 	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	PRC_PengDeHuai={
-		name=PRC_PengDeHuai
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_PengDeHuai.png"
-				small = "gfx/interface/advisers/PRC_PengDeHuai.png"
-			}
-		}
-		corps_commander={	desc = PRC_BoGu_leader_desc
-
-			traits={ infantry_officer trait_mountaineer }
-			skill=3
-			attack_skill=3
-			defense_skill=3
-			planning_skill=3
-			logistics_skill=3
-		}
-		advisor={	desc = PRC_PengDeHuai_leader_desc
-
-			slot = high_command
-			idea_token = PRC_PengDeHuai_H
-			allowed  = {
-				original_tag  = PRC
-			}
-			available  = {
-			PRC_PengDeHuai_H = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
-			}
-			traits  = {
-				army_chief_maneuver_2
-			}
-			ai_will_do  = {
-				factor  = 0.000
-			}
-		}
-	}
-
-	PRC_FangZhiMing={
-		name=PRC_FangZhiMing
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_FangZhiMing.png"
-				small = "gfx/interface/advisers/PRC_FangZhiMing.png"
-			}
-		}
-		corps_commander={	desc = PRC_FangZhiMing_leader_desc
-
-			traits={ guerilla_fighter }
-			skill=3
-			attack_skill=3
-			defense_skill=3
-			planning_skill=3
-			logistics_skill=3
-		}
-		advisor={	desc = PRC_FangZhiMing_leader_desc
-
-			slot = high_command
-			idea_token = PRC_FangZhiMing_H
-			allowed  = {
-				original_tag  = PRC
-			}
-			available  = {
-			PRC_FangZhiMing_H = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
-			}
-			traits  = {
-			}
-			ai_will_do  = {
-				factor  = 0.000
-			}
-		}
-	}
-
-
-
-	PRC_LingBiao={
-		name=PRC_LingBiao
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_LingBiao.png"
-				small = "gfx/interface/advisers/PRC_LingBiao.png"
-			}
-		}
-		corps_commander={	desc = PRC_LingBiao_leader_desc
-
-			traits={ infantry_officer trait_mountaineer }
-			skill=5
-			attack_skill=4
-			defense_skill=3
-			planning_skill=2
-			logistics_skill=3
-		}
-		advisor={	desc = PRC_LingBiao_leader_desc
-
-			slot = high_command
-			idea_token = PRC_PengDeHuai_H
-			allowed  = {
-				original_tag  = PRC
-			}
-			available  = {
-			PRC_PengDeHuai_H = {
-				is_hired_as_advisor = no
-				is_country_leader = no
-			}
-				
-			}
-			traits  = {
-				army_chief_offensive_3
-			}
-			ai_will_do  = {
-				factor  = 0.000
-			}
-		}
-	}	
-	PRC_HeLong={
-		name=PRC_HeLong
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_HeLong.png"
-			}
-		}
-		corps_commander={	desc = PRC_HeLong_leader_desc
-
-			traits={ guerilla_fighter }
-			skill=3
-			attack_skill=4
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=2
-		}
-	}
-	PRC_XuXianQian={
-		name=PRC_XuXianQian
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_XuXianQian.png"
-			}
-		}
-		corps_commander={	desc = PRC_XuXianQian_leader_desc
-
-			traits={ infantry_officer }
-			skill=3
-			attack_skill=4
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=2
-		}
-	}	
-	PRC_DongZhenTang={
-		name=PRC_DongZhenTang
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_DongZhenTang.png"
-			}
-		}
-		corps_commander={	desc = PRC_DongZhenTang_leader_desc
-
-			traits={ brave }
-			skill=3
-			attack_skill=3
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=2
-		}
-	}		
-	PRC_XunHuaiZhou={
-		name=PRC_XunHuaiZhou
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_XunHuaiZhou.png"
-			}
-		}
-		corps_commander={	desc = PRC_XunHuaiZhou_leader_desc
-
-			traits={ brave }
-			skill=3
-			attack_skill=3
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=3
-		}
-	}		
-	PRC_ZhouKun={
-		name=PRC_ZhouKun
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_ZhouKun.png"
-			}
-		}
-		corps_commander={	desc = PRC_ZhouKun_leader_desc
-
-			traits={ }
-			skill=3
-			attack_skill=2
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=2
-		}
-	}
-	PRC_LuoBinHui={
-		name=PRC_LuoBinHui
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_LuoBinHui.png"
-			}
-		}
-		corps_commander={	desc = PRC_LuoBinHui_leader_desc
-
-			traits={ }
-			skill=3
-			attack_skill=2
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=2
-		}
-	}
-	
-
-
-
-	PRC_LiuTaoXi={
-		name=PRC_LiuTaoXi
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_LiuTaoXi.png"
-			}
-		}
-		corps_commander={	desc = PRC_LiuTaoXi_leader_desc
-
-			traits={ brave }
-			skill=3
-			attack_skill=2
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=2
-		}
-	}
-	PRC_WangRuChi={
-		name=PRC_WangRuChi
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_WangRuChi.png"
-			}
-		}
-		corps_commander={	desc = PRC_WangRuChi_leader_desc
-
-			traits={ }
-			skill=3
-			attack_skill=2
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=2
-		}
-	}
-	
-
-	#恽代英：中共早期领导人，黄埔军校政治教官
+	# 恽代英：中共早期领导人
 	PRC_YunDaiYing={
 		name=PRC_YunDaiYing
 		portraits={
@@ -1018,42 +1038,6 @@
 			traits={ communist_revolutionary }
 			cost = 50
 			ai_will_do = { factor = 1.0 }
-		}
-	}
-
-	#周士第：黄埔一期，早期红军参谋长
-	PRC_ZhouShiDi={
-		name=PRC_ZhouShiDi
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_ZhouShiDi.png"
-			}
-		}
-		corps_commander={
-			traits={ organizer }
-			skill=2
-			attack_skill=2
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=2
-		}
-	}
-
-	#左权：八路军副参谋长
-	PRC_ZuoQuan={
-		name=PRC_ZuoQuan
-		portraits={
-			civilian={
-				large="gfx/leaders/PRC/PRC_ZuoQuan.png"
-			}
-		}
-		corps_commander={
-			traits={ offensive_doctrine }
-			skill=3
-			attack_skill=3
-			defense_skill=2
-			planning_skill=3
-			logistics_skill=2
 		}
 	}
 }

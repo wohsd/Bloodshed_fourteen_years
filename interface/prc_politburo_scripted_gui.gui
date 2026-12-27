@@ -1,0 +1,601 @@
+@ASCENDED_ADVISOR_CONTAINER_POS_Y = 295
+@ASCENDED_ADVISOR_CONTAINER_WIDTH = 120
+@ASCENDED_ADVISOR_CONTAINER_HEIGHT = 120
+@ASCENDED_ADVISOR_TEXT_POS_X = -60 #Should be ASCENDED_ADVISOR_CONTAINER_WIDTH / 2 * (-1)
+@ASCENDED_ADVISOR_TEXT_POS_Y = 23
+
+@ASCENDED_ADVISOR_FRAME_POS_Y = -11
+
+
+@ADVISOR_CONTAINER_POS_Y = 490
+@ADVISOR_POS_Y = -28
+
+
+@POSTERS_Y = 0
+@TEXT_LEFT_X = 15
+@TEXT_CENTER_X = 170
+@TEXT_RIGHT_X = 315
+@TEXTS_Y = 215
+
+guiTypes = {
+
+	containerWindowType = {
+		name = "PRC_politburo_ui_window"
+		orientation = lower_left
+		position = { x = 0 y = 0 }
+		size = { width = 600 height = 550 }
+		clipping = no
+
+		#BACKGROUND
+		background = {
+			name = "background"
+			quadTextureSprite="GFX_inner_circle_decor_bg"
+			alwaystransparent = yes
+		}
+
+		#BACKGROUND SPOTLIGHT
+		background = {
+			name = "background_spotlight"
+			position = { x=23 y=24 }
+			quadTextureSprite="GFX_spotlight_overlay"
+			alwaystransparent = yes
+		}
+
+		#TITLE
+		instantTextBoxType = {
+			name ="inner_circle_title_name"
+			orientation = center_up
+			position = { x = -280 y = 20 }
+			font = "hoi_36header"
+			text = "PRC_politburo_title_text"
+			format = center
+			maxWidth = 600
+		}
+
+
+		#######################
+		### LEADER PORTRAIT ###
+		#######################
+
+		containerWindowType = {
+			name = "fuhrer_container"
+			orientation = center_up
+			position = { x = -80 y = 60 }
+			size = { width = 200 height = 161 }
+			clipping = no
+
+			containerWindowType = {
+				name = "fuhrer_portrait_container"
+				orientation = center_up
+				position = { x = -62 y = 0 }
+				size = { width = 123 height = 161 }
+				clipping = no
+
+				#PORTRAIT
+				iconType = {
+					name ="fuhrer_portrait"
+					spriteType = "GFX_PRC_circle_MaoZeDong"
+					orientation = upper_left
+					position = { x=2	 y=18 }
+					alwaystransparent = yes
+				}
+
+				#FRAME
+				iconType = {
+					name ="fuhrer_frame"
+					spriteType = "GFX_circular_frame_fuhrer"
+					orientation = center
+					position = { x=0	 y=0 }
+					centerposition = yes
+					context_aware_tooltip = PRC_politburo_fuhrer_tooltip
+				}
+			}
+
+			#LEADER NAME BOX
+			iconType = {
+				name ="fuhrer_name_box"
+				spriteType = "GFX_fuhrer_name_ribbon"
+				orientation = center
+				position = { x=0	 y=95 }
+				centerposition = yes
+				context_aware_tooltip = PRC_politburo_fuhrer_tooltip
+			}
+
+			#LEADER NAME
+			instantTextBoxType = {
+				name ="fuhrer_name"
+				orientation = center_down
+				position = { x = -100 y = 0 }
+				font = "hoi_20b"
+				context_aware_text = "PRC_politburo_fuhrer_name_text"
+				format = center
+				maxWidth = 200
+				alwaystransparent = yes
+			}
+
+			#TITLE BOX
+			iconType = {
+				name ="fuhrer_title_box"
+				spriteType = "GFX_trait_box_fuhrer"
+				orientation = center
+				position = { x=0	 y=111 }
+				centerposition = yes
+				context_aware_tooltip = PRC_politburo_fuhrer_tooltip
+			}
+
+			#LEADER TITLE
+			instantTextBoxType = {
+				name ="fuhrer_title"
+				orientation = center_down
+				position = { x = -100 y = 20 }
+				font = "hoi_18mbs"
+				context_aware_text = "PRC_politburo_fuhrer_title_text"
+				format = center
+				maxWidth = 200
+				alwaystransparent = yes
+			}
+		}
+
+
+		##########################
+		### ASCENDED PORTRAITS ###
+		##########################
+
+		containerWindowType = {
+			name = "ascended_advisor_1_container"
+			orientation = center_up
+			position = { x = -280 y = @ASCENDED_ADVISOR_CONTAINER_POS_Y }
+			size = { width = @ASCENDED_ADVISOR_CONTAINER_WIDTH height = @ASCENDED_ADVISOR_CONTAINER_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "ascended_advisor_1_portrait_container"
+				orientation = center_up
+				position = { x = -46 y = 0}
+				size = { width = 91 height = 119 }
+				clipping = no
+
+				#FRAME
+				iconType = {
+					name ="ascended_advisor_1_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame"
+					orientation = center
+					position = { x=0	 y=@ASCENDED_ADVISOR_FRAME_POS_Y }
+					centerPosition = yes
+					context_aware_tooltip = PRC_politburo_member_1_tooltip
+				}
+
+				#PORTRAIT
+				iconType = {
+					name ="ascended_advisor_1_portrait"
+					spriteType = "GFX_blank_leader_portrait"
+					orientation = upper_left
+					position = { x=7	 y=6 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			#NAME BOX
+			iconType = {
+				name ="ascended_advisor_1_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				scale = 0.8
+				orientation = center
+				position = { x=0	 y=71 }
+				centerposition = yes
+				context_aware_tooltip = PRC_politburo_member_1_tooltip
+			}
+
+			#NAME
+			instantTextBoxType = {
+				name ="ascended_advisor_1_name"
+				orientation = center_down
+				position = { x = @ASCENDED_ADVISOR_TEXT_POS_X y = 0 }
+				font = "hoi_20b"
+				context_aware_text = "PRC_politburo_member_1_name_text"
+				format = center
+				maxWidth = @ASCENDED_ADVISOR_CONTAINER_WIDTH
+				alwaystransparent = yes
+			}
+
+			#TRAIT BOX
+			iconType = {
+				name ="ascended_advisor_1_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				scale = 0.8
+				orientation = center
+				position = { x=0	 y=102 }
+				centerposition = yes
+				context_aware_tooltip = PRC_politburo_member_1_tooltip
+			}
+
+			#TRAIT
+			instantTextBoxType = {
+				name ="ascended_advisor_1_trait"
+				orientation = center_down
+				position = { x = @ASCENDED_ADVISOR_TEXT_POS_X y = @ASCENDED_ADVISOR_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = "PRC_politburo_member_1_trait_text"
+				format = center
+				maxWidth = @ASCENDED_ADVISOR_CONTAINER_WIDTH
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "ascended_advisor_2_container"
+			orientation = center_up
+			position = { x = -160 y = @ASCENDED_ADVISOR_CONTAINER_POS_Y }
+			size = { width = @ASCENDED_ADVISOR_CONTAINER_WIDTH height = @ASCENDED_ADVISOR_CONTAINER_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "ascended_advisor_2_portrait_container"
+				orientation = center_up
+				position = { x = -46 y = 0}
+				size = { width = 91 height = 119 }
+				clipping = no
+
+				#FRAME
+				iconType = {
+					name ="ascended_advisor_2_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame"
+					orientation = center
+					position = { x=0	 y=@ASCENDED_ADVISOR_FRAME_POS_Y }
+					centerPosition = yes
+					context_aware_tooltip = PRC_politburo_member_2_tooltip
+				}
+
+				#PORTRAIT
+				iconType = {
+					name ="ascended_advisor_2_portrait"
+					spriteType = "GFX_blank_leader_portrait"
+					orientation = upper_left
+					position = { x=7	 y=6 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			#NAME BOX
+			iconType = {
+				name ="ascended_advisor_2_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				scale = 0.8
+				orientation = center
+				position = { x=0	 y=71 }
+				centerposition = yes
+				context_aware_tooltip = PRC_politburo_member_2_tooltip
+			}
+
+			#NAME
+			instantTextBoxType = {
+				name ="ascended_advisor_2_name"
+				orientation = center_down
+				position = { x = @ASCENDED_ADVISOR_TEXT_POS_X y = 0 }
+				font = "hoi_20b"
+				context_aware_text = "PRC_politburo_member_2_name_text"
+				format = center
+				maxWidth = @ASCENDED_ADVISOR_CONTAINER_WIDTH
+				alwaystransparent = yes
+			}
+
+			#TRAIT BOX
+			iconType = {
+				name ="ascended_advisor_2_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				scale = 0.8
+				orientation = center
+				position = { x=0	 y=102 }
+				centerposition = yes
+				context_aware_tooltip = PRC_politburo_member_2_tooltip
+			}
+
+			#TRAIT
+			instantTextBoxType = {
+				name ="ascended_advisor_2_trait"
+				orientation = center_down
+				position = { x = @ASCENDED_ADVISOR_TEXT_POS_X y = @ASCENDED_ADVISOR_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = "PRC_politburo_member_2_trait_text"
+				format = center
+				maxWidth = @ASCENDED_ADVISOR_CONTAINER_WIDTH
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "ascended_advisor_3_container"
+			orientation = center_up
+			position = { x = -40 y = @ASCENDED_ADVISOR_CONTAINER_POS_Y }
+			size = { width = @ASCENDED_ADVISOR_CONTAINER_WIDTH height = @ASCENDED_ADVISOR_CONTAINER_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "ascended_advisor_3_portrait_container"
+				orientation = center_up
+				position = { x = -46 y = 0}
+				size = { width = 91 height = 119 }
+				clipping = no
+
+				#FRAME
+				iconType = {
+					name ="ascended_advisor_3_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame"
+					orientation = center
+					position = { x=0	 y=@ASCENDED_ADVISOR_FRAME_POS_Y }
+					centerPosition = yes
+					context_aware_tooltip = PRC_politburo_member_3_tooltip
+				}
+
+				#PORTRAIT
+				iconType = {
+					name ="ascended_advisor_3_portrait"
+					spriteType = "GFX_blank_leader_portrait"
+					orientation = upper_left
+					position = { x=7	 y=6 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			#NAME BOX
+			iconType = {
+				name ="ascended_advisor_3_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				scale = 0.8
+				orientation = center
+				position = { x=0	 y=71 }
+				centerposition = yes
+				context_aware_tooltip = PRC_politburo_member_3_tooltip
+			}
+
+			#NAME
+			instantTextBoxType = {
+				name ="ascended_advisor_3_name"
+				orientation = center_down
+				position = { x = @ASCENDED_ADVISOR_TEXT_POS_X y = 0 }
+				font = "hoi_20b"
+				context_aware_text = "PRC_politburo_member_3_name_text"
+				format = center
+				maxWidth = @ASCENDED_ADVISOR_CONTAINER_WIDTH
+				alwaystransparent = yes
+			}
+
+			#TRAIT BOX
+			iconType = {
+				name ="ascended_advisor_3_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				scale = 0.8
+				orientation = center
+				position = { x=0	 y=102 }
+				centerposition = yes
+				context_aware_tooltip = PRC_politburo_member_3_tooltip
+			}
+
+			#TRAIT
+			instantTextBoxType = {
+				name ="ascended_advisor_3_trait"
+				orientation = center_down
+				position = { x = @ASCENDED_ADVISOR_TEXT_POS_X y = @ASCENDED_ADVISOR_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = "PRC_politburo_member_3_trait_text"
+				format = center
+				maxWidth = @ASCENDED_ADVISOR_CONTAINER_WIDTH
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "ascended_advisor_4_container"
+			orientation = center_up
+			position = { x = 80 y = @ASCENDED_ADVISOR_CONTAINER_POS_Y }
+			size = { width = @ASCENDED_ADVISOR_CONTAINER_WIDTH height = @ASCENDED_ADVISOR_CONTAINER_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "ascended_advisor_4_portrait_container"
+				orientation = center_up
+				position = { x = -46 y = 0 }
+				size = { width = 91 height = 119 }
+				clipping = no
+
+				iconType = {
+					name = "ascended_advisor_4_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame"
+					orientation = center
+					position = { x = 0 y = @ASCENDED_ADVISOR_FRAME_POS_Y }
+					centerPosition = yes
+					context_aware_tooltip = PRC_politburo_member_4_tooltip
+				}
+
+				iconType = {
+					name = "ascended_advisor_4_portrait"
+					spriteType = "GFX_blank_leader_portrait"
+					orientation = upper_left
+					position = { x = 7 y = 6 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			iconType = {
+				name = "ascended_advisor_4_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				scale = 0.8
+				orientation = center
+				position = { x = 0 y = 71 }
+				centerposition = yes
+				context_aware_tooltip = PRC_politburo_member_4_tooltip
+			}
+
+			instantTextBoxType = {
+				name = "ascended_advisor_4_name"
+				orientation = center_down
+				position = { x = @ASCENDED_ADVISOR_TEXT_POS_X y = 0 }
+				font = "hoi_20b"
+				context_aware_text = "PRC_politburo_member_4_name_text"
+				format = center
+				maxWidth = @ASCENDED_ADVISOR_CONTAINER_WIDTH
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "ascended_advisor_4_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				scale = 0.8
+				orientation = center
+				position = { x = 0 y = 102 }
+				centerposition = yes
+				context_aware_tooltip = PRC_politburo_member_4_tooltip
+			}
+
+			instantTextBoxType = {
+				name = "ascended_advisor_4_trait"
+				orientation = center_down
+				position = { x = @ASCENDED_ADVISOR_TEXT_POS_X y = @ASCENDED_ADVISOR_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = "PRC_politburo_member_4_trait_text"
+				format = center
+				maxWidth = @ASCENDED_ADVISOR_CONTAINER_WIDTH
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "ascended_advisor_5_container"
+			orientation = center_up
+			position = { x = 200 y = @ASCENDED_ADVISOR_CONTAINER_POS_Y }
+			size = { width = @ASCENDED_ADVISOR_CONTAINER_WIDTH height = @ASCENDED_ADVISOR_CONTAINER_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "ascended_advisor_5_portrait_container"
+				orientation = center_up
+				position = { x = -46 y = 0 }
+				size = { width = 91 height = 119 }
+				clipping = no
+
+				iconType = {
+					name = "ascended_advisor_5_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame"
+					orientation = center
+					position = { x = 0 y = @ASCENDED_ADVISOR_FRAME_POS_Y }
+					centerPosition = yes
+					context_aware_tooltip = PRC_politburo_member_5_tooltip
+				}
+
+				iconType = {
+					name = "ascended_advisor_5_portrait"
+					spriteType = "GFX_blank_leader_portrait"
+					orientation = upper_left
+					position = { x = 7 y = 6 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			iconType = {
+				name = "ascended_advisor_5_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				scale = 0.8
+				orientation = center
+				position = { x = 0 y = 71 }
+				centerposition = yes
+				context_aware_tooltip = PRC_politburo_member_5_tooltip
+			}
+
+			instantTextBoxType = {
+				name = "ascended_advisor_5_name"
+				orientation = center_down
+				position = { x = @ASCENDED_ADVISOR_TEXT_POS_X y = 0 }
+				font = "hoi_20b"
+				context_aware_text = "PRC_politburo_member_5_name_text"
+				format = center
+				maxWidth = @ASCENDED_ADVISOR_CONTAINER_WIDTH
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "ascended_advisor_5_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				scale = 0.8
+				orientation = center
+				position = { x = 0 y = 102 }
+				centerposition = yes
+				context_aware_tooltip = PRC_politburo_member_5_tooltip
+			}
+
+			instantTextBoxType = {
+				name = "ascended_advisor_5_trait"
+				orientation = center_down
+				position = { x = @ASCENDED_ADVISOR_TEXT_POS_X y = @ASCENDED_ADVISOR_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = "PRC_politburo_member_5_trait_text"
+				format = center
+				maxWidth = @ASCENDED_ADVISOR_CONTAINER_WIDTH
+				alwaystransparent = yes
+			}
+		}
+
+
+		#########################
+		### POLITBURO MEMBERS ###
+		#########################
+
+		containerWindowType = {
+			name = "advisors_container"
+			orientation = center_up
+			position = { x = -220 y = @ADVISOR_CONTAINER_POS_Y }
+			size = { width = 480 height = 70 }
+			clipping = no
+
+			background = {
+				name = "background"
+				quadTextureSprite ="GFX_tiled_plain_bg2"
+			}
+
+			#候补委员 · 第一席
+			iconType = {
+				name = "advisor_candidate_1_portrait"
+				spriteType = "GFX_PRC_small_ZhuDe"
+				orientation = center
+				position = { x = -98 y = @ADVISOR_POS_Y }
+				scale = 1
+				context_aware_tooltip = "PRC_politburo_candidate_1_tooltip"
+			}
+
+			#候补委员 · 第二席
+			iconType = {
+				name = "advisor_candidate_2_portrait"
+				spriteType = "GFX_PRC_small_ChenYun"
+				orientation = center
+				position = { x = -33 y = @ADVISOR_POS_Y }
+				scale = 1
+				context_aware_tooltip = "PRC_politburo_candidate_2_tooltip"
+			}
+
+			#候补委员 · 第三席
+			iconType = {
+				name = "advisor_candidate_3_portrait"
+				spriteType = "GFX_PRC_small_RenBiShi"
+				orientation = center
+				position = { x = 33 y = @ADVISOR_POS_Y }
+				scale = 1
+				context_aware_tooltip = "PRC_politburo_candidate_3_tooltip"
+			}
+
+			#候补委员 · 第四席
+			iconType = {
+				name = "advisor_candidate_4_portrait"
+				spriteType = "GFX_PRC_small_LiuShaoQi"
+				orientation = center
+				position = { x = 98 y = @ADVISOR_POS_Y }
+				scale = 1
+				context_aware_tooltip = "PRC_politburo_candidate_4_tooltip"
+			}
+		}
+	}
+}

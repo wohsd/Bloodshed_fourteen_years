@@ -1,0 +1,349 @@
+GD_decisions = {
+	# 糖业出口
+	GD_dec_sugar = {
+		icon = GFX_focus_generic_agricultural_subsidies
+		available = {
+			has_completed_focus = GD_IND_I1b
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_IND_I1b
+		}
+		cost = 25
+		days_remove = 30
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 30
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# 钨砂对德贸易
+	GD_dec_tungsten = {
+		icon = GFX_focus_generic_industry_3
+		available = {
+			has_completed_focus = GD_IND_I2b
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_IND_I2b
+		}
+		cost = 25
+		days_remove = 60
+		fire_only_once = no
+		complete_effect = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	# 西南联军动员
+	GD_dec_southwest_army = {
+		icon = GFX_focus_CHI_the_southern_mandate
+		available = {
+			has_completed_focus = GD_DIP_F1a
+			has_political_power > 49
+		}
+		visible = {
+			has_completed_focus = GD_DIP_F1a
+		}
+		cost = 50
+		days_remove = 30
+		fire_only_once = no
+		complete_effect = {
+			add_war_support = 0.05
+			army_experience = 25
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	# 抗日募捐
+	GD_dec_anti_japan = {
+		icon = GFX_focus_attack_japan
+		available = {
+			has_completed_focus = GD_DIP_F1b
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_DIP_F1b
+		}
+		cost = 25
+		days_remove = 30
+		fire_only_once = no
+		complete_effect = {
+			add_war_support = 0.05
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# 民团整训
+	GD_dec_militia = {
+		icon = GFX_focus_CHI_baojia_system
+		available = {
+			has_completed_focus = GD_MIL_M1c
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_MIL_M1c
+		}
+		cost = 25
+		days_remove = 30
+		fire_only_once = no
+		complete_effect = {
+			army_experience = 25
+			add_manpower = 2000
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# 香港走私
+	GD_dec_smuggle = {
+		icon = GFX_focus_generic_printing_press
+		available = {
+			has_completed_focus = GD_DIP_F2b
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_DIP_F2b
+		}
+		cost = 25
+		days_remove = 30
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 30
+			if = {
+				limit = { NOT = { has_idea = GD_idea_corruption } }
+				add_ideas = GD_idea_corruption
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# 防空演习
+	GD_dec_air_defense = {
+		icon = GFX_focus_CHI_air_force
+		available = {
+			has_completed_focus = GD_MIL_M2c
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_MIL_M2c
+		}
+		cost = 25
+		days_remove = 60
+		fire_only_once = no
+		complete_effect = {
+			add_war_support = 0.03
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# 省营工业竞赛
+	GD_dec_industry = {
+		icon = GFX_focus_generic_industry_1
+		available = {
+			has_completed_focus = GD_IND_I1
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_IND_I1
+		}
+		cost = 25
+		days_remove = 30
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 30
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# 清理腐败
+	GD_dec_anti_corruption = {
+		icon = GFX_focus_chi_examination_yuan
+		available = {
+			has_completed_focus = GD_POL_04
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_POL_04
+		}
+		cost = 25
+		days_remove = 60
+		fire_only_once = no
+		complete_effect = {
+			if = {
+				limit = { has_idea = GD_idea_corruption }
+				remove_ideas = GD_idea_corruption
+			}
+			add_stability = 0.05
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# 华侨汇款
+	GD_dec_overseas = {
+		icon = GFX_goal_generic_propaganda
+		available = {
+			has_completed_focus = GD_DIP_05
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_DIP_05
+		}
+		cost = 25
+		days_remove = 30
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 30
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# v1.2 扩充决议
+	# 琼崖设县
+	GD_dec_qiongya = {
+		icon = GFX_focus_CHI_the_southern_mandate
+		available = {
+			has_completed_focus = GD_POL_06
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_POL_06
+		}
+		cost = 25
+		days_remove = 30
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# 插花飞地整理
+	GD_dec_enclave = {
+		icon = GFX_focus_generic_court
+		available = {
+			has_completed_focus = GD_POL_06
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_POL_06
+		}
+		cost = 25
+		days_remove = 30
+		fire_only_once = yes
+		complete_effect = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# 蔗糖五区推广
+	GD_dec_sugar_zone = {
+		icon = GFX_focus_generic_agricultural_subsidies
+		available = {
+			has_completed_focus = GD_IND_11
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_IND_11
+		}
+		cost = 25
+		days_remove = 180
+		fire_only_once = no
+		complete_effect = {
+			add_political_power = 25
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# 七大制糖厂建设
+	GD_dec_seven_sugar = {
+		icon = GFX_focus_generic_industry_3
+		available = {
+			has_completed_focus = GD_IND_11
+			has_political_power > 49
+		}
+		visible = {
+			has_completed_focus = GD_IND_11
+		}
+		cost = 50
+		days_remove = 365
+		fire_only_once = no
+		complete_effect = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# 警卫队整训
+	GD_dec_guard_train = {
+		icon = GFX_focus_CHI_punish_the_signatories
+		available = {
+			has_completed_focus = GD_POL_10
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_POL_10
+		}
+		cost = 25
+		days_remove = 120
+		fire_only_once = no
+		complete_effect = {
+			army_experience = 25
+			add_stability = 0.05
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# 全民军训动员
+	GD_dec_military_training = {
+		icon = GFX_focus_CHI_baojia_system
+		available = {
+			has_completed_focus = GD_MIL_M11
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_MIL_M11
+		}
+		cost = 25
+		days_remove = 180
+		fire_only_once = no
+		complete_effect = {
+			add_manpower = 3000
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# 中型机场建设
+	GD_dec_airport = {
+		icon = GFX_focus_CHI_air_force
+		available = {
+			has_completed_focus = GD_MIL_M13
+			has_political_power > 24
+		}
+		visible = {
+			has_completed_focus = GD_MIL_M13
+		}
+		cost = 25
+		days_remove = 180
+		fire_only_once = no
+		complete_effect = {
+			air_experience = 25
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

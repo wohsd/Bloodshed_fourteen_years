@@ -1,0 +1,462 @@
+PRC_politburo_inlay_window = {
+
+	window_name = PRC_politburo_ui_window
+
+	internal = yes
+	visible = {
+		original_tag = PRC
+	}
+
+	# 时期划分（按游戏日期自动切换）：
+	#   E0  1933.1.1 之前   临时中央 / 苏区中央局时期
+	#   E1  1933.1.1-1935   博古总负责，临时中央已迁入瑞金
+	#   E2  1936.1.1-1937   张闻天总负责，遵义会议后的常委班子
+	#   E3  1938.1.1-1944   六届六中全会后，毛泽东任领袖
+	#   E4  1945.1.1 之后   七大后的五大书记格局
+	scripted_images = {
+		# 党的最高领导人
+		fuhrer_portrait = {
+			GFX_PRC_circle_XiangZhongFa = {
+				has_country_leader = {
+					ruling_only = yes
+					character = PRC_XiangZhongFa
+				}
+			}
+			GFX_PRC_circle_ChenDuXiu = {
+				has_country_leader = {
+					ruling_only = yes
+					character = PRC_ChenDuXiu
+				}
+			}
+			GFX_PRC_circle_WangMing = {
+				has_country_leader = {
+					ruling_only = yes
+					character = PRC_WangMing
+				}
+			}
+			GFX_PRC_circle_ZhangWengTian = {
+				has_country_leader = {
+					ruling_only = yes
+					character = PRC_ZhangWengTian
+				}
+			}
+			GFX_PRC_circle_BoGu = {
+				has_country_leader = {
+					ruling_only = yes
+					character = PRC_BoGu
+				}
+			}
+			GFX_PRC_circle_MaoZeDong = yes
+		}
+
+		# 政治局常委（第一席）
+		ascended_advisor_1_portrait = {
+			# E4 朱德
+			GFX_PRC_circle_ZhuDe = {
+				has_character = PRC_ZhuDe
+				date > 1944.12.31
+			}
+			# E3 张闻天
+			GFX_PRC_circle_ZhangWengTian = {
+				has_character = PRC_ZhangWengTian
+				date > 1937.12.31
+				date < 1945.1.1
+			}
+			# E2 周恩来
+			GFX_PRC_circle_ZhouEngLai = {
+				has_character = PRC_ZhouEngLai
+				date > 1935.12.31
+				date < 1938.1.1
+			}
+			# E1 张闻天
+			GFX_PRC_circle_ZhangWengTian = {
+				has_character = PRC_ZhangWengTian
+				date > 1932.12.31
+				date < 1936.1.1
+			}
+			# E0 张闻天
+			GFX_PRC_circle_ZhangWengTian = {
+				has_character = PRC_ZhangWengTian
+				NOT = {
+					has_country_leader = {
+						ruling_only = yes
+						character = PRC_ZhangWengTian
+					}
+				}
+			}
+			# E0 博古
+			GFX_PRC_circle_BoGu = {
+				has_character = PRC_BoGu
+				NOT = {
+					has_country_leader = {
+						ruling_only = yes
+						character = PRC_BoGu
+					}
+				}
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		ascended_advisor_1_frame = {
+			GFX_ascended_advisors_frame = {
+				OR = {
+					AND = {
+						has_character = PRC_ZhuDe
+						date > 1944.12.31
+					}
+					AND = {
+						has_character = PRC_ZhangWengTian
+						date > 1937.12.31
+						date < 1945.1.1
+					}
+					AND = {
+						has_character = PRC_ZhouEngLai
+						date > 1935.12.31
+						date < 1938.1.1
+					}
+					AND = {
+						has_character = PRC_ZhangWengTian
+						date > 1932.12.31
+						date < 1936.1.1
+					}
+					AND = {
+						has_character = PRC_ZhangWengTian
+						NOT = {
+							has_country_leader = {
+								ruling_only = yes
+								character = PRC_ZhangWengTian
+							}
+						}
+					}
+					AND = {
+						has_character = PRC_BoGu
+						NOT = {
+							has_country_leader = {
+								ruling_only = yes
+								character = PRC_BoGu
+							}
+						}
+					}
+				}
+			}
+			GFX_ascended_advisors_unappointed_frame = yes
+		}
+
+		# 政治局常委（第二席）
+		ascended_advisor_2_portrait = {
+			# E4 刘少奇
+			GFX_PRC_circle_LiuShaoQi = {
+				has_character = PRC_LiuShaoQi
+				date > 1944.12.31
+			}
+			# E3 周恩来
+			GFX_PRC_circle_ZhouEngLai = {
+				has_character = PRC_ZhouEngLai
+				date > 1937.12.31
+				date < 1945.1.1
+			}
+			# E2 毛泽东
+			GFX_PRC_circle_MaoZeDong = {
+				has_character = PRC_MaoZeDong
+				date > 1935.12.31
+				date < 1938.1.1
+			}
+			# E0-E1 周恩来
+			GFX_PRC_circle_ZhouEngLai = {
+				has_character = PRC_ZhouEngLai
+				date < 1936.1.1
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		ascended_advisor_2_frame = {
+			GFX_ascended_advisors_frame = {
+				OR = {
+					AND = {
+						has_character = PRC_LiuShaoQi
+						date > 1944.12.31
+					}
+					AND = {
+						has_character = PRC_ZhouEngLai
+						date > 1937.12.31
+						date < 1945.1.1
+					}
+					AND = {
+						has_character = PRC_MaoZeDong
+						date > 1935.12.31
+						date < 1938.1.1
+					}
+					AND = {
+						has_character = PRC_ZhouEngLai
+						date < 1936.1.1
+					}
+				}
+			}
+			GFX_ascended_advisors_unappointed_frame = yes
+		}
+
+		# 政治局常委（第三席）
+		ascended_advisor_3_portrait = {
+			# E4 周恩来
+			GFX_PRC_circle_ZhouEngLai = {
+				has_character = PRC_ZhouEngLai
+				date > 1944.12.31
+			}
+			# E3 朱德
+			GFX_PRC_circle_ZhuDe = {
+				has_character = PRC_ZhuDe
+				date > 1937.12.31
+				date < 1945.1.1
+			}
+			# E2 王稼祥
+			GFX_PRC_circle_WangJiaXiang = {
+				has_character = PRC_WangJiaXiang
+				date > 1935.12.31
+				date < 1938.1.1
+			}
+			# E1 陈云
+			GFX_PRC_circle_ChenYun = {
+				has_character = PRC_ChenYun
+				date > 1932.12.31
+				date < 1936.1.1
+			}
+			# E0 王稼祥
+			GFX_PRC_circle_WangJiaXiang = {
+				has_character = PRC_WangJiaXiang
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		ascended_advisor_3_frame = {
+			GFX_ascended_advisors_frame = {
+				OR = {
+					AND = {
+						has_character = PRC_ZhouEngLai
+						date > 1944.12.31
+					}
+					AND = {
+						has_character = PRC_ZhuDe
+						date > 1937.12.31
+						date < 1945.1.1
+					}
+					AND = {
+						has_character = PRC_WangJiaXiang
+						date > 1935.12.31
+						date < 1938.1.1
+					}
+					AND = {
+						has_character = PRC_ChenYun
+						date > 1932.12.31
+						date < 1936.1.1
+					}
+					has_character = PRC_WangJiaXiang
+				}
+			}
+			GFX_ascended_advisors_unappointed_frame = yes
+		}
+
+		# 政治局常委（第四席）
+		ascended_advisor_4_portrait = {
+			# E4 任弼时
+			GFX_PRC_circle_RenBiShi = {
+				has_character = PRC_RenBiShi
+				date > 1944.12.31
+			}
+			# E2-E3 陈云
+			GFX_PRC_circle_ChenYun = {
+				has_character = PRC_ChenYun
+				date > 1935.12.31
+				date < 1945.1.1
+			}
+			# E1 王稼祥
+			GFX_PRC_circle_WangJiaXiang = {
+				has_character = PRC_WangJiaXiang
+				date > 1932.12.31
+				date < 1936.1.1
+			}
+			# E0 博古
+			GFX_PRC_circle_BoGu = {
+				has_character = PRC_BoGu
+				NOT = {
+					has_country_leader = {
+						ruling_only = yes
+						character = PRC_BoGu
+					}
+				}
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		ascended_advisor_4_frame = {
+			GFX_ascended_advisors_frame = {
+				OR = {
+					AND = {
+						has_character = PRC_RenBiShi
+						date > 1944.12.31
+					}
+					AND = {
+						has_character = PRC_ChenYun
+						date > 1935.12.31
+						date < 1945.1.1
+					}
+					AND = {
+						has_character = PRC_WangJiaXiang
+						date > 1932.12.31
+						date < 1936.1.1
+					}
+					AND = {
+						has_character = PRC_BoGu
+						NOT = {
+							has_country_leader = {
+								ruling_only = yes
+								character = PRC_BoGu
+							}
+						}
+					}
+				}
+			}
+			GFX_ascended_advisors_unappointed_frame = yes
+		}
+
+		# 政治局常委（第五席）
+		ascended_advisor_5_portrait = {
+			# E4 陈云
+			GFX_PRC_circle_ChenYun = {
+				has_character = PRC_ChenYun
+				date > 1944.12.31
+			}
+			# E3 王稼祥
+			GFX_PRC_circle_WangJiaXiang = {
+				has_character = PRC_WangJiaXiang
+				date > 1937.12.31
+				date < 1945.1.1
+			}
+			# E1-E2 任弼时
+			GFX_PRC_circle_RenBiShi = {
+				has_character = PRC_RenBiShi
+				date > 1932.12.31
+				date < 1938.1.1
+			}
+			# E0 王明
+			GFX_PRC_circle_WangMing = {
+				has_character = PRC_WangMing
+				NOT = {
+					has_country_leader = {
+						ruling_only = yes
+						character = PRC_WangMing
+					}
+				}
+			}
+			GFX_blank_leader_portrait = yes
+		}
+		ascended_advisor_5_frame = {
+			GFX_ascended_advisors_frame = {
+				OR = {
+					AND = {
+						has_character = PRC_ChenYun
+						date > 1944.12.31
+					}
+					AND = {
+						has_character = PRC_WangJiaXiang
+						date > 1937.12.31
+						date < 1945.1.1
+					}
+					AND = {
+						has_character = PRC_RenBiShi
+						date > 1932.12.31
+						date < 1938.1.1
+					}
+					AND = {
+						has_character = PRC_WangMing
+						NOT = {
+							has_country_leader = {
+								ruling_only = yes
+								character = PRC_WangMing
+							}
+						}
+					}
+				}
+			}
+			GFX_ascended_advisors_unappointed_frame = yes
+		}
+
+		# 政治局候补委员（第一席）
+		advisor_candidate_1_portrait = {
+			GFX_PRC_small_KangSheng = {
+				has_character = PRC_KangSheng
+				date > 1944.12.31
+			}
+			GFX_PRC_small_LiuShaoQi = {
+				has_character = PRC_LiuShaoQi
+				date > 1932.12.31
+				date < 1945.1.1
+			}
+			GFX_PRC_small_ZhuDe = {
+				has_character = PRC_ZhuDe
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# 政治局候补委员（第二席）
+		advisor_candidate_2_portrait = {
+			GFX_PRC_small_WangJiaXiang = {
+				has_character = PRC_WangJiaXiang
+				date > 1944.12.31
+			}
+			GFX_PRC_small_RenBiShi = {
+				has_character = PRC_RenBiShi
+				date > 1937.12.31
+				date < 1945.1.1
+			}
+			GFX_PRC_small_ZhuDe = {
+				has_character = PRC_ZhuDe
+				date > 1932.12.31
+				date < 1938.1.1
+			}
+			GFX_PRC_small_ChenYun = {
+				has_character = PRC_ChenYun
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# 政治局候补委员（第三席）
+		advisor_candidate_3_portrait = {
+			GFX_PRC_small_PengDeHuai = {
+				has_character = PRC_PengDeHuai
+				date > 1944.12.31
+			}
+			GFX_PRC_small_KangSheng = {
+				has_character = PRC_KangSheng
+				date > 1935.12.31
+				date < 1945.1.1
+			}
+			GFX_PRC_small_GuZuoLing = {
+				has_character = PRC_GuZuoLing
+				date > 1932.12.31
+				date < 1936.1.1
+			}
+			GFX_PRC_small_RenBiShi = {
+				has_character = PRC_RenBiShi
+			}
+			GFX_blank_leader_portrait = yes
+		}
+
+		# 政治局候补委员（第四席）
+		advisor_candidate_4_portrait = {
+			GFX_PRC_small_DongBiWu = {
+				has_character = PRC_DongBiWu
+				date > 1944.12.31
+			}
+			GFX_PRC_small_PengDeHuai = {
+				has_character = PRC_PengDeHuai
+				date > 1935.12.31
+				date < 1945.1.1
+			}
+			GFX_PRC_small_KangSheng = {
+				has_character = PRC_KangSheng
+				date > 1932.12.31
+				date < 1936.1.1
+			}
+			GFX_PRC_small_LiuShaoQi = {
+				has_character = PRC_LiuShaoQi
+			}
+			GFX_blank_leader_portrait = yes
+		}
+	}
+}

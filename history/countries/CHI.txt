@@ -454,7 +454,7 @@ add_equipment_to_stockpile = {
 	set_war_support = 0.8
 	set_political_power = 430
 
-	recruit_character = RFC_HuangQiXiang
+	
 }
 1937.1.1={
 	set_stability = 0.7

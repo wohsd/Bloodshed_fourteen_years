@@ -30,13 +30,7 @@ units = {
 	division = { location = 2096 name = "国民革命军第18军第52师第154旅" division_template = "国民革命军步兵旅" start_experience_factor = 0.5 start_equipment_factor = 0.5 }
 	division = { location = 2096 name = "国民革命军第18军第52师第155旅" division_template = "国民革命军步兵旅" start_experience_factor = 0.5 start_equipment_factor = 0.5 }
 
-	# 第19路军（蒋光鼐、蔡廷锴）
-	division = { location = 3355 name = "国民革命军第19路军第60师第119旅" division_template = "国民革命军步兵旅" start_experience_factor = 0.5 start_equipment_factor = 0.5 }
-	division = { location = 3355 name = "国民革命军第19路军第60师第120旅" division_template = "国民革命军步兵旅" start_experience_factor = 0.5 start_equipment_factor = 0.5 }
-	division = { location = 2101 name = "国民革命军第19路军第61师第121旅" division_template = "国民革命军步兵旅" start_experience_factor = 0.5 start_equipment_factor = 0.5 }
-	division = { location = 2101 name = "国民革命军第19路军第61师第122旅" division_template = "国民革命军步兵旅" start_experience_factor = 0.5 start_equipment_factor = 0.5 }
-	division = { location = 3083 name = "国民革命军第19路军第78师第155旅" division_template = "国民革命军步兵旅" start_experience_factor = 0.5 start_equipment_factor = 0.5 }
-	division = { location = 3083 name = "国民革命军第19路军第78师第156旅" division_template = "国民革命军步兵旅" start_experience_factor = 0.5 start_equipment_factor = 0.5 }
+	# 第19路军（蒋光鼐、蔡廷锴）已删除：改由 ROG 于 1931.11 转隶，见 gd.23
 
 	# 第5军（张治中，1932年编成）
 	division = { location = 3828 name = "国民革命军第5军第87师第259旅" division_template = "国民革命军步兵旅" start_experience_factor = 0.5 start_equipment_factor = 0.5 }

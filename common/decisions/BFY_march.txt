@@ -1,0 +1,281 @@
+bfy_march_log = {
+	bfy_zhiluo = {
+		icon = generic_civil_support
+		activation = { has_country_flag = bfy_battle }
+		available = { always = no }
+		days_mission_timeout = 45
+		fire_only_once = yes
+		is_good = no
+		timeout_effect = { bfy_battle_end = yes }
+	}
+	bfy_positions = {
+		icon = generic_civil_support
+		visible = { has_country_flag = bfy_battle }
+		available = { controls_state = 655 has_equipment = { infantry_equipment > 99 } }
+		cost = 10
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -100 }
+			set_country_flag = bfy_positions
+		}
+	}
+	bfy_rally = {
+		icon = generic_civil_support
+		visible = { has_country_flag = bfy_setback }
+		available = { controls_state = 655 }
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			clr_country_flag = bfy_setback add_manpower = 400 army_experience = 3
+		}
+	}
+	bfy_supply_train = {
+		icon = generic_civil_support
+		visible = { has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no }
+		available = { check_variable = { bfy_supply < 75 } }
+		cost = 15
+		days_re_enable = 35
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			add_to_variable = { bfy_supply = 12 } bfy_bound = yes
+		}
+	}
+	bfy_collect = {
+		icon = generic_civil_support
+		visible = { has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no }
+		available = { check_variable = { bfy_supply > 5 } }
+		cost = 12
+		days_re_enable = 50
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			add_to_variable = { bfy_supply = -6 }
+			add_to_variable = { bfy_strength = 3 }
+			add_to_variable = { bfy_morale = 4 }
+			bfy_bound = yes
+		}
+	}
+	bfy_alternate = {
+		icon = generic_civil_support
+		visible = { has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } is_ai = no NOT = { has_country_flag = bfy_approach } }
+		available = { has_country_flag = bfy_zunyi check_variable = { bfy_legs > 3 } OR = { controls_province = 1829 controls_state = 655 has_country_flag = bfy_ai_arrived } }
+		cost = 35
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			add_to_variable = { bfy_strength = -7 }
+			add_to_variable = { bfy_supply = -15 }
+			set_country_flag = bfy_approach
+			bfy_contact = yes
+		}
+	}
+	bfy_retry_wuqi = {
+		icon = generic_civil_support
+		visible = { has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } has_country_flag = bfy_missed_wuqi NOT = { has_country_flag = bfy_contact } }
+		available = { OR = { controls_province = 1829 controls_state = 655 has_country_flag = bfy_ai_arrived } }
+		cost = 0
+		days_re_enable = 7
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			bfy_contact = yes
+		}
+	}
+	bfy_handover = {
+		icon = generic_civil_support
+		visible = { has_country_flag = Long_march_mission NOT = { has_country_flag = Long_march_finished } has_country_flag = bfy_liaison }
+		available = { 655 = { OR = { is_owned_by = PRC is_owned_by = YUL is_owned_by = NSA is_owned_by = YHC is_owned_by = CHI is_owned_by = ROD } OR = { is_controlled_by = PRC is_controlled_by = YUL is_controlled_by = NSA is_controlled_by = YHC is_controlled_by = CHI is_controlled_by = ROD } } 658 = { OR = { is_owned_by = PRC is_owned_by = YUL is_owned_by = NSA is_owned_by = YHC is_owned_by = CHI is_owned_by = ROD } OR = { is_controlled_by = PRC is_controlled_by = YUL is_controlled_by = NSA is_controlled_by = YHC is_controlled_by = CHI is_controlled_by = ROD } } has_border_war = no }
+		cost = 0
+		days_re_enable = 7
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			bfy_receive = yes
+		}
+	}
+	bfy_fix_winter = {
+		icon = generic_civil_support
+		visible = { has_country_flag = bfy_base has_idea = bfy_winter }
+		available = { controls_state = 655 }
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			remove_ideas = bfy_winter
+			add_manpower = 500
+		}
+	}
+	bfy_fix_land = {
+		icon = generic_civil_support
+		visible = { has_country_flag = bfy_base has_idea = bfy_land }
+		available = { controls_state = 655 }
+		cost = 30
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			remove_ideas = bfy_land
+			655 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+	bfy_fix_finance = {
+		icon = generic_civil_support
+		visible = { has_country_flag = bfy_base has_idea = bfy_finance }
+		available = { controls_state = 655 }
+		cost = 20
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			remove_ideas = bfy_finance
+			add_stability = 0.02
+		}
+	}
+	bfy_rest_units = {
+		icon = generic_civil_support
+		visible = { has_country_flag = bfy_base has_idea = Long_March_Trauma }
+		available = { has_country_flag = bfy_battle_over NOT = { has_country_flag = bfy_setback } NOT = { has_idea = bfy_winter } controls_state = 655 }
+		cost = 20
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			remove_ideas = Long_March_Trauma add_ideas = bfy_rest set_country_flag = { flag = bfy_resting days = 45 }
+		}
+	}
+	bfy_school = {
+		icon = generic_civil_support
+		visible = { has_country_flag = bfy_base has_idea = Shortage_commanders_fighters }
+		available = { has_country_flag = bfy_released controls_state = 655 }
+		cost = 30
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			remove_ideas = Shortage_commanders_fighters army_experience = 12 set_country_flag = bfy_school
+		}
+	}
+	bfy_recover = {
+		icon = generic_civil_support
+		visible = { has_country_flag = bfy_base has_idea = bfy_rest }
+		available = { NOT = { has_country_flag = bfy_resting } NOT = { has_idea = Shortage_commanders_fighters } }
+		cost = 20
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			remove_ideas = bfy_rest add_manpower = 900
+		}
+	}
+	bfy_industry = {
+		icon = generic_civil_support
+		visible = { has_country_flag = bfy_base }
+		available = { controls_state = 655 owns_state = 655 NOT = { has_idea = bfy_land } NOT = { has_idea = bfy_finance } }
+		cost = 45
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			655 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+	bfy_integrate = {
+		icon = generic_civil_support
+		visible = { has_country_flag = bfy_base OR = { has_country_flag = bfy_split has_country_flag = bfy_south } }
+		available = { has_completed_focus = PRC_focus46 has_country_flag = bfy_released }
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			if = { limit = { has_country_flag = bfy_joint }
+				army_experience = 10
+			} else = { army_experience = 5 }
+			add_to_variable = { bfy_authority = 8 }
+			bfy_bound = yes
+			set_country_flag = bfy_unified
+		}
+	}
+	bfy_talk_ROD = {
+		icon = generic_civil_support
+		visible = { has_completed_focus = PRC_focus44 ROD = { exists = yes } }
+		available = { OR = { has_country_flag = bfy_front has_country_flag = bfy_contact_rod has_completed_focus = PRC_focus48 } }
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			ROD = { add_opinion_modifier = { target = PRC modifier = CHI_cooperation_with_the_communists_positive } } set_country_flag = bfy_talk_ROD add_political_power = 8
+		}
+	}
+	bfy_talk_YHC = {
+		icon = generic_civil_support
+		visible = { has_completed_focus = PRC_focus44 YHC = { exists = yes } }
+		available = { OR = { has_country_flag = bfy_front has_country_flag = bfy_contact_rod has_completed_focus = PRC_focus48 } }
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			YHC = { add_opinion_modifier = { target = PRC modifier = CHI_cooperation_with_the_communists_positive } } set_country_flag = bfy_talk_YHC add_political_power = 8
+		}
+	}
+	bfy_withdraw_east = {
+		icon = generic_civil_support
+		visible = { has_active_mission = The_Eastern_Expedition_against_Yan_Xishan NOT = { has_country_flag = bfy_east_done } }
+		available = { has_war_with = ROJ }
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			set_country_flag = bfy_withdraw bfy_east_end = yes
+		}
+	}
+	bfy_west_retry = {
+		icon = generic_civil_support
+		visible = { has_completed_focus = PRC_focus54 NOT = { has_country_flag = bfy_huining } NOT = { controls_state = 114 } }
+		available = { has_border_war = no NOT = { has_war_with = ROJ } NOT = { has_country_flag = bfy_west_delay } NOT = { has_country_flag = bfy_huining } has_equipment = { infantry_equipment > 149 } OR = { AND = { controls_state = 132 NOT = { controls_state = 114 } 114 = { controller = { NOT = { has_war_with = PRC } } } } AND = { controls_state = 122 NOT = { controls_state = 132 } 132 = { controller = { NOT = { has_war_with = PRC } } } } AND = { controls_state = 658 NOT = { controls_state = 122 } 122 = { controller = { NOT = { has_war_with = PRC } } } } } }
+		cost = 15
+		days_re_enable = 30
+		ai_will_do = { factor = 20 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -150 }
+			custom_effect_tooltip = bfy_west_cost_tt
+			bfy_west = yes
+		}
+	}
+	bfy_repair = {
+		icon = generic_civil_support
+		visible = { has_country_flag = Long_march_finished has_country_flag = Long_march_mission NOT = { has_country_flag = bfy_base } date < 1938.1.1 }
+		available = { 655 = { OR = { is_owned_by = PRC is_owned_by = YUL is_owned_by = NSA is_owned_by = YHC is_owned_by = CHI is_owned_by = ROD } OR = { is_controlled_by = PRC is_controlled_by = YUL is_controlled_by = NSA is_controlled_by = YHC is_controlled_by = CHI is_controlled_by = ROD } } 658 = { OR = { is_owned_by = PRC is_owned_by = YUL is_owned_by = NSA is_owned_by = YHC is_owned_by = CHI is_owned_by = ROD } OR = { is_controlled_by = PRC is_controlled_by = YUL is_controlled_by = NSA is_controlled_by = YHC is_controlled_by = CHI is_controlled_by = ROD } } has_border_war = no }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			clr_country_flag = Long_march_finished
+			set_country_flag = bfy_liaison
+			set_country_flag = bfy_contact
+			set_country_flag = bfy_stats
+			set_variable = { bfy_strength = 32 } set_variable = { bfy_supply = 28 } set_variable = { bfy_morale = 48 } set_variable = { bfy_authority = 48 }
+			bfy_receive = yes
+		}
+	}
+	bfy_dingbian = {
+		icon = generic_civil_support
+		visible = { has_completed_focus = PRC_focus55 controls_state = 655 NOT = { controls_state = 658 } NOT = { has_country_flag = bfy_huining } }
+		available = { 658 = { OR = { is_owned_by = PRC is_owned_by = YUL is_owned_by = NSA is_owned_by = YHC is_owned_by = CHI is_owned_by = ROD } OR = { is_controlled_by = PRC is_controlled_by = YUL is_controlled_by = NSA is_controlled_by = YHC is_controlled_by = CHI is_controlled_by = ROD } } 658 = { owner = { is_ai = yes } } has_border_war = no NOT = { has_war_with = ROJ } }
+		cost = 35
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			658 = { add_core_of = PRC transfer_state_to = PRC }
+		}
+	}
+	bfy_muster = {
+		icon = generic_civil_support
+		visible = { has_country_flag = bfy_negotiated }
+		available = { has_completed_focus = PRC_focus63 }
+		cost = 10
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			if = { limit = { has_country_flag = bfy_cadres }
+				army_experience = 12 add_manpower = 700
+			} else = { add_equipment_to_stockpile = { type = infantry_equipment amount = 450 } }
+			if = { limit = { has_country_flag = bfy_front }
+				add_stability = 0.02
+			}
+			set_country_flag = bfy_mustered
+		}
+	}
+}

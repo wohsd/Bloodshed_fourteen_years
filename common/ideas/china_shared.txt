@@ -637,8 +637,20 @@ ideas = {
 					factor = 0
 					OR = {
 						has_war_with = JAP
-						date < 1940.0.0
+						date < 1940.1.1
 					}
+				}
+			}
+
+			# 一·二八洞沪抗战（1932.1.28 - 1932.3.2），由 WorldNew.7 授予，停战后移除
+			CHI_idea_19th_route_army = {
+				picture = GFX_idea_Anti_Japanese_zeal
+				allowed = { always = no }
+				allowed_civil_war = { always = yes }
+				removal_cost = -1
+				modifier = {
+					army_defence_factor = 0.15
+					war_support_factor = 0.10
 				}
 			}
 		}

@@ -1,0 +1,5 @@
+bfy_march_log = {
+	icon = military_operation
+	priority = 115
+	visible = { tag = PRC OR = { has_country_flag = Long_march_mission has_country_flag = bfy_base has_completed_focus = PRC_focus43 } }
+}

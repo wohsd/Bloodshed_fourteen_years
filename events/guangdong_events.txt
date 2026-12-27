@@ -1,0 +1,912 @@
+add_namespace = gd
+
+# ============================================================
+# 1931 广东军阀（ROG）事件链
+# gd.1 — gd.32，共 32 个事件
+# ============================================================
+
+# 1. 古应芬之逝（1931.10—1932.6，未完成 A2）
+country_event = {
+	id = gd.1
+	title = gd.1.t
+	desc = gd.1.d
+	picture = GFX_ROG_1931_1
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1931.10.1
+		date < 1932.6.1
+		NOT = { has_completed_focus = GD_POL_A2 }
+	}
+	mean_time_to_happen = {
+		months = 1
+	}
+	option = {
+		name = gd.1.a
+		add_stability = -0.10
+	}
+	option = {
+		name = gd.1.b
+		set_country_flag = GD_gu_halved
+		add_political_power = 25
+	}
+	option = {
+		name = gd.1.c
+		add_political_power = -50
+		add_stability = 0.05
+	}
+}
+
+# 2. 宁粤和谈（1931.12）
+country_event = {
+	id = gd.2
+	title = gd.2.t
+	desc = gd.2.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1931.12.1
+		date < 1932.12.1
+	}
+	mean_time_to_happen = {
+		months = 1
+	}
+	option = {
+		name = gd.2.a
+		set_country_flag = GD_ningyue_unity
+		add_political_power = 25
+	}
+	option = {
+		name = gd.2.b
+		add_stability = 0.05
+		add_political_power = 25
+	}
+}
+
+# 3. 克兰合约（完成 I2b 后，由 I2c 触发）
+country_event = {
+	id = gd.3
+	title = gd.3.t
+	desc = gd.3.d
+	picture = GFX_ROG_1931_3
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.3.a
+		add_political_power = 25
+		add_offsite_building = {
+			type = arms_factory
+			level = 1
+		}
+	}
+	option = {
+		name = gd.3.b
+		add_political_power = 50
+	}
+}
+
+# 4. 糖业出口繁荣（由 I1b 触发）
+country_event = {
+	id = gd.4
+	title = gd.4.t
+	desc = gd.4.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.4.a
+		add_offsite_building = {
+			type = industrial_complex
+			level = 1
+		}
+		add_stability = 0.05
+	}
+	option = {
+		name = gd.4.b
+		add_political_power = 50
+	}
+}
+
+# 5. 赣南钨砂冲突（1934，完成 I2b）
+country_event = {
+	id = gd.5
+	title = gd.5.t
+	desc = gd.5.d
+	picture = GFX_ROG_1931_3
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1934.1.1
+		date < 1934.12.1
+		has_completed_focus = GD_IND_I2b
+	}
+	mean_time_to_happen = {
+		months = 2
+	}
+	option = {
+		name = gd.5.a
+		add_war_support = 0.05
+		if = {
+			limit = { country_exists = PRC }
+			PRC = { add_political_power = -20 }
+		}
+	}
+	option = {
+		name = gd.5.b
+		add_stability = 0.05
+		if = {
+			limit = { country_exists = PRC }
+			PRC = { add_political_power = 20 }
+		}
+	}
+}
+
+# 6. 德国顾问团抵达（1934，完成 I2c）
+country_event = {
+	id = gd.6
+	title = gd.6.t
+	desc = gd.6.d
+	picture = GFX_ROG_1931_1
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1934.1.1
+		date < 1935.1.1
+		has_completed_focus = GD_IND_I2c
+	}
+	mean_time_to_happen = {
+		months = 2
+	}
+	option = {
+		name = gd.6.a
+		army_experience = 25
+	}
+	option = {
+		name = gd.6.b
+		add_political_power = 50
+	}
+}
+
+# 7. 两广事变（由 LATE_02 触发，1936 窗口）
+country_event = {
+	id = gd.7
+	title = gd.7.t
+	desc = gd.7.d
+	picture = GFX_ROG_1931_1
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.7.a
+		set_country_flag = GD_liangguang_war
+		add_war_support = 0.10
+	}
+	option = {
+		name = gd.7.b
+		set_country_flag = GD_coerce_nanjing
+		add_political_power = 50
+	}
+	option = {
+		name = gd.7.c
+		add_stability = -0.15
+	}
+}
+
+# 8. 陈济棠危机（由 LATE_03 触发）
+country_event = {
+	id = gd.8
+	title = gd.8.t
+	desc = gd.8.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.8.a
+		add_stability = -0.10
+		add_political_power = 25
+	}
+	option = {
+		name = gd.8.b
+		set_country_flag = GD_chen_compromise
+		country_event = { id = gd.9 days = 5 }
+	}
+	option = {
+		name = gd.8.c
+		retire_country_leader = yes
+		promote_character = ROG_YuHanMou
+		add_ideas = GD_idea_autonomous_province
+	}
+}
+
+# 9. 余汉谋倒陈（由 gd.8 妥协触发）
+country_event = {
+	id = gd.9
+	title = gd.9.t
+	desc = gd.9.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.9.a
+		set_country_flag = GD_chen_compromise
+		add_stability = 0.05
+	}
+	option = {
+		name = gd.9.b
+		add_stability = -0.20
+	}
+}
+
+# 10. 南京改编谈判（1935—1936，完成 C1）
+country_event = {
+	id = gd.10
+	title = gd.10.t
+	desc = gd.10.d
+	picture = GFX_ROG_1931_1
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1935.1.1
+		date < 1936.6.1
+		has_completed_focus = GD_POL_C1
+	}
+	mean_time_to_happen = {
+		months = 3
+	}
+	option = {
+		name = gd.10.a
+		set_country_flag = GD_accept_reorg
+		add_political_power = 25
+	}
+	option = {
+		name = gd.10.b
+		add_political_power = 50
+	}
+}
+
+# 11. 抗日请愿（1935.12，完成 F1b）
+country_event = {
+	id = gd.11
+	title = gd.11.t
+	desc = gd.11.d
+	picture = GFX_ROG_1931_3
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1935.12.1
+		date < 1936.3.1
+		has_completed_focus = GD_DIP_F1b
+	}
+	mean_time_to_happen = {
+		months = 1
+	}
+	option = {
+		name = gd.11.a
+		add_war_support = 0.10
+	}
+	option = {
+		name = gd.11.b
+		add_stability = -0.10
+	}
+}
+
+# 12. 香港走私查禁（1934，完成 F2b）
+country_event = {
+	id = gd.12
+	title = gd.12.t
+	desc = gd.12.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1934.1.1
+		date < 1935.1.1
+		has_completed_focus = GD_DIP_F2b
+	}
+	mean_time_to_happen = {
+		months = 2
+	}
+	option = {
+		name = gd.12.a
+		add_political_power = 50
+		if = {
+			limit = { NOT = { has_idea = GD_idea_corruption } }
+			add_ideas = GD_idea_corruption
+		}
+	}
+	option = {
+		name = gd.12.b
+		if = {
+			limit = { has_idea = GD_idea_corruption }
+			remove_ideas = GD_idea_corruption
+		}
+		add_stability = 0.05
+	}
+}
+
+# 13. 中共赣南谈判（1934.10，完成 I2b）
+country_event = {
+	id = gd.13
+	title = gd.13.t
+	desc = gd.13.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1934.10.1
+		date < 1935.2.1
+		has_completed_focus = GD_IND_I2b
+	}
+	mean_time_to_happen = {
+		months = 1
+	}
+	option = {
+		name = gd.13.a
+		set_country_flag = GD_prc_deal
+		if = {
+			limit = { country_exists = PRC }
+			PRC = { add_political_power = 25 }
+		}
+	}
+	option = {
+		name = gd.13.b
+		add_war_support = 0.03
+		if = {
+			limit = { country_exists = PRC }
+			PRC = { add_political_power = -30 }
+		}
+	}
+}
+
+# 14. 华侨筹款大会（由 DIP_05 触发）
+country_event = {
+	id = gd.14
+	title = gd.14.t
+	desc = gd.14.d
+	picture = GFX_ROG_1931_3
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.14.a
+		add_offsite_building = {
+			type = industrial_complex
+			level = 1
+		}
+		add_stability = 0.05
+	}
+	option = {
+		name = gd.14.b
+		add_political_power = 50
+	}
+}
+
+# 15. 西南政权宣告（由 LATE_06 触发）
+country_event = {
+	id = gd.15
+	title = gd.15.t
+	desc = gd.15.d
+	picture = GFX_ROG_1931_1
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.15.a
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+
+# ============================================================
+# 汤山事件与宁粤对峙（1931.2—6）
+# 仅 ROG 触发；由汤山事件起，经古应芬南下、四监委弹劾、
+# 逼蒋下野、广州非常会议，至粤桂军进兵、宁粤战争一触即发
+# ============================================================
+
+# 16. 汤山事件（1931.2.28）
+country_event = {
+	id = gd.16
+	title = gd.16.t
+	desc = gd.16.d
+	picture = GFX_ROG_1931_1
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1931.2.27
+		date < 1931.3.15
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+	option = {
+		name = gd.16.a
+		add_political_power = 25
+		add_war_support = 0.05
+		country_event = { id = gd.17 days = 15 }
+	}
+}
+
+# 17. 古应芬南下，联陈济棠驱陈铭枢
+country_event = {
+	id = gd.17
+	title = gd.17.t
+	desc = gd.17.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.17.a
+		set_country_flag = GD_gu_south
+		add_political_power = 50
+		add_war_support = 0.05
+		if = {
+			limit = { ROG_ChenMingQu = { is_country_leader = yes } }
+			retire_country_leader = yes
+			promote_character = {
+				character = ROG_ChenJiTang
+				ideology = despotism
+			}
+		}
+		if = {
+			limit = { NOT = { has_idea = GD_idea_liangguang } }
+			add_ideas = GD_idea_liangguang
+		}
+		if = {
+			limit = { country_exists = ROC }
+			ROC = {
+				add_political_power = 25
+			}
+		}
+	}
+}
+
+# 18. 粤方四监委弹劾，陈济棠 5.3 领衔响应
+country_event = {
+	id = gd.18
+	title = gd.18.t
+	desc = gd.18.d
+	picture = GFX_ROG_1931_3
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1931.5.1
+		date < 1931.5.8
+		has_country_flag = GD_gu_south
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+	option = {
+		name = gd.18.a
+		set_country_flag = GD_impeach
+		add_political_power = 50
+		add_war_support = 0.08
+	}
+}
+
+# 19. 联合两广将领 5.26 逼蒋下野
+country_event = {
+	id = gd.19
+	title = gd.19.t
+	desc = gd.19.d
+	picture = GFX_ROG_1931_1
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1931.5.24
+		date < 1931.5.30
+		has_country_flag = GD_impeach
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+	option = {
+		name = gd.19.a
+		add_political_power = 40
+		add_war_support = 0.05
+		if = {
+			limit = { country_exists = CHI }
+			CHI = {
+				add_stability = -0.05
+				add_political_power = -50
+			}
+		}
+		if = {
+			limit = { country_exists = ROC }
+			ROC = {
+				add_political_power = 25
+			}
+		}
+		country_event = { id = gd.20 days = 1 }
+	}
+}
+
+# 20. 5.27 广州非常会议另组国民政府
+country_event = {
+	id = gd.20
+	title = gd.20.t
+	desc = gd.20.d
+	picture = GFX_ROG_1931_3
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.20.a
+		set_country_flag = GD_very_conference
+		add_political_power = 50
+		add_war_support = 0.05
+		if = {
+			limit = { NOT = { has_idea = GD_idea_southwest_regime } }
+			add_ideas = GD_idea_southwest_regime
+		}
+		country_event = { id = gd.21 days = 5 }
+	}
+}
+
+# 21. 粤桂军向湘赣进兵，宁粤战争一触即发
+country_event = {
+	id = gd.21
+	title = gd.21.t
+	desc = gd.21.d
+	picture = GFX_ROG_1931_4
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.21.a
+		set_country_flag = GD_ningyue_march
+		add_war_support = 0.10
+		army_experience = 15
+		add_manpower = 5000
+		if = {
+			limit = { country_exists = ROC }
+			ROC = {
+				add_war_support = 0.10
+				army_experience = 15
+			}
+		}
+	}
+}
+
+# ============================================================
+# 十九路军与陈铭枢北上（1931.9—1932.1）
+# 仅 ROG 触发
+# ============================================================
+
+# 22. 南京任命陈铭枢为京沪卫戍总司令官（1931.9.30）
+country_event = {
+	id = gd.22
+	title = gd.22.t
+	desc = gd.22.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1931.9.29
+		date < 1931.10.12
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+	option = {
+		name = gd.22.a
+		add_political_power = 25
+		if = {
+			limit = { ROG_ChenMingQu = { is_country_leader = yes } }
+			retire_country_leader = yes
+		}
+		ROG_ChenMingQu = {
+			set_nationality = CHI
+		}
+	}
+}
+
+# 23. 十九路军自吉安开拔（1931.11 初）
+country_event = {
+	id = gd.23
+	title = gd.23.t
+	desc = gd.23.d
+	picture = GFX_ROG_1931_3
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1931.10.30
+		date < 1931.11.15
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+	option = {
+		name = gd.23.a
+		set_country_flag = GD_19route_army_left
+		add_political_power = -25
+		ROG_CaiYangKai = {
+			set_nationality = CHI
+		}
+		CHI = {
+			division_template = {
+				name = "十九路军"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+		302 = {
+			create_unit = {
+				division = "name = \"十九路军第六十师\" division_template = \"十九路军\" start_experience_factor = 0.8"
+				owner = CHI
+				prioritize_location = 3962
+			}
+			create_unit = {
+				division = "name = \"十九路军第六十一师\" division_template = \"十九路军\" start_experience_factor = 0.8"
+				owner = CHI
+				prioritize_location = 3962
+			}
+			create_unit = {
+				division = "name = \"十九路军第七十八师\" division_template = \"十九路军\" start_experience_factor = 0.8"
+				owner = CHI
+				prioritize_location = 3962
+			}
+		}
+	}
+}
+
+# 24. 蒋光鼐继任京沪卫戍总司令官（1932.1.6）
+country_event = {
+	id = gd.24
+	title = gd.24.t
+	desc = gd.24.d
+	picture = GFX_ROG_1931_1
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1932.1.5
+		date < 1932.1.18
+	}
+	mean_time_to_happen = {
+		days = 1
+	}
+	option = {
+		name = gd.24.a
+		add_political_power = 25
+		ROG_JiangGuangDing = {
+			set_nationality = CHI
+		}
+	}
+}
+
+# ============================================================
+# v1.2 扩充事件：gd.25 — gd.32
+# ============================================================
+
+# 25. 陈策海军冲突（1932.4，完成 M2a 且未完成 M2b）
+country_event = {
+	id = gd.25
+	title = gd.25.t
+	desc = gd.25.d
+	picture = GFX_ROG_1931_3
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1932.4.1
+		has_completed_focus = GD_MIL_M2a
+		NOT = { has_completed_focus = GD_MIL_M2b }
+	}
+	mean_time_to_happen = {
+		months = 1
+	}
+	option = {
+		name = gd.25.a
+		set_country_flag = GD_chen_navy_resolved
+		add_stability = -0.05
+	}
+	option = {
+		name = gd.25.b
+		set_country_flag = GD_chen_navy_resolved
+		add_political_power = -50
+		navy_experience = -10
+	}
+}
+
+# 26. 陈维周看相（由 M14 触发）
+country_event = {
+	id = gd.26
+	title = gd.26.t
+	desc = gd.26.d
+	picture = GFX_ROG_1931_1
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.26.a
+		army_experience = 25
+	}
+	option = {
+		name = gd.26.b
+		army_experience = 50
+		add_political_power = 25
+	}
+}
+
+# 27. 胡适南下（1935，完成 CUL_08）
+country_event = {
+	id = gd.27
+	title = gd.27.t
+	desc = gd.27.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1935.1.1
+		date < 1936.6.1
+		has_completed_focus = GD_CUL_08
+	}
+	mean_time_to_happen = {
+		months = 2
+	}
+	option = {
+		name = gd.27.a
+		add_stability = 0.05
+		add_political_power = -25
+	}
+	option = {
+		name = gd.27.b
+		add_stability = -0.05
+		add_political_power = 25
+	}
+}
+
+# 28. 中医请愿（1934，完成 CUL_10）
+country_event = {
+	id = gd.28
+	title = gd.28.t
+	desc = gd.28.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1934.1.1
+		date < 1935.1.1
+		has_completed_focus = GD_CUL_10
+	}
+	mean_time_to_happen = {
+		months = 2
+	}
+	option = {
+		name = gd.28.a
+		add_stability = 0.05
+		if = {
+			limit = { NOT = { has_idea = GD_idea_tcm } }
+			add_ideas = GD_idea_tcm
+		}
+	}
+	option = {
+		name = gd.28.b
+		add_political_power = 30
+	}
+}
+
+# 29. 琼崖特区危机（由 POL_11 触发）
+country_event = {
+	id = gd.29
+	title = gd.29.t
+	desc = gd.29.d
+	picture = GFX_ROG_1931_1
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.29.a
+		set_country_flag = GD_qiongya_control
+		add_stability = -0.05
+		add_war_support = 0.05
+	}
+	option = {
+		name = gd.29.b
+		add_stability = 0.05
+		add_political_power = 25
+	}
+}
+
+# 30. 蔗糖丰收（1934，完成 IND_12）
+country_event = {
+	id = gd.30
+	title = gd.30.t
+	desc = gd.30.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1934.1.1
+		date < 1935.1.1
+		has_completed_focus = GD_IND_12
+	}
+	mean_time_to_happen = {
+		months = 2
+	}
+	option = {
+		name = gd.30.a
+		add_political_power = 25
+		add_stability = 0.03
+	}
+	option = {
+		name = gd.30.b
+		add_political_power = 50
+	}
+}
+
+# 31. 警卫队剿匪（1935，完成 POL_10）
+country_event = {
+	id = gd.31
+	title = gd.31.t
+	desc = gd.31.d
+	picture = GFX_ROG_1931_1
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1935.1.1
+		date < 1936.1.1
+		has_completed_focus = GD_POL_10
+	}
+	mean_time_to_happen = {
+		months = 2
+	}
+	option = {
+		name = gd.31.a
+		add_stability = 0.10
+		add_war_support = 0.05
+	}
+	option = {
+		name = gd.31.b
+		add_manpower = 3000
+	}
+}
+
+# 32. 燕圹军校毕业典礼（1934，完成 M10）
+country_event = {
+	id = gd.32
+	title = gd.32.t
+	desc = gd.32.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	trigger = {
+		tag = ROG
+		date > 1934.1.1
+		date < 1935.1.1
+		has_completed_focus = GD_MIL_M10
+	}
+	mean_time_to_happen = {
+		months = 2
+	}
+	option = {
+		name = gd.32.a
+		army_experience = 25
+	}
+	option = {
+		name = gd.32.b
+		army_experience = 50
+	}
+}
+
+# ============================================================
+# 政治路线分歧：胡汉民 vs 汪精卫（由 GD_POL_ROOT 完成触发）
+# ============================================================
+
+# 33. 党统之争（西南开府后，交代胡汉民与汪精卫的路线分歧）
+country_event = {
+	id = gd.33
+	title = gd.33.t
+	desc = gd.33.d
+	picture = GFX_ROG_1931_2
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = gd.33.a
+	}
+}

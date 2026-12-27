@@ -23,6 +23,7 @@ country_event = {
 				add_to_variable = {
 					ROD_zhang_xueliang_stress = 10
 				}
+				country_event = { id = ROD1931.990 days = 2 }
 				country_event = { id = ROD1931.921  days = 3 }
 				}
 		}
@@ -122,6 +123,7 @@ country_event = {
 			add_to_variable = {
 				ROD_zhang_xueliang_stress = 10
 			}
+			country_event = { id = ROD1931.990 days = 2 }
 			}
 		}
 	}
@@ -153,6 +155,7 @@ country_event = {
 				add_to_variable = {
 					ROD_zhang_xueliang_stress = 10
 				}
+				country_event = { id = ROD1931.990 days = 2 }
 				}
 		}
 	}
@@ -185,6 +188,7 @@ country_event = {
 			add_to_variable = {
 				ROD_zhang_xueliang_stress = 15
 			}
+			country_event = { id = ROD1931.990 days = 2 }
 			set_country_flag = ROD_zhang_luqi_died
 		}
 	}
@@ -216,6 +220,7 @@ country_event = {
 				add_to_variable = {
 					ROD_zhang_xueliang_stress = 10
 				}
+				country_event = { id = ROD1931.990 days = 2 }
 				}
 		}
 	}
@@ -275,6 +280,7 @@ country_event = {
 				add_to_variable = {
 					ROD_zhang_xueliang_stress = 10
 				}
+				country_event = { id = ROD1931.990 days = 2 }
 				}
 		}
 	}
@@ -386,6 +392,7 @@ country_event = {
 			ROD = {
 				add_political_power = -20
 				add_to_variable = { ROD_zhang_xueliang_stress = 10 }
+				country_event = { id = ROD1931.990 days = 2 }
 				}
 		}
 	}
@@ -397,7 +404,80 @@ country_event = {
 			ROD = {
 				add_political_power = 20
 				add_to_variable = { ROD_zhang_xueliang_stress = 5 }
+				country_event = { id = ROD1931.990 days = 2 }
 				}
 		}
+	}
+}
+# 压力巡检（隐藏）：每次压力变动后2天自查，挂/摘阶梯debuff
+country_event = {
+	id = ROD1931.990
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# ≥90：严重状态
+		if = {
+			limit = {
+				check_variable = { ROD_zhang_xueliang_stress > 89 }
+				NOT = { has_idea = ROD_zhang_stress_severe }
+			}
+			add_ideas = ROD_zhang_stress_severe
+			country_event = { id = ROD1931.992 days = 1 }
+		}
+		else_if = {
+			limit = {
+				has_idea = ROD_zhang_stress_severe
+				check_variable = { ROD_zhang_xueliang_stress < 90 }
+			}
+			remove_ideas = ROD_zhang_stress_severe
+		}
+		# ≥70：积劳成疾
+		if = {
+			limit = {
+				check_variable = { ROD_zhang_xueliang_stress > 69 }
+				NOT = { has_idea = ROD_zhang_stress_high }
+			}
+			add_ideas = ROD_zhang_stress_high
+			country_event = { id = ROD1931.991 days = 1 }
+		}
+		else_if = {
+			limit = {
+				has_idea = ROD_zhang_stress_high
+				check_variable = { ROD_zhang_xueliang_stress < 70 }
+			}
+			remove_ideas = ROD_zhang_stress_high
+		}
+	}
+}
+
+# 压力≥70：旧疾复发（可见提示）
+country_event = {
+	id = ROD1931.991
+	title = ROD1931.991.t
+	desc = ROD1931.991.d
+	picture = GFX_ROD_1931_501
+
+	is_triggered_only = yes
+
+	option = {
+		name = ROD1931.991.a
+		add_stability = -0.01
+	}
+}
+
+# 压力≥90：身心俱疲（可见警告）
+country_event = {
+	id = ROD1931.992
+	title = ROD1931.992.t
+	desc = ROD1931.992.d
+	picture = GFX_ROD_1931_501
+
+	is_triggered_only = yes
+
+	option = {
+		name = ROD1931.992.a
+		add_stability = -0.02
+		add_war_support = -0.01
 	}
 }
